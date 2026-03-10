@@ -1,0 +1,5 @@
+### Lab1 files and dirs to ignore ###
+
+lab1/.minix-src
+lab1/.vscode
+
