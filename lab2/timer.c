@@ -36,14 +36,11 @@ int (timer_get_conf)(uint8_t timer, uint8_t *st) {
   if (timer > 2 || st == NULL)
     return 1;
 
-  uint8_t read_back = 0x3 << 6;
-  uint8_t timer_msk = 1 << (timer + 1);
-  read_back |= timer_msk;
-  uint8_t cr_port = 0x43;
-  if (sys_outb(cr_port, read_back) == 1)
+  uint8_t read_back = TIMER_RB_CMD | TIMER_RB_COUNT_ | TIMER_RB_SEL(timer);
+  if (sys_outb(TIMER_CTRL, read_back) == 1)
     return 1;
 
-  if (util_sys_inb(0x40 + timer, st) == 1)
+  if (util_sys_inb(TIMER_0 + timer, st) == 1)
     return 1;  
   
   return 0;
@@ -52,6 +49,39 @@ int (timer_get_conf)(uint8_t timer, uint8_t *st) {
 int (timer_display_conf)(uint8_t timer, uint8_t st,
                         enum timer_status_field field) {
   /* To be implemented by the students */
-  
-  timer_print_config();
+  union timer_status_field_val conf;
+
+  switch (field) {
+    case tsf_all: {      /* Display status byte, in hexadecimal */
+      conf.byte = st;
+      if (timer_print_config(timer, field, conf) != 0)
+        return 1;
+
+      break;
+    }  
+    case tsf_initial: {    /* Display the initialization mode only */
+      conf.in_mode = (st & TIMER_LSB_MSB) >> 4;
+      if (timer_print_config(timer, field, conf) != 0)
+        return 1;
+
+      break;
+    }  
+    case tsf_mode: {       /* Display the counting mode, only */
+      conf.count_mode = (st & (BIT(3) | BIT(2) | BIT(1))) >> 1;
+      if (timer_print_config(timer, field, conf) != 0)
+        return 1;
+
+      break;
+    }  
+    case tsf_base: {       /* Display the counting base, only */
+      conf.bcd = st & TIMER_BCD;
+      if (timer_print_config(timer, field, conf) != 0)
+        return 1;
+      break;
+    }  
+    default:
+      return 1;
+  }
+              
+  return 0;            
 }
