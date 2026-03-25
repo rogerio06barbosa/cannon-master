@@ -78,7 +78,6 @@ void (timer_int_handler)() {
 
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
-
   if (timer > 2 || st == NULL)
     return 1;
 
@@ -129,6 +128,7 @@ int (timer_display_conf)(uint8_t timer, uint8_t st,
     default:
       return 1;
   }
+
 
   return 0;
 }
