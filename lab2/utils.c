@@ -13,7 +13,6 @@ int(util_get_MSB)(uint16_t val, uint8_t *msb) {
 }
 
 int (util_sys_inb)(int port, uint8_t *value) {
-  /* To be implemented by the students */
   uint32_t read_value;
   if (sys_inb(port, &read_value) != 0)
     return 1;

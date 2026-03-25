@@ -66,8 +66,6 @@ void (timer_int_handler)() {
 }
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
-  /* To be implemented by the students */
-<<<<<<< HEAD
   if (timer > 2 || st == NULL)
     return 1;
 
@@ -79,17 +77,10 @@ int (timer_get_conf)(uint8_t timer, uint8_t *st) {
     return 1;  
   
   return 0;
-=======
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
->>>>>>> timer_frequency
 }
 
 int (timer_display_conf)(uint8_t timer, uint8_t st,
                         enum timer_status_field field) {
-  /* To be implemented by the students */
-<<<<<<< HEAD
   union timer_status_field_val conf;
 
   switch (field) {
@@ -125,9 +116,4 @@ int (timer_display_conf)(uint8_t timer, uint8_t st,
   }
               
   return 0;            
-=======
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
->>>>>>> timer_frequency
 }
