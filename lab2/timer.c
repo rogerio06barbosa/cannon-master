@@ -5,6 +5,10 @@
 
 #include "i8254.h"
 
+static int hook_id = 0;
+int timer_count = 0;
+
+
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
   if (freq == 0) return 1;
@@ -47,27 +51,34 @@ int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
 }
 
 int (timer_subscribe_int)(uint8_t *bit_no) {
-    /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  *bit_no = BIT(hook_id);
 
-  return 1;
+  if(sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &hook_id) != OK)
+    return 1;
+
+  if(sys_irqenable(&hook_id) != OK)
+    return 1;
+
+  return 0;
 }
 
 int (timer_unsubscribe_int)() {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  if(sys_irqdisable(&hook_id) != OK)
+    return 1;
 
-  return 1;
+  if(sys_irqrmpolicy(&hook_id) != OK)
+    return 1;
+
+  return 0;
 }
 
 void (timer_int_handler)() {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  timer_count++;
 }
 
+
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
-  /* To be implemented by the students */
-<<<<<<< HEAD
+
   if (timer > 2 || st == NULL)
     return 1;
 
@@ -79,55 +90,45 @@ int (timer_get_conf)(uint8_t timer, uint8_t *st) {
     return 1;  
   
   return 0;
-=======
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
->>>>>>> timer_frequency
 }
 
 int (timer_display_conf)(uint8_t timer, uint8_t st,
                         enum timer_status_field field) {
-  /* To be implemented by the students */
-<<<<<<< HEAD
+
   union timer_status_field_val conf;
 
   switch (field) {
-    case tsf_all: {      /* Display status byte, in hexadecimal */
+    case tsf_all: {
       conf.byte = st;
       if (timer_print_config(timer, field, conf) != 0)
         return 1;
-
       break;
     }  
-    case tsf_initial: {    /* Display the initialization mode only */
+
+    case tsf_initial: {
       conf.in_mode = (st & TIMER_LSB_MSB) >> 4;
       if (timer_print_config(timer, field, conf) != 0)
         return 1;
-
       break;
     }  
-    case tsf_mode: {       /* Display the counting mode, only */
+
+    case tsf_mode: {
       conf.count_mode = (st & (BIT(3) | BIT(2) | BIT(1))) >> 1;
       if (timer_print_config(timer, field, conf) != 0)
         return 1;
-
       break;
     }  
-    case tsf_base: {       /* Display the counting base, only */
+
+    case tsf_base: {
       conf.bcd = st & TIMER_BCD;
       if (timer_print_config(timer, field, conf) != 0)
         return 1;
       break;
     }  
+
     default:
       return 1;
   }
-              
-  return 0;            
-=======
-  printf("%s is not yet implemented!\n", __func__);
 
-  return 1;
->>>>>>> timer_frequency
+  return 0;
 }

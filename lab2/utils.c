@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 int(util_get_LSB)(uint16_t val, uint8_t *lsb) {
-    *lsb = (uint8_t)(val & 0xFF);
+  *lsb = (uint8_t)(val & 0xFF);
   return 0;
 }
 
@@ -13,11 +13,11 @@ int(util_get_MSB)(uint16_t val, uint8_t *msb) {
 }
 
 int (util_sys_inb)(int port, uint8_t *value) {
-  /* To be implemented by the students */
   uint32_t read_value;
+
   if (sys_inb(port, &read_value) != 0)
     return 1;
-  
+
   *value = (uint8_t) read_value;
 
   return 0;
