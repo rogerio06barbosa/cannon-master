@@ -30,10 +30,14 @@ int main(int argc, char *argv[]) {
 }
 
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
+  uint8_t status_byte;
+  if (timer_get_conf(timer, &status_byte) != 0) {
+        return 1;
+    }
+  if (timer_display_conf(timer, status_byte, field) != 0) {
+        return 1;
+    }
+  return 0;
 }
 
 int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
@@ -80,9 +84,38 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
   return 0;
 }
 
-int(timer_test_int)(uint8_t time) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+extern uint32_t timer_counter;
 
-  return 1;
+int(timer_test_int)(uint8_t time) {
+  int ipc_status;
+  message msg;
+  uint8_t bit_no;
+  if (timer_subscribe_int(&bit_no) != 0) {
+    return 1;
+  }
+  uint32_t irq_set = BIT(bit_no);
+  timer_counter = 0;
+  while (timer_counter < time * 60) {
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      continue;
+    }
+    if (is_ipc_notify(ipc_status)) {
+      switch (_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:
+          if (msg.m_notify.interrupts & irq_set) {
+            timer_int_handler(); 
+            if (timer_counter % 60 == 0) {
+              timer_print_elapsed_time();
+            }
+          }
+          break;
+        default:
+          break;
+      }
+    }
+  }
+  if (timer_unsubscribe_int() != 0) {
+    return 1;
+  }
+  return 0;
 }
