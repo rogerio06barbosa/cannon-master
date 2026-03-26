@@ -1,0 +1,1002 @@
+@lcflib.a:2019, lcf_start
+  timer_test_time_base(timer, freq)
+> timer_test_time_base(0, 2)
+  @lab2.c:45, timer_test_time_base
+    timer_set_frequency(timer, freq)
+  > timer_set_frequency(0, 2)
+    @timer.c:17, timer_set_frequency
+      timer_get_conf(timer, &st)
+    > timer_get_conf(0, addr: 0xeffff5db)
+      @timer.c:81, timer_get_conf
+        sys_outb(TIMER_CTRL, read_back)
+      > sys_outb(0x43, 0xe2 = 0b11100010)
+      @utils.c:18, util_sys_inb
+        sys_inb(port, &read_value)
+      > sys_inb(0x40, addr: 0xeffff4c8)
+      < sys_inb(0x40, addr: 0xeffff4c8 [0x36 = 0b00110110])
+    < timer_get_conf(0, addr: 0xeffff5db [0x36 = 0b00110110]) -> (ret: 0)
+    @timer.c:32, timer_set_frequency
+      sys_outb(TIMER_CTRL, control_word)
+    > sys_outb(0x43, 0x36 = 0b00110110)
+    @timer.c:47, timer_set_frequency
+      sys_outb(timer_port, lsb)
+    > sys_outb(0x40, 0x6f = 0b01101111)
+    @timer.c:48, timer_set_frequency
+      sys_outb(timer_port, msb)
+    > sys_outb(0x40, 0x1a = 0b00011010)
+  < timer_set_frequency(0, 2) -> (ret: 0)
+  @lab2.c:51, timer_test_time_base
+    timer_subscribe_int(&bit_no)
+  > timer_subscribe_int(addr: 0xeffff6cf [8])
+    @timer.c:58, timer_subscribe_int
+      sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &hook_id)
+    > sys_irqsetpolicy(0, 1, addr: 0x822d72c [0])
+    < sys_irqsetpolicy(0, 1, addr: 0x822d72c [10]) -> (ret: 0)
+  < timer_subscribe_int(addr: 0xeffff6cf [0]) -> (ret: 0)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 1 s"
+  < timer_print_elapsed_time() -> (ret: 1)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 2 s"
+  < timer_print_elapsed_time() -> (ret: 2)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 3 s"
+  < timer_print_elapsed_time() -> (ret: 3)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 4 s"
+  < timer_print_elapsed_time() -> (ret: 4)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 5 s"
+  < timer_print_elapsed_time() -> (ret: 5)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 6 s"
+  < timer_print_elapsed_time() -> (ret: 6)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 7 s"
+  < timer_print_elapsed_time() -> (ret: 7)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 8 s"
+  < timer_print_elapsed_time() -> (ret: 8)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 9 s"
+  < timer_print_elapsed_time() -> (ret: 9)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 10 s"
+  < timer_print_elapsed_time() -> (ret: 10)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 11 s"
+  < timer_print_elapsed_time() -> (ret: 11)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 12 s"
+  < timer_print_elapsed_time() -> (ret: 12)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 13 s"
+  < timer_print_elapsed_time() -> (ret: 13)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 14 s"
+  < timer_print_elapsed_time() -> (ret: 14)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 15 s"
+  < timer_print_elapsed_time() -> (ret: 15)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 16 s"
+  < timer_print_elapsed_time() -> (ret: 16)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 17 s"
+  < timer_print_elapsed_time() -> (ret: 17)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 18 s"
+  < timer_print_elapsed_time() -> (ret: 18)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 19 s"
+  < timer_print_elapsed_time() -> (ret: 19)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 20 s"
+  < timer_print_elapsed_time() -> (ret: 20)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 21 s"
+  < timer_print_elapsed_time() -> (ret: 21)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 22 s"
+  < timer_print_elapsed_time() -> (ret: 22)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 23 s"
+  < timer_print_elapsed_time() -> (ret: 23)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 24 s"
+  < timer_print_elapsed_time() -> (ret: 24)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 25 s"
+  < timer_print_elapsed_time() -> (ret: 25)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 26 s"
+  < timer_print_elapsed_time() -> (ret: 26)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 27 s"
+  < timer_print_elapsed_time() -> (ret: 27)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 28 s"
+  < timer_print_elapsed_time() -> (ret: 28)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 29 s"
+  < timer_print_elapsed_time() -> (ret: 29)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 30 s"
+  < timer_print_elapsed_time() -> (ret: 30)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 31 s"
+  < timer_print_elapsed_time() -> (ret: 31)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 32 s"
+  < timer_print_elapsed_time() -> (ret: 32)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 33 s"
+  < timer_print_elapsed_time() -> (ret: 33)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 34 s"
+  < timer_print_elapsed_time() -> (ret: 34)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 35 s"
+  < timer_print_elapsed_time() -> (ret: 35)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 36 s"
+  < timer_print_elapsed_time() -> (ret: 36)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 37 s"
+  < timer_print_elapsed_time() -> (ret: 37)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 38 s"
+  < timer_print_elapsed_time() -> (ret: 38)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 39 s"
+  < timer_print_elapsed_time() -> (ret: 39)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 40 s"
+  < timer_print_elapsed_time() -> (ret: 40)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 41 s"
+  < timer_print_elapsed_time() -> (ret: 41)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 42 s"
+  < timer_print_elapsed_time() -> (ret: 42)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 43 s"
+  < timer_print_elapsed_time() -> (ret: 43)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 44 s"
+  < timer_print_elapsed_time() -> (ret: 44)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 45 s"
+  < timer_print_elapsed_time() -> (ret: 45)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 46 s"
+  < timer_print_elapsed_time() -> (ret: 46)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 47 s"
+  < timer_print_elapsed_time() -> (ret: 47)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 48 s"
+  < timer_print_elapsed_time() -> (ret: 48)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 49 s"
+  < timer_print_elapsed_time() -> (ret: 49)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 50 s"
+  < timer_print_elapsed_time() -> (ret: 50)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 51 s"
+  < timer_print_elapsed_time() -> (ret: 51)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 52 s"
+  < timer_print_elapsed_time() -> (ret: 52)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 53 s"
+  < timer_print_elapsed_time() -> (ret: 53)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 54 s"
+  < timer_print_elapsed_time() -> (ret: 54)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 55 s"
+  < timer_print_elapsed_time() -> (ret: 55)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 56 s"
+  < timer_print_elapsed_time() -> (ret: 56)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 57 s"
+  < timer_print_elapsed_time() -> (ret: 57)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 58 s"
+  < timer_print_elapsed_time() -> (ret: 58)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 59 s"
+  < timer_print_elapsed_time() -> (ret: 59)
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:59, timer_test_time_base
+    driver_receive(ANY, &msg, &ipc_status)
+  > driver_receive(ANY, addr: 0xeffff6d0, addr: 0xeffff718)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @lab2.c:67, timer_test_time_base
+    timer_int_handler()
+  @lab2.c:72, timer_test_time_base
+    timer_print_elapsed_time()
+    "timer_test_int:timer_print_elapsed_time 60 s"
+  < timer_print_elapsed_time() -> (ret: 60)
+  @lab2.c:83, timer_test_time_base
+    timer_unsubscribe_int()
+    @timer.c:65, timer_unsubscribe_int
+      sys_irqrmpolicy(&hook_id)
+    > sys_irqrmpolicy(addr: 0x822d72c [10])
+    < sys_irqrmpolicy(addr: 0x822d72c [10]) -> (ret: 0)
+< timer_test_time_base(0, 2) -> (ret: 0)
