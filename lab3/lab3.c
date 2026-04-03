@@ -88,10 +88,48 @@ int(kbd_test_scan)() {
 }
 
 int(kbd_test_poll)() {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
 
-  return 1;
+  uint8_t status, data;
+  uint8_t bytes[2];
+  uint8_t size = 0;
+  bool running = true;
+
+  while (running) {
+
+    if (util_sys_inb(0x64, &status) != 0)
+      continue;
+
+    if (status & BIT(0)) { 
+
+      if (util_sys_inb(0x60, &data) != 0)
+        continue;
+
+      // verificar erros (parity + timeout)
+      if (status & (BIT(7) | BIT(6)))
+        continue;
+
+      bytes[size] = data;
+      size++;
+
+      bool make = true;
+      if (data & BIT(7))
+        make = false;
+
+      if (data == 0xE0)
+        continue;
+
+      kbd_print_scancode(make, size, bytes);
+
+      if (data == 0x81)
+        running = false;
+
+      size = 0;
+    }
+
+    tickdelay(micros_to_ticks(20000));
+  }
+
+  return 0;
 }
 
 int(kbd_test_timed_scan)(uint8_t n) {
