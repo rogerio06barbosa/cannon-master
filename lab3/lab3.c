@@ -139,8 +139,78 @@ int(kbd_test_poll)() {
 }
 
 int(kbd_test_timed_scan)(uint8_t n) {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  int ipc_status;
+  message msg;
+  int r;
+  int kbd_hook_id = 1;
+  int timer_hook_id = 0;
+  uint32_t kbd_irq_set = BIT(kbd_hook_id);
+  uint32_t timer_irq_set = BIT(timer_hook_id);
+  uint8_t bytes[2];
+  uint8_t size = 0;
+  bool running = true;
+  uint32_t ticks = 0;
+  uint32_t limit = n * sys_hz();
 
-  return 1;
+  if (sys_irqsetpolicy(1, IRQ_REENABLE | IRQ_EXCLUSIVE, &kbd_hook_id) != 0)
+    return 1;
+    
+  if (sys_irqsetpolicy(0, IRQ_REENABLE, &timer_hook_id) != 0) {
+    sys_irqrmpolicy(&kbd_hook_id);
+    return 1;
+  }
+
+  while( running ) { 
+      if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
+          printf("driver_receive failed with: %d", r);
+          continue;
+      }
+      if (is_ipc_notify(ipc_status)) { 
+          switch (_ENDPOINT_P(msg.m_source)) {
+              case HARDWARE: 
+                  if (msg.m_notify.interrupts & kbd_irq_set) { 
+                    kbc_ih();
+
+                    if (!kbd_has_error()) {
+                      uint8_t sc = kbd_get_scancode();
+                      bytes[size] = sc;
+                      size++;
+                      
+                      bool make = true;
+                      if ((sc & MAKE_BREAK) != 0)
+                        make = false;
+                      
+                      if (sc == 0xE0) {
+                        ticks = 0;
+                        continue;
+                      }
+                      
+                      kbd_print_scancode(make, size, bytes);
+                      
+                      if (sc == ESC_KEY_BREAK)
+                        running = false;
+                      
+                      size = 0;
+                      ticks = 0;
+                    }   
+                  }
+                  if (msg.m_notify.interrupts & timer_irq_set) { 
+                      ticks++;
+                      if (ticks >= limit) {
+                          running = false;
+                      }
+                  }
+                  break;
+              default:
+                  break; 
+          }
+      } 
+  }
+
+  if (sys_irqrmpolicy(&kbd_hook_id) != 0)
+    return 1;  
+  if (sys_irqrmpolicy(&timer_hook_id) != 0)
+    return 1;
+
+  return 0;
 }
