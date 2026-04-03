@@ -10,5 +10,7 @@
 #define OBF 0x1
 #define MAKE_BREAK BIT(7)
 #define ESC_KEY_BREAK 0x81
+#define PREFIX_SPECIAL_KEYS 0xE0
+#define DELAY_US 20000
 
 #endif /* _LCOM_I8042_H */

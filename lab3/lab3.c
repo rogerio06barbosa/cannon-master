@@ -96,37 +96,43 @@ int(kbd_test_poll)() {
 
   while (running) {
 
-    if (util_sys_inb(0x64, &status) != 0)
+    if (util_sys_inb(STATUS_REG, &status) != 0) {
+      tickdelay(micros_to_ticks(DELAY_US));
       continue;
+    }  
 
     if (status & BIT(0)) { 
 
-      if (util_sys_inb(0x60, &data) != 0)
+      if (util_sys_inb(KBC_OB, &data) != 0) {
+        size = 0;
         continue;
+      }  
 
       // verificar erros (parity + timeout)
-      if (status & (BIT(7) | BIT(6)))
+      if (status & (PARITY_ERR | TIMEOUT_ERR)) {
+        size = 0;
         continue;
+      }  
 
       bytes[size] = data;
       size++;
 
-      bool make = true;
-      if (data & BIT(7))
-        make = false;
-
-      if (data == 0xE0)
+      if (data == PREFIX_SPECIAL_KEYS)
         continue;
+
+      bool make = true;
+      if (data & MAKE_BREAK)
+        make = false;
 
       kbd_print_scancode(make, size, bytes);
 
-      if (data == 0x81)
+      if (data == ESC_KEY_BREAK)
         running = false;
 
       size = 0;
     }
 
-    tickdelay(micros_to_ticks(20000));
+    tickdelay(micros_to_ticks(DELAY_US));
   }
 
   return 0;
