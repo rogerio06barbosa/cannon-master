@@ -1,0 +1,48 @@
+#include <lcom/lcf.h>
+
+#include "i8042.h"
+
+static uint8_t scancode = 0;
+static bool error = false;
+
+// 1.Read the status register and check if there was some communications error
+// 2.Read and store a single scancode byte from the KBC Output Buffer
+void (kbc_ih)() {
+    error = false;
+
+    uint8_t status_byte;
+    if (util_sys_inb(STATUS_REG, &status_byte) != 0) { 
+        printf("Error: Cannot read the KBC Status\n");
+        error = true;
+        return;
+    }
+
+    if ((status_byte & PARITY_ERR) != 0) {
+        printf("Parity Error - Invalid data\n");
+        error = true;
+        return;
+    }
+
+    if ((status_byte & TIMEOUT_ERR) != 0) {
+        printf("Timeout Error - Invalid data\n");
+        error = true;
+        return;
+    }
+
+    if ((status_byte & OBF) != 0) {
+        if (util_sys_inb(KBC_OB, &scancode) != 0) {
+            printf("Error: Cannot read Scancodes\n");
+            error = true;
+        }
+    }    
+    else 
+        error = true;
+} 
+
+uint8_t kbd_get_scancode() {
+    return scancode;
+}
+
+bool kbd_has_error() {
+    return error;
+}
