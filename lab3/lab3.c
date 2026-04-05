@@ -195,6 +195,8 @@ int(kbd_test_timed_scan)(uint8_t n) {
                     }   
                   }
                   if (msg.m_notify.interrupts & timer_irq_set) { 
+                      timer_int_handler();
+
                       ticks++;
                       if (ticks >= limit) {
                           running = false;
