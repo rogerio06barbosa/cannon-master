@@ -180,7 +180,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
                       if ((sc & MAKE_BREAK) != 0)
                         make = false;
                       
-                      if (sc == 0xE0) {
+                      if (sc == PREFIX_SPECIAL_KEYS) {
                         ticks = 0;
                         continue;
                       }
