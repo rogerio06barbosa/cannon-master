@@ -44,44 +44,6 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
 
   if (timer_set_frequency(timer, freq) != 0) return 1;
 
-  int ipc_status;
-  message msg;
-  uint8_t bit_no;
-  
-  if (timer_subscribe_int(&bit_no) != 0) return 1;
-
-  int irq_set = BIT(bit_no);
-
-  uint32_t counter = 0;
-
-  while (counter < freq * 60) { // run for 60 seconds
-
-    if (driver_receive(ANY, &msg, &ipc_status) != 0) continue;
-
-    if (is_ipc_notify(ipc_status)) {
-      switch (_ENDPOINT_P(msg.m_source)) {
-
-        case HARDWARE:
-          if (msg.m_notify.interrupts & irq_set) {
-
-            timer_int_handler(); // increments global counter
-
-            counter++;
-
-            if (counter % freq == 0) {
-              timer_print_elapsed_time(); // prints seconds
-            }
-          }
-          break;
-
-        default:
-          break;
-      }
-    }
-  }
-
-  if (timer_unsubscribe_int() != 0) return 1;
-
   return 0;
 }
 
