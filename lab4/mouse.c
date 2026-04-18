@@ -82,3 +82,39 @@ uint8_t mouse_get_scancode() {
 bool mouse_has_error() {
     return error;
 }
+
+static int mouse_write_command(uint8_t cmd) {
+    uint8_t status;
+ 
+    // Wait for IBF to clear before writing 0xD4
+    do {
+        if (util_sys_inb(STATUS_REG, &status) != 0) return 1;
+    } while (status & IBF);
+ 
+    if (sys_outb(STATUS_REG, KBC_WRITE_MOUSE_CMD) != 0) return 1;
+ 
+    // Wait for IBF to clear before writing the command byte
+    do {
+        if (util_sys_inb(STATUS_REG, &status) != 0) return 1;
+    } while (status & IBF);
+ 
+    if (sys_outb(KBC_OB, cmd) != 0) return 1;
+ 
+    // Wait for and consume the ACK byte from the mouse
+    uint8_t ack;
+    int tries = 0;
+    do {
+        tickdelay(micros_to_ticks(DELAY_US));
+        if (util_sys_inb(STATUS_REG, &status) != 0) return 1;
+        if (++tries > 10) return 1;
+    } while (!(status & OBF));
+ 
+    if (util_sys_inb(KBC_OB, &ack) != 0) return 1;
+    if (ack != KBC_ACK) return 1;
+ 
+    return 0;
+}
+
+int mouse_disable_data_reporting() {
+    return mouse_write_command(MOUSE_DISABLE_DR);
+}

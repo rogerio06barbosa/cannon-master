@@ -1,9 +1,9 @@
 PROG = lab4
-SRCS = lab4.c mouse.c
+SRCS = lab4.c mouse.c timer.c utils.c
 
-CFLAGS += -pedantic -DLAB4 -I../lab2
+CFLAGS += -pedantic -DLAB4 
 
 DPADD += ${LIBLCF}
-LDADD += -L../lab2 -llcf -ltimer
+LDADD += -llcf
 
 .include <minix.lcom.mk>
