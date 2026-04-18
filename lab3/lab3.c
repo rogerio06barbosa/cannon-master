@@ -35,12 +35,11 @@ int main(int argc, char *argv[]) {
 int(kbd_test_scan)() {
   int ipc_status;
   message msg;
-  int r, hook_id = 1;
-  uint32_t irq_set = BIT(1);
-  uint8_t bytes[2], size = 0;
+  int r;
+  uint8_t bytes[2], size = 0, bit_no;
   bool running = true;
 
-  if (sys_irqsetpolicy(1, IRQ_REENABLE | IRQ_EXCLUSIVE, &hook_id) != 0)
+  if (kbd_subscribe_int(&bit_no) != 0)
     return 1;
 
   while( running ) { /* You may want to use a different condition */
@@ -52,7 +51,7 @@ int(kbd_test_scan)() {
       if (is_ipc_notify(ipc_status)) { /* received notification */
           switch (_ENDPOINT_P(msg.m_source)) {
               case HARDWARE: /* hardware interrupt notification */
-                  if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
+                  if (msg.m_notify.interrupts & IRQ_SET_KBD) { /* subscribed interrupt */
                     kbc_ih();
 
                     if (!kbd_has_error()) {
@@ -81,7 +80,7 @@ int(kbd_test_scan)() {
       }
   }
 
-  if (sys_irqrmpolicy(&hook_id) != 0)
+  if (kbd_unsubscribe_int() != 0)
     return 1;  
 
   return 0;
@@ -142,21 +141,19 @@ int(kbd_test_timed_scan)(uint8_t n) {
   int ipc_status;
   message msg;
   int r;
-  int kbd_hook_id = 1;
   int timer_hook_id = 0;
-  uint32_t kbd_irq_set = BIT(kbd_hook_id);
   uint32_t timer_irq_set = BIT(timer_hook_id);
   uint8_t bytes[2];
-  uint8_t size = 0;
+  uint8_t size = 0, bit_no;
   bool running = true;
   uint32_t ticks = 0;
   uint32_t limit = n * sys_hz();
 
-  if (sys_irqsetpolicy(1, IRQ_REENABLE | IRQ_EXCLUSIVE, &kbd_hook_id) != 0)
+  if (kbd_subscribe_int(&bit_no) != 0)
     return 1;
     
   if (sys_irqsetpolicy(0, IRQ_REENABLE, &timer_hook_id) != 0) {
-    sys_irqrmpolicy(&kbd_hook_id);
+    sys_irqrmpolicy(&timer_hook_id);
     return 1;
   }
 
@@ -168,7 +165,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
       if (is_ipc_notify(ipc_status)) { 
           switch (_ENDPOINT_P(msg.m_source)) {
               case HARDWARE: 
-                  if (msg.m_notify.interrupts & kbd_irq_set) { 
+                  if (msg.m_notify.interrupts & IRQ_SET_KBD) { 
                     kbc_ih();
 
                     if (!kbd_has_error()) {
@@ -209,8 +206,8 @@ int(kbd_test_timed_scan)(uint8_t n) {
       } 
   }
 
-  if (sys_irqrmpolicy(&kbd_hook_id) != 0)
-    return 1;  
+  if (kbd_unsubscribe_int(&bit_no) != 0) 
+    return 1; 
   if (sys_irqrmpolicy(&timer_hook_id) != 0)
     return 1;
 

@@ -1,7 +1,16 @@
+.vscode
+experiment
+
 lab1/.minix-src
 lab1/.vscode
-experiment
+
 lab2/.vscode
+
 lab3/.vscode
 lab3/.gdbinit
 lab3/*.o
+
+lab4/.vscode
+lab4/.gdbinit
+lab4/*.o
+lab4/lab4
