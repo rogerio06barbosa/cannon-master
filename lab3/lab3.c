@@ -138,13 +138,13 @@ int(kbd_test_poll)() {
   }
 
   uint8_t cmd_byte;
-    if (kbc_read_command_byte(&cmd_byte) != 0) return 1;
+  if (kbc_read_command_byte(&cmd_byte) != 0) return 1;
     
-    // Ativa o bit 0 (Keyboard Interrupts)
-    cmd_byte |= BIT(0); 
+  // Ativa o bit 0 (Keyboard Interrupts)
+  cmd_byte |= BIT(0); 
     
-    if (kbc_write_command_byte(cmd_byte) != 0) return 1;
-    
+  if (kbc_write_command_byte(cmd_byte) != 0) return 1;
+
   return 0;
 }
 
@@ -217,7 +217,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
       } 
   }
 
-  if (kbd_unsubscribe_int(&bit_no) != 0) 
+  if (kbd_unsubscribe_int() != 0) 
     return 1; 
   if (sys_irqrmpolicy(&timer_hook_id) != 0)
     return 1;
