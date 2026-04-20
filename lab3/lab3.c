@@ -58,6 +58,9 @@ int(kbd_test_scan)() {
                       uint8_t sc = kbd_get_scancode();
                       bytes[size] = sc;
                       size++;
+
+                      if (sc == PREFIX_SPECIAL_KEYS)
+                        continue;
                       
                       bool make = true;
                       if ((sc & MAKE_BREAK) != 0)
