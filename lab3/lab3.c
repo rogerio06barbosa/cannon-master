@@ -61,7 +61,7 @@ int(kbd_test_scan)() {
 
                       if (sc == PREFIX_SPECIAL_KEYS)
                         continue;
-                      
+              
                       bool make = true;
                       if ((sc & MAKE_BREAK) != 0)
                         make = false;
@@ -137,6 +137,14 @@ int(kbd_test_poll)() {
     tickdelay(micros_to_ticks(DELAY_US));
   }
 
+  uint8_t cmd_byte;
+    if (kbc_read_command_byte(&cmd_byte) != 0) return 1;
+    
+    // Ativa o bit 0 (Keyboard Interrupts)
+    cmd_byte |= BIT(0); 
+    
+    if (kbc_write_command_byte(cmd_byte) != 0) return 1;
+    
   return 0;
 }
 

@@ -60,6 +60,46 @@ int (kbd_unsubscribe_int)() {
   return 0;
 }
 
+int kbc_read_command_byte(uint8_t *cmd) {
+    uint8_t status;
+    for (int i = 0; i < 10; i++) {
+        util_sys_inb(STATUS_REG, &status);
+        if ((status & IBF) == 0) {
+            sys_outb(STATUS_REG, KBC_READ_CMD);
+            
+            for (int j = 0; j < 10; j++) {
+                util_sys_inb(STATUS_REG, &status);
+                if (status & OBF) {
+                    return util_sys_inb(KBC_OB, cmd);
+                }
+                tickdelay(micros_to_ticks(DELAY_US));
+            }
+        }
+        tickdelay(micros_to_ticks(DELAY_US));
+    }
+    return 1;
+}
+
+int kbc_write_command_byte(uint8_t cmd) {
+    uint8_t status;
+    for (int i = 0; i < 10; i++) {
+        util_sys_inb(STATUS_REG, &status);
+        if ((status & IBF) == 0) {
+            sys_outb(STATUS_REG, KBC_WRITE_CMD); 
+            
+            for (int j = 0; j < 10; j++) {
+                util_sys_inb(STATUS_REG, &status);
+                if ((status & IBF) == 0) {
+                    return sys_outb(KBC_OB, cmd);
+                }
+                tickdelay(micros_to_ticks(DELAY_US));
+            }
+        }
+        tickdelay(micros_to_ticks(DELAY_US));
+    }
+    return 1;
+}
+
 uint8_t kbd_get_scancode() {
     return scancode;
 }
