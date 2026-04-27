@@ -1,10 +1,5 @@
-#include <lcom/lcf.h>
-
 #include "i8042.h"
-
-static volatile uint8_t scancode = 0;
-static volatile bool error = false;
-static int kbd_hook_id = 1;
+#include "kbc.h" 
 
 // 1.Read the status register and check if there was some communications error
 // 2.Read and store a single scancode byte from the KBC Output Buffer
@@ -13,11 +8,17 @@ void (kbc_ih)() {
 
     uint8_t status_byte;
     uint8_t local_sc;
+
     if (util_sys_inb(STATUS_REG, &status_byte) != 0) { 
         printf("Error: Cannot read the KBC Status\n");
         error = true;
         return;
     }
+
+    if ((status_byte & OBF) != 1) {
+        error = true;
+        return;
+    }        
 
     if ((status_byte & PARITY_ERR) != 0) {
         printf("Parity Error - Invalid data\n");
@@ -41,24 +42,6 @@ void (kbc_ih)() {
     else 
         error = true;
 } 
-
-int (kbd_subscribe_int)(uint8_t *bit_no) {
-  if (bit_no == NULL) return 1;
-
-  *bit_no = (uint8_t) kbd_hook_id;
-
-  if(sys_irqsetpolicy(IRQ_KBD, IRQ_REENABLE | IRQ_EXCLUSIVE, &kbd_hook_id) != 0)
-    return 1;
-
-  return 0;
-}
-
-int (kbd_unsubscribe_int)() {
-  if(sys_irqrmpolicy(&kbd_hook_id) != 0)
-    return 1;
-
-  return 0;
-}
 
 int kbc_read_command_byte(uint8_t *cmd) {
     uint8_t status;
@@ -100,10 +83,64 @@ int kbc_write_command_byte(uint8_t cmd) {
     return 1;
 }
 
-uint8_t kbd_get_scancode() {
-    return scancode;
+/*
+#include "i8042.h"
+#include "kbc.h"
+
+int (kbc_read_status)(uint8_t *status) {
+    if (status == NULL) return 1;
+    return util_sys_inb(STATUS_REG, status); 
 }
 
-bool kbd_has_error() {
-    return error;
+int (kbc_write_command)(uint8_t port, uint8_t cmd) {
+    uint8_t status;
+ 
+    for (int i = 0; i < 10; i++) {
+        if (kbc_read_status(&status) != 0) return 1;
+        
+        if (!(status & IBF)) {
+            return sys_outb(port, cmd);
+        }
+        tickdelay(micros_to_ticks(DELAY_US));
+    }
+
+    return 1;
 }
+
+int (kbc_read_output)(uint8_t port, uint8_t *data, uint8_t mouse) {
+    uint8_t status;
+    int tries = 0;
+
+    while (tries < 10) {
+        if (util_sys_inb(STATUS_REG, &status) != 0) {
+            return 1;
+        }
+
+        if (status & OBF) {
+            
+            if (status & (PARITY_ERR | TIMEOUT_ERR)) {
+                printf("KBC Error: Parity or Timeout bit set\n");
+                return 1;
+            }
+
+            if (mouse && !(status & AUX)) {
+                tickdelay(micros_to_ticks(DELAY_US));
+                tries++;
+                continue;
+            }
+            if (!mouse && (status & AUX)) {
+                tickdelay(micros_to_ticks(DELAY_US));
+                tries++;
+                continue;
+            }
+
+            return util_sys_inb(port, data);
+        }
+
+        tickdelay(micros_to_ticks(DELAY_US));
+        tries++;
+    }
+
+    return 1; 
+}
+*/

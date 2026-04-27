@@ -1,12 +1,4 @@
-#include "i8042.h"
 #include "mouse.h"
-#include "kbc.h"
-
-static volatile uint8_t scancode = 0;
-static volatile bool error = false;
-static int mouse_hook_id = 2;
-static uint8_t packet_bytes[3];
-static uint8_t byte_index = 0;
 
 void (mouse_ih)() {
   uint8_t status;
@@ -90,7 +82,7 @@ int (mouse_write_command)(uint8_t cmd) {
     return 1;
 }
 
-int mouse_disable_data_reporting() {
+int (mouse_disable_data_reporting)() {
     return mouse_write_command(MOUSE_DISABLE_DR);
 }
 

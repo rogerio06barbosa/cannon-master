@@ -1,13 +1,4 @@
-#include <lcom/lcf.h>
 #include <lcom/timer.h>
-
-#include <stdint.h>
-
-#include "i8254.h"
-
-static int hook_id = 0;
-int timer_count = 0;
-
 
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
 

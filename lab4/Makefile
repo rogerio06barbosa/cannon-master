@@ -1,6 +1,6 @@
 PROG = lab4
 
-SRCS = lab4.c mouse.c kbc.c 
+SRCS = lab4.c mouse.c
 
 CFLAGS += -pedantic -DLAB4
 CFLAGS += -I../lab2
