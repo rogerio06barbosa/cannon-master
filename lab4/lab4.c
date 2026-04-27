@@ -37,7 +37,7 @@ int main(int argc, char *argv[]) {
 
 
 int (mouse_test_packet)(uint32_t cnt) {   
-    int ipc_status;
+    int ipc_status, r;
     message msg;
     uint8_t bit_no;
 
@@ -47,10 +47,15 @@ int (mouse_test_packet)(uint32_t cnt) {
     uint32_t irq_set = BIT(bit_no);
 
     while (cnt > 0) {
-        if (driver_receive(ANY, &msg, &ipc_status)) continue;
+        if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0) {
+            printf("driver_receive failed with: %d", r);
+            continue;
+        }
         if (is_ipc_notify(ipc_status) && _ENDPOINT_P(msg.m_source) == HARDWARE) {
             if (msg.m_notify.interrupts & irq_set) {
                 mouse_ih();
+
+                if (mouse_has_error()) continue;
                 
                 if (mouse_packet_ready()) {
                     struct packet p;
@@ -69,7 +74,7 @@ int (mouse_test_packet)(uint32_t cnt) {
 }
 
 int (mouse_test_async)(uint8_t idle_time) {
-    int ipc_status;
+    int ipc_status, r;
     message msg;
     uint8_t mouse_bit_no, timer_bit_no;
 
@@ -92,7 +97,10 @@ int (mouse_test_async)(uint8_t idle_time) {
     uint32_t idle_ticks = (uint32_t)idle_time * sys_hz();  // total ticks for idle_time seconds
 
     while (timer_counter < idle_ticks) {
-        if (driver_receive(ANY, &msg, &ipc_status)) continue;
+        if ((r = driver_receive(ANY, &msg, &ipc_status)) != 0) {
+            printf("driver_receive failed with: %d", r);
+            continue;
+        }
         if (is_ipc_notify(ipc_status) && _ENDPOINT_P(msg.m_source) == HARDWARE) {
             
             if (msg.m_notify.interrupts & timer_irq_set) {
@@ -102,6 +110,9 @@ int (mouse_test_async)(uint8_t idle_time) {
 
             if (msg.m_notify.interrupts & mouse_irq_set) {
                 mouse_ih();
+
+                if (mouse_has_error()) continue;
+
                 if (mouse_packet_ready()) {
                     struct packet p;
                     mouse_get_packet(&p);
