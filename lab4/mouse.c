@@ -21,7 +21,7 @@ void (mouse_ih)() {
                 return;
             }
             
-            if (md.byte_index == 0 && !(data & BIT(3))) return;
+            if (md.byte_index == 0 && !(data & AUX)) return;
 
             md.packet_bytes[md.byte_index++] = data;
             kbc_data->error = false;
@@ -103,17 +103,20 @@ bool (mouse_has_error)() {
     return kbc_data->error;
 }
 
-int (handle_mouse)(uint32_t *irq_set, void (*func)(void *),  uint32_t *mouse_set) {
-   if (*irq_set & *mouse_set) {
-        mouse_ih();    
-        func(&md); 
+int (handle_mouse)(uint32_t *irq_set, void (*func)(),  uint32_t *mouse_set) {
+    if (*irq_set & *mouse_set) {
+        mouse_ih(); 
 
+        if (mouse_has_error()) return 1;
+        
         if (mouse_packet_ready()) {
             struct packet p;
             mouse_get_packet(&p);
             mouse_print_packet(&p);
+
+            if (func != NULL) func(); 
         }
     }    
     
-    return 0;
+    return 0; 
 }

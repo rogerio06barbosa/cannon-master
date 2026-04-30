@@ -4,6 +4,7 @@
 #include <lcom/lcf.h>
 #include "../lab3/i8042.h"
 #include "../lab3/kbc.h"
+#include "../lab2/timer.h"
 
 typedef struct {
     uint8_t scancode; //= 0;
@@ -12,7 +13,6 @@ typedef struct {
     uint8_t byte_index; //= 0;
     uint32_t irq_set;
     uint8_t bit_no;  
-    uint32_t counter;
 } MouseData;
 
 MouseData* (get_mouse_data)();
@@ -27,6 +27,6 @@ int (mouse_write_command)(uint8_t cmd);
 int (mouse_disable_data_reporting)();
 uint8_t (mouse_get_scancode)();
 bool (mouse_has_error)();
-int (handle_mouse)(uint32_t *irq_set, void (*func)(void*), uint32_t *mouse_set);
+int (handle_mouse)(uint32_t *irq_set, void (*func)(), uint32_t *mouse_set);
 
 #endif /* _LCOM_MOUSE_H */

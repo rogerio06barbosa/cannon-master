@@ -1,9 +1,19 @@
 #include "timer.h"
 
 static TimerData td;  
+static CounterData cd;  
+static TicksData tckd;  
 
 TimerData* (get_timer_data)() {
   return &td;
+}
+
+CounterData* (get_counter_data)() {
+  return &cd;
+}
+
+TicksData* (get_ticks_data)() {
+  return &tckd;
 }
 
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
@@ -56,7 +66,7 @@ int (timer_unsubscribe_int)() {
 }
 
 void (timer_int_handler)() {
-  td.counter++;
+  cd.counter++;
 }
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
@@ -115,24 +125,25 @@ int (timer_display_conf)(uint8_t timer, uint8_t st,
   return 0;
 }
 
-int (handle_timer)(uint32_t *irq_set, void (*func)(void *),  uint32_t *timer_set) {
+int (handle_timer)(uint32_t *irq_set, void (*func)(),  uint32_t *timer_set) {
     if (*irq_set & *timer_set) {
         timer_int_handler();
-        func(&td);
+
+        if (func != NULL) func();
     }
 
     return 0;
 }
 
 int (handle_timer_int)(uint32_t *irq_set, uint32_t *timer_set) {
-  if (*irq_set & *timer_set) {
-        timer_int_handler();
+    if (*irq_set & *timer_set) {
+      timer_int_handler();
 
-        if (td.counter % 60 == 0)
-          timer_print_elapsed_time();
-  }
+      if (cd.counter % 60 == 0)
+        timer_print_elapsed_time();
+    }
 
-  return 0;
+    return 0;
 }
 
 uint32_t (get_idle_ticks)(uint8_t idle_time) {
@@ -140,33 +151,33 @@ uint32_t (get_idle_ticks)(uint8_t idle_time) {
 }
 
 int (timer_loop_condition)(uint8_t time) {
-  return td.counter < time * 60;
+  return cd.counter < time * 60;
 }
 
 uint32_t (get_limit)(uint8_t n) {
   return n * sys_hz();
 }
 
-void (dec_ticks)(void *data) {
-    data->ticks -= 1; 
+void (dec_ticks)() {
+    tckd.idle_ticks -= 1; 
 }
 
-void (inc_ticks)(void *data) {
-    data->ticks += 1; 
+void (inc_ticks)() {
+    tckd.idle_ticks += 1; 
 }
 
-void (reset_ticks)(void *data) {
-    data->ticks = 0; 
+void (reset_ticks)() {
+    tckd.idle_ticks = 0; 
 }
 
-void (dec_counter)(void *data) {
-    data->counter -= 1; 
+void (dec_counter)() {
+    cd.counter -= 1; 
 }
 
-void (inc_counter)(void *data) {
-    data->counter += 1; 
+void (inc_counter)() {
+    cd.counter += 1; 
 }
 
-void (reset_counter)(void *data) {
-    data->counter = 0; 
+void (reset_counter)() {
+    cd.counter = 0; 
 }

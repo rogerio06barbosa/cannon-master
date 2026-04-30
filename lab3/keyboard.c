@@ -107,7 +107,8 @@ bool (kbd_has_error)() {
 int (handle_kbd_with_data)(uint32_t *irq_set, void *data, void (*func)(void *),  uint32_t *kbd_set) {
     if (*irq_set & *kbd_set) {
         kbc_ih();
-        func(data);
+
+        if (func != NULL) func(data);
     }
 
     return 0;

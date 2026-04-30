@@ -5,7 +5,6 @@
 #include <stdio.h>
 
 #include "mouse.h"
-#include "../lab2/timer.h"
 #include "../lab2/int.h"
 
 
@@ -38,21 +37,20 @@ int main(int argc, char *argv[]) {
 int (mouse_test_packet)(uint32_t cnt) { 
     MouseData* mouse_data = get_mouse_data();
     IntData* int_data = get_int_data();
+    CounterData* counter_data = get_counter_data();
 
     if (mouse_enable_data_reporting() != 0) return 1;
     if (mouse_subscribe_int(&mouse_data->bit_no) != 0) return 1;
     
     bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);
     int_data->irq_set = 0;
-    mouse_data->counter = cnt / 3;
+    counter_data->counter = cnt;
 
-    while (mouse_data->counter > 0) {
+    while (counter_data->counter > 0) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
                 handle_mouse(&int_data->irq_set, dec_counter, &mouse_data->irq_set);
-
-                if (mouse_data->counter == 0) break;
             } break;
 
             case 0: {
@@ -78,6 +76,8 @@ int (mouse_test_async)(uint8_t idle_time) {
     MouseData* mouse_data = get_mouse_data();
     TimerData* timer_data = get_timer_data();
     IntData* int_data = get_int_data();
+    CounterData* counter_data = get_counter_data();
+    TicksData* ticks_data = get_ticks_data();
 
     if (mouse_enable_data_reporting() != 0) {
         return 1;
@@ -93,18 +93,19 @@ int (mouse_test_async)(uint8_t idle_time) {
     bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);    
     bit_no_to_irq_set(&timer_data->irq_set, timer_data->bit_no);
     
-    timer_data->counter = 0; // counts timer interrupts                  
-    timer_data->idle_ticks = get_idle_ticks(idle_time);  // total ticks for idle_time seconds
+    counter_data->counter = 0; // counts timer interrupts                  
+    ticks_data->idle_ticks = get_idle_ticks(idle_time);  // total ticks for idle_time seconds
     int_data->irq_set = 0;
 
-    while (timer_data->counter < timer_data->idle_ticks) {
+    while (counter_data->counter < ticks_data->idle_ticks) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
+                printf("Counter 1: %d\n", counter_data->counter);
                 handle_timer(&int_data->irq_set, inc_counter, &timer_data->irq_set);
-                //handle_timer_int(&irq_set, &timer_counter, &timer_irq_set);
-                handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set);
-                reset_counter(&timer_data);
+                printf("Counter 2: %d\n", counter_data->counter);
+                if (handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set)) continue;
+                printf("Counter 3: %d\n", counter_data->counter);
             } break;
 
             case 0: {
