@@ -1,6 +1,6 @@
 PROG = lab3
 
-SRCS = lab3.c kbc.c
+SRCS = lab3.c kbc.c keyboard.c
 
 CFLAGS += -pedantic -DLAB3
 CFLAGS += -I../lab2

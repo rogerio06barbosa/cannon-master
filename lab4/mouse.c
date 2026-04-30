@@ -1,50 +1,59 @@
 #include "mouse.h"
 
+static MouseData md;
+
+MouseData* (get_mouse_data)() {
+    return &md;
+}
+
 void (mouse_ih)() {
-  uint8_t status;
+    KbcData* kbc_data = get_kbc_data();
+
+    uint8_t status;
+
     if (util_sys_inb(STATUS_REG, &status) != 0) return;
 
     if (status & OBF) {
         uint8_t data;
         if (util_sys_inb(KBC_OB, &data) == 0) {
             if (status & (PARITY_ERR | TIMEOUT_ERR)) {
-                error = true;
+                kbc_data->error = true;
                 return;
             }
             
-            if (byte_index == 0 && !(data & BIT(3))) return;
+            if (md.byte_index == 0 && !(data & BIT(3))) return;
 
-            packet_bytes[byte_index++] = data;
-            error = false;
+            md.packet_bytes[md.byte_index++] = data;
+            kbc_data->error = false;
         }
     }
 }
 
 bool (mouse_packet_ready)() {
-    return byte_index == 3;
+    return md.byte_index == 3;
 }
 
 void (mouse_get_packet)(struct packet *p) {
-    mouse_parse_packet(packet_bytes, p);
-    byte_index = 0; 
+    mouse_parse_packet(md.packet_bytes, p);
+    md.byte_index = 0; 
 }
 
 int (mouse_subscribe_int)(uint8_t *bit_no) {
-  if (bit_no == NULL) return 1;
+    md.hook_id = 2;
+    
+    *bit_no = (uint8_t) md.hook_id;
 
-  *bit_no = (uint8_t) mouse_hook_id;
+    if(sys_irqsetpolicy(IRQ_MOUSE, IRQ_REENABLE | IRQ_EXCLUSIVE, &md.hook_id) != 0)
+        return 1;
 
-  if(sys_irqsetpolicy(IRQ_MOUSE, IRQ_REENABLE | IRQ_EXCLUSIVE, &mouse_hook_id) != 0)
-    return 1;
-
-  return 0;
+    return 0;
 }
 
 int (mouse_unsubscribe_int)() {
-  if(sys_irqrmpolicy(&mouse_hook_id) != 0)
-    return 1;
+    if(sys_irqrmpolicy(&md.hook_id) != 0)
+        return 1;
 
-  return 0;
+    return 0;
 }
 
 void (mouse_parse_packet)(uint8_t *packet, struct packet *p) {
@@ -67,9 +76,8 @@ int (mouse_write_command)(uint8_t cmd) {
     uint8_t response;
 
     for (int i = 0; i < 10; i++) {
-        if (kbc_write_command(STATUS_REG, KBC_WRITE_MOUSE_CMD) != 0) return 1;
-        
-        if (kbc_write_command(KBC_OB, cmd) != 0) return 1;
+        if (kbc_write(STATUS_REG, KBC_WRITE_MOUSE_CMD) != 0) return 1;
+        if (kbc_write(KBC_OB, cmd) != 0) return 1;
         
         tickdelay(micros_to_ticks(DELAY_US));
         if (util_sys_inb(KBC_OB, &response) != 0) return 1;
@@ -86,10 +94,26 @@ int (mouse_disable_data_reporting)() {
     return mouse_write_command(MOUSE_DISABLE_DR);
 }
 
-uint8_t mouse_get_scancode() {
-    return scancode;
+uint8_t (mouse_get_scancode)() {
+    return md.scancode;
 }
 
-bool mouse_has_error() {
-    return error;
+bool (mouse_has_error)() {
+    KbcData* kbc_data = get_kbc_data();
+    return kbc_data->error;
+}
+
+int (handle_mouse)(uint32_t *irq_set, void (*func)(void *),  uint32_t *mouse_set) {
+   if (*irq_set & *mouse_set) {
+        mouse_ih();    
+        func(&md); 
+
+        if (mouse_packet_ready()) {
+            struct packet p;
+            mouse_get_packet(&p);
+            mouse_print_packet(&p);
+        }
+    }    
+    
+    return 0;
 }

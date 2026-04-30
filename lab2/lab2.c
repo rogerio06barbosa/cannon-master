@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "timer.h"
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -30,11 +31,12 @@ int main(int argc, char *argv[]) {
 }
 
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
-  uint8_t status_byte;
-  if (timer_get_conf(timer, &status_byte) != 0) {
+  TimerData* timer_data = get_timer_data();
+
+  if (timer_get_conf(timer, &timer_data->status) != 0) {
         return 1;
     }
-  if (timer_display_conf(timer, status_byte, field) != 0) {
+  if (timer_display_conf(timer, timer_data->status, field) != 0) {
         return 1;
     }
   return 0;
@@ -47,41 +49,36 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
   return 0;
 }
 
-extern int timer_count;
-
 int(timer_test_int)(uint8_t time) {
-  int ipc_status;
-  message msg;
-  uint8_t bit_no;
+  TimerData* timer_data = get_timer_data();
+  IntData* int_data = get_int_data();
 
-  if (timer_subscribe_int(&bit_no) != 0) {
+  if (timer_subscribe_int(&timer_data->bit_no) != 0) {
     return 1;
   }
-  uint32_t irq_set = BIT(bit_no);
-  timer_count = 0;
 
-  while (timer_count < time * 60) {
-    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
-      continue;
-    }
-    if (is_ipc_notify(ipc_status)) {
-      switch (_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:
-          if (msg.m_notify.interrupts & irq_set) {
-            timer_int_handler(); 
-            
-            if (timer_count % 60 == 0) {
-              timer_print_elapsed_time();
-            }
-          }
-          break;
-        default:
-          break;
+  bit_no_to_irq_set(&timer_data->irq_set, timer_data->bit_no);
+
+  while (timer_loop_condition(time)) {
+    switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+      case 0xFF: {
+          // READY
+          handle_timer_int(&int_data->irq_set, &timer_data->irq_set);
+      } break;
+
+      case 0: {
+          // NOT READY
+          // do nothing
+      } break;
+
+      default: {
+          // ERROR
+          printf("driver_receive failed with: %d", int_data->r);
       }
     }
   }
-  if (timer_unsubscribe_int() != 0) {
-    return 1;
-  }
+  
+  if (timer_unsubscribe_int() != 0) return 1;
+  
   return 0;
 }

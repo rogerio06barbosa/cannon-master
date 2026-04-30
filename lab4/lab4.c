@@ -5,6 +5,8 @@
 #include <stdio.h>
 
 #include "mouse.h"
+#include "../lab2/timer.h"
+#include "../lab2/int.h"
 
 
 // Any header files included below this line should have been created by you
@@ -33,59 +35,24 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-int get_irq_set(uint32_t *irq_set, int *ipc_status, message *msg) {
-    int r = 0;
-    if ((r = driver_receive(ANY, msg, ipc_status))) {
-        return r;
-    }
-    if (is_ipc_notify(*ipc_status) && _ENDPOINT_P(msg->m_source) == HARDWARE) {
-        *irq_set = msg->m_notify.interrupts;
-        return 0xFF; // READY
-    }
-    return 0; // NOT READY
-}
-
-int handle_timer_with_data(uint32_t *irq_set, void *data, void (*func)(void *),  uint32_t *timer_set) {
-    if (*irq_set & *timer_set) {
-        timer_int_handler();
-        func(data);
-    }
-
-    return 0;
-}
-
-void dec_counter(void *data) {
-    CounterData *cd = data;
-    cd->counter -= 1; 
-}
-
-void inc_counter(void *data) {
-    CounterData *cd = data;
-    cd->counter += 1; 
-}
-
-void reset_counter(void *data) {
-    CounterData *cd = data;
-    cd->counter = 0; 
-}
-
-int (mouse_test_packet)(uint32_t cnt) {   
-    int ipc_status, r;
-    message msg;
-    uint8_t bit_no;
+int (mouse_test_packet)(uint32_t cnt) { 
+    MouseData* mouse_data = get_mouse_data();
+    IntData* int_data = get_int_data();
 
     if (mouse_enable_data_reporting() != 0) return 1;
-    if (mouse_subscribe_int(&bit_no) != 0) return 1;
+    if (mouse_subscribe_int(&mouse_data->bit_no) != 0) return 1;
     
-    uint32_t mouse_irq_set = BIT(bit_no);
-    uint32_t irq_set = 0;
-    CounterData cd = {0}; // counts timer interrupts
-    cd.counter = cnt;
-    while (cd.counter > 0) {
-        switch (r = get_irq_set(&irq_set, &ipc_status, &msg)) {
+    bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);
+    int_data->irq_set = 0;
+    mouse_data->counter = cnt / 3;
+
+    while (mouse_data->counter > 0) {
+        switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
-                handle_mouse_with_data(&irq_set, &cd, dec_counter, &mouse_irq_set);
+                handle_mouse(&int_data->irq_set, dec_counter, &mouse_data->irq_set);
+
+                if (mouse_data->counter == 0) break;
             } break;
 
             case 0: {
@@ -95,7 +62,7 @@ int (mouse_test_packet)(uint32_t cnt) {
 
             default: {
                 // ERROR
-                printf("driver_receive failed with: %d", r);
+                printf("driver_receive failed with: %d", int_data->r);
             }
         }
     }
@@ -108,34 +75,36 @@ int (mouse_test_packet)(uint32_t cnt) {
 
 
 int (mouse_test_async)(uint8_t idle_time) {
-    int ipc_status, r;
-    message msg;
-    uint8_t mouse_bit_no, timer_bit_no;
+    MouseData* mouse_data = get_mouse_data();
+    TimerData* timer_data = get_timer_data();
+    IntData* int_data = get_int_data();
 
     if (mouse_enable_data_reporting() != 0) {
         return 1;
     }
 
-    if (mouse_subscribe_int(&mouse_bit_no) != 0) return 1;
+    if (mouse_subscribe_int(&mouse_data->bit_no) != 0) return 1;
 
-    if (timer_subscribe_int(&timer_bit_no) != 0) {
+    if (timer_subscribe_int(&timer_data->bit_no) != 0) {
         mouse_unsubscribe_int();
         return 1;
     }
 
-    uint32_t mouse_irq_set = BIT(mouse_bit_no);
-    uint32_t timer_irq_set = BIT(timer_bit_no);
-    // uint32_t timer_counter = 0;                  // counts timer interrupts
-    uint32_t idle_ticks = (uint32_t)idle_time * sys_hz();  // total ticks for idle_time seconds
-    uint32_t irq_set = 0;
-    CounterData cd = {0}; // counts timer interrupts
-    while (cd.counter < idle_ticks) {
-        switch (r = get_irq_set(&irq_set, &ipc_status, &msg)) {
+    bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);    
+    bit_no_to_irq_set(&timer_data->irq_set, timer_data->bit_no);
+    
+    timer_data->counter = 0; // counts timer interrupts                  
+    timer_data->idle_ticks = get_idle_ticks(idle_time);  // total ticks for idle_time seconds
+    int_data->irq_set = 0;
+
+    while (timer_data->counter < timer_data->idle_ticks) {
+        switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
-                handle_timer_with_data(&irq_set, &cd, inc_counter, &timer_irq_set);
+                handle_timer(&int_data->irq_set, inc_counter, &timer_data->irq_set);
                 //handle_timer_int(&irq_set, &timer_counter, &timer_irq_set);
-                handle_mouse_with_data(&irq_set, &cd, reset_counter, &mouse_irq_set);
+                handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set);
+                reset_counter(&timer_data);
             } break;
 
             case 0: {
@@ -145,7 +114,7 @@ int (mouse_test_async)(uint8_t idle_time) {
 
             default: {
                 // ERROR
-                printf("driver_receive failed with: %d", r);
+                printf("driver_receive failed with: %d", int_data->r);
             }
         }
     }
@@ -154,6 +123,5 @@ int (mouse_test_async)(uint8_t idle_time) {
     if (mouse_unsubscribe_int() != 0) return 1;
     if (mouse_disable_data_reporting() != 0) return 1;
  
-    return 0;
- 
+    return 0; 
 }

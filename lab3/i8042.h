@@ -24,7 +24,8 @@
 #define DELAY_US 20000
 
 #define KBC_WRITE_MOUSE_CMD 0xD4 
-#define KBC_READ_CMD_BYTE 0x20 
+#define KBC_READ_CMD 0x20 
+#define KBC_WRITE_CMD 0x60
 
 #define MOUSE_DISABLE_DR 0xF5 
 #define MOUSE_ENABLE_DR 0xF4  

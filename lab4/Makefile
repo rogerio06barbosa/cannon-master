@@ -3,12 +3,14 @@ PROG = lab4
 SRCS = lab4.c mouse.c
 
 CFLAGS += -pedantic -DLAB4
-CFLAGS += -I../lab2
+CFLAGS += -I../lab2 -I../lab3
 
 DPADD += ${LIBLCF}
 LDADD += -llcf
 
 LDFLAGS += -L../lab2
 LDADD += -Wl,--whole-archive -ltimer -Wl,--no-whole-archive
+
+LDADD += ../lab3/kbc.o
 
 .include <minix.lcom.mk>

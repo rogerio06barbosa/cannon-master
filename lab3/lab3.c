@@ -5,8 +5,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "i8042.h"
 #include "kbc.h"
+#include "keyboard.h"
+#include "../lab2/timer.h"
+#include "../lab2/int.h"
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -33,194 +35,108 @@ int main(int argc, char *argv[]) {
 }
 
 int(kbd_test_scan)() {
-  int ipc_status;
-  message msg;
-  int r;
-  uint8_t bytes[2], size = 0, bit_no;
-  bool running = true;
+  KeyboardData* kbd_data = get_kbd_data();
+  IntData* int_data = get_int_data();
 
-  if (kbd_subscribe_int(&bit_no) != 0)
+  if (kbd_subscribe_int(&kbd_data->bit_no) != 0)
     return 1;
 
-  while( running ) { /* You may want to use a different condition */
+  kbd_data->running = true;
+
+  while( kbd_data->running ) { /* You may want to use a different condition */
       /* Get a request message. */
-      if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
-          printf("driver_receive failed with: %d", r);
-          continue;
+    switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+      case 0xFF: {
+          // READY
+          handle_kbd_int();
+      } break;
+
+      case 0: {
+          // NOT READY
+          // do nothing
+      } break;
+
+      default: {
+          // ERROR
+          printf("driver_receive failed with: %d", int_data->r);
       }
-      if (is_ipc_notify(ipc_status)) { /* received notification */
-          switch (_ENDPOINT_P(msg.m_source)) {
-              case HARDWARE: /* hardware interrupt notification */
-                  if (msg.m_notify.interrupts & IRQ_SET_KBD) { /* subscribed interrupt */
-                    kbc_ih();
+    }
+  }  
 
-                    if (!kbd_has_error()) {
-                      uint8_t sc = kbd_get_scancode();
-                      bytes[size] = sc;
-                      size++;
-
-                      if (sc == PREFIX_SPECIAL_KEYS)
-                        continue;
-              
-                      bool make = true;
-                      if ((sc & MAKE_BREAK) != 0)
-                        make = false;
-                      
-                      kbd_print_scancode(make, size, bytes);
-                      
-                      if (sc == ESC_KEY_BREAK)
-                        running = false;
-                      
-                      size = 0;
-                    }   
-                  }
-                  break;
-              default:
-                  break; /* no other notifications expected: do nothing */
-          }
-      } else { /* received a standard message, not a notification */
-          /* no standard messages expected: do nothing */
-      }
-  }
-
-  if (kbd_unsubscribe_int() != 0)
-    return 1;  
+  if (kbd_unsubscribe_int() != 0) return 1;  
 
   return 0;
 }
 
 int(kbd_test_poll)() {
+  KeyboardData* kbd_data = get_kbd_data();
 
-  uint8_t status, data;
-  uint8_t bytes[2];
-  uint8_t size = 0;
-  bool running = true;
+  kbd_data->running = true;
 
-  while (running) {
-
-    if (util_sys_inb(STATUS_REG, &status) != 0) {
-      tickdelay(micros_to_ticks(DELAY_US));
-      continue;
-    }  
-
-    if (status & BIT(0)) { 
-
-      if (util_sys_inb(KBC_OB, &data) != 0) {
-        size = 0;
-        continue;
-      }  
-
-      // verificar erros (parity + timeout)
-      if (status & (PARITY_ERR | TIMEOUT_ERR)) {
-        size = 0;
-        continue;
-      }  
-
-      bytes[size] = data;
-      size++;
-
-      if (data == PREFIX_SPECIAL_KEYS)
-        continue;
-
-      bool make = true;
-      if (data & MAKE_BREAK)
-        make = false;
-
-      kbd_print_scancode(make, size, bytes);
-
-      if (data == ESC_KEY_BREAK)
-        running = false;
-
-      size = 0;
-    }
-
-    tickdelay(micros_to_ticks(DELAY_US));
+  while (kbd_data->running) {
+    handle_kbd_poll(); 
   }
 
-  uint8_t cmd_byte;
-  if (kbc_read_command_byte(&cmd_byte) != 0) return 1;
-    
-  // Ativa o bit 0 (Keyboard Interrupts)
-  cmd_byte |= BIT(0); 
-    
-  if (kbc_write_command_byte(cmd_byte) != 0) return 1;
+  if (kbc_restore_interrupts() != 0)
+    return 1;
 
   return 0;
 }
 
 int(kbd_test_timed_scan)(uint8_t n) {
-  int ipc_status;
-  message msg;
-  int r;
-  int timer_hook_id = 0;
-  uint32_t timer_irq_set = BIT(timer_hook_id);
-  uint8_t bytes[2];
-  uint8_t size = 0, bit_no;
-  bool running = true;
-  uint32_t ticks = 0;
-  uint32_t limit = n * sys_hz();
+  KeyboardData* kbd_data = get_kbd_data();
+  TimerData* timer_data = get_timer_data();
+  IntData* int_data = get_int_data();
 
-  if (kbd_subscribe_int(&bit_no) != 0)
+  kbd_data->running = true;
+
+  timer_data->ticks = 0;
+  timer_data->limit = get_limit(n);
+
+  kbd_data->size = 0;
+
+  if (kbd_subscribe_int(&kbd_data->bit_no) != 0)
     return 1;
-    
-  if (sys_irqsetpolicy(0, IRQ_REENABLE, &timer_hook_id) != 0) {
-    sys_irqrmpolicy(&timer_hook_id);
+  
+  if (timer_subscribe_int(&timer_data->bit_no) != 0) {
+    kbd_unsubscribe_int();
     return 1;
   }
 
-  while( running ) { 
-      if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
-          printf("driver_receive failed with: %d", r);
-          continue;
-      }
-      if (is_ipc_notify(ipc_status)) { 
-          switch (_ENDPOINT_P(msg.m_source)) {
-              case HARDWARE: 
-                  if (msg.m_notify.interrupts & IRQ_SET_KBD) { 
-                    kbc_ih();
+  bit_no_to_irq_set(&timer_data->irq_set, timer_data->bit_no);
+  bit_no_to_irq_set(&kbd_data->irq_set, kbd_data->bit_no);
 
-                    if (!kbd_has_error()) {
-                      uint8_t sc = kbd_get_scancode();
-                      bytes[size] = sc;
-                      size++;
-                      
-                      bool make = true;
-                      if ((sc & MAKE_BREAK) != 0)
-                        make = false;
-                      
-                      if (sc == PREFIX_SPECIAL_KEYS) {
-                        ticks = 0;
-                        continue;
-                      }
-                      
-                      kbd_print_scancode(make, size, bytes);
-                      
-                      if (sc == ESC_KEY_BREAK)
-                        running = false;
-                      
-                      size = 0;
-                      ticks = 0;
-                    }   
-                  }
-                  if (msg.m_notify.interrupts & timer_irq_set) { 
-                      timer_int_handler();
-
-                      ticks++;
-                      if (ticks >= limit) {
-                          running = false;
-                      }
-                  }
-                  break;
-              default:
-                  break; 
+  while( kbd_data->running ) { 
+    switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+      case 0xFF: {
+          // READY
+          if (int_data->irq_set & kbd_data->irq_set) {
+            handle_kbd_int();
+            timer_data->ticks = 0;
           }
-      } 
-  }
+          
+          if (int_data->irq_set & timer_data->irq_set) {
+            handle_timer(&int_data->irq_set, inc_ticks, &timer_data->irq_set);
 
-  if (kbd_unsubscribe_int() != 0) 
-    return 1; 
-  if (sys_irqrmpolicy(&timer_hook_id) != 0)
-    return 1;
+            if (timer_data->ticks >= timer_data->limit) 
+              kbd_data->running = false;
+          }
+      } break;
+
+      case 0: {
+          // NOT READY
+          // do nothing
+      } break;
+
+      default: {
+          // ERROR
+          printf("driver_receive failed with: %d", int_data->r);
+      }
+    }
+  }  
+
+  if (kbd_unsubscribe_int() != 0) return 1; 
+  if (timer_unsubscribe_int() != 0) return 1;
 
   return 0;
 }
