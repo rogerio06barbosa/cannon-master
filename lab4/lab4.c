@@ -101,11 +101,8 @@ int (mouse_test_async)(uint8_t idle_time) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
-                printf("Counter 1: %d\n", counter_data->counter);
-                handle_timer(&int_data->irq_set, inc_counter, &timer_data->irq_set);
-                printf("Counter 2: %d\n", counter_data->counter);
+                handle_timer(&int_data->irq_set, NULL, &timer_data->irq_set);
                 if (handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set)) continue;
-                printf("Counter 3: %d\n", counter_data->counter);
             } break;
 
             case 0: {

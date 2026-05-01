@@ -21,7 +21,7 @@ void (mouse_ih)() {
                 return;
             }
             
-            if (md.byte_index == 0 && !(data & AUX)) return;
+            if (md.byte_index == 0 && !(data & BIT(3))) return;
 
             md.packet_bytes[md.byte_index++] = data;
             kbc_data->error = false;
