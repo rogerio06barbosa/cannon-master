@@ -1,13 +1,20 @@
-#include <lcom/lcf.h>
-#include <lcom/timer.h>
+#include "timer.h"
 
-#include <stdint.h>
+static TimerData td;  
+static CounterData cd;  
+static TicksData tckd;  
 
-#include "i8254.h"
+TimerData* (get_timer_data)() {
+  return &td;
+}
 
-static int hook_id = 0;
-int timer_count = 0;
+CounterData* (get_counter_data)() {
+  return &cd;
+}
 
+TicksData* (get_ticks_data)() {
+  return &tckd;
+}
 
 int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
@@ -41,25 +48,26 @@ int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
 int (timer_subscribe_int)(uint8_t *bit_no) {
   if (bit_no == NULL) return 1;
 
-  *bit_no = (uint8_t) hook_id;
+  td.hook_id = 0;
 
-  if(sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &hook_id) != OK)
+  *bit_no = (uint8_t) td.hook_id;
+
+  if(sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &td.hook_id) != OK)
     return 1;
 
   return 0;
 }
 
 int (timer_unsubscribe_int)() {
-  if(sys_irqrmpolicy(&hook_id) != OK)
+  if(sys_irqrmpolicy(&td.hook_id) != OK)
     return 1;
 
   return 0;
 }
 
 void (timer_int_handler)() {
-  timer_count++;
+  cd.counter++;
 }
-
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
   if (timer > 2 || st == NULL)
@@ -115,4 +123,61 @@ int (timer_display_conf)(uint8_t timer, uint8_t st,
 
 
   return 0;
+}
+
+int (handle_timer)(uint32_t *irq_set, void (*func)(),  uint32_t *timer_set) {
+    if (*irq_set & *timer_set) {
+        timer_int_handler();
+
+        if (func != NULL) func();
+    }
+
+    return 0;
+}
+
+int (handle_timer_int)(uint32_t *irq_set, uint32_t *timer_set) {
+    if (*irq_set & *timer_set) {
+      timer_int_handler();
+
+      if (cd.counter % 60 == 0)
+        timer_print_elapsed_time();
+    }
+
+    return 0;
+}
+
+uint32_t (get_idle_ticks)(uint8_t idle_time) {
+  return idle_time * sys_hz();
+}
+
+int (timer_loop_condition)(uint8_t time) {
+  return cd.counter < time * 60;
+}
+
+uint32_t (get_limit)(uint8_t n) {
+  return n * sys_hz();
+}
+
+void (dec_ticks)() {
+    tckd.idle_ticks -= 1; 
+}
+
+void (inc_ticks)() {
+    tckd.idle_ticks += 1; 
+}
+
+void (reset_ticks)() {
+    tckd.idle_ticks = 0; 
+}
+
+void (dec_counter)() {
+    cd.counter -= 1; 
+}
+
+void (inc_counter)() {
+    cd.counter += 1; 
+}
+
+void (reset_counter)() {
+    cd.counter = 0; 
 }

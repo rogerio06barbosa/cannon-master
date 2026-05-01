@@ -8,19 +8,29 @@
 
 #define PARITY_ERR 0x80
 #define TIMEOUT_ERR 0x40
+#define OBF BIT(0)
 #define IBF BIT(1)
-#define OBF 0x1
+#define AUX BIT(5)
 
 #define MAKE_BREAK BIT(7)
 #define ESC_KEY_BREAK 0x81
 #define PREFIX_SPECIAL_KEYS 0xE0
 
-#define KBC_READ_CMD 0x20
-#define KBC_WRITE_CMD 0x60
-
 #define IRQ_KBD 1
+#define IRQ_MOUSE 12
 #define IRQ_SET_KBD BIT(1)
+#define IRQ_SET_MOUSE BIT(12)
 
 #define DELAY_US 20000
+
+#define KBC_WRITE_MOUSE_CMD 0xD4 
+#define KBC_READ_CMD 0x20 
+#define KBC_WRITE_CMD 0x60
+
+#define MOUSE_DISABLE_DR 0xF5 
+#define MOUSE_ENABLE_DR 0xF4  
+
+#define KBC_ACK 0xFA  
+#define KBC_NACK 0xFE  
 
 #endif /* _LCOM_I8042_H */
