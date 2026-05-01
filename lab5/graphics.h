@@ -5,9 +5,11 @@
 #include "../lab3/i8042.h"
 
 typedef struct {
-    // TO DO
+    uint16_t mode;
 } GraphicsData;
 
 GraphicsData* (get_graphics_data)();
 
-#endif /* _LCOM_GRAPHICS_H */
+int (set_graphic_mode)(uint16_t submode);
+
+#endif /* _LCOM_GRAPHICS_H_ */
