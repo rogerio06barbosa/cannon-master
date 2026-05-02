@@ -11,6 +11,7 @@ LDADD += -llcf
 LDFLAGS += -L../lab2
 LDADD += -Wl,--whole-archive -ltimer -Wl,--no-whole-archive
 
-LDADD += ../lab3/kbc.o
+LDFLAGS += -L../lab3
+LDADD += -Wl,--whole-archive -ltimer -Wl,--no-whole-archive
 
 .include <minix.lcom.mk>

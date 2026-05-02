@@ -102,7 +102,7 @@ int (mouse_test_async)(uint8_t idle_time) {
             case 0xFF: {
                 // READY
                 handle_timer(&int_data->irq_set, NULL, &timer_data->irq_set);
-                if (handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set)) continue;
+                handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set);
             } break;
 
             case 0: {
