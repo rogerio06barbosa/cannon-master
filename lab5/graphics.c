@@ -24,11 +24,9 @@ int (access_vram)() {
     if (vbe_get_mode_info(gd.mode, &gd.vmi))
         return 1;
 
-    if (gd.mode == VBE_MODE_1) {
-        gd.vram_base = gd.vmi.PhysBasePtr;
-        gd.bytes_per_pixel = (gd.vmi.BitsPerPixel + 7) / 8;
-        gd.vram_size = gd.vmi.XResolution * gd.vmi.YResolution * gd.bytes_per_pixel;
-    }
+    gd.vram_base = gd.vmi.PhysBasePtr;
+    gd.bytes_per_pixel = (gd.vmi.BitsPerPixel + 7) / 8;
+    gd.vram_size = gd.vmi.XResolution * gd.vmi.YResolution * gd.bytes_per_pixel;
 
     /* Grant memory mapping permissions */
     gd.mr.mr_base = (phys_bytes) gd.vram_base;
@@ -73,51 +71,72 @@ xpm_row_t const* (get_pic)() {
     return pic;
 } 
 
+int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
+    if (x >= gd.vmi.XResolution || y >= gd.vmi.YResolution) 
+        return 0;
+
+    unsigned int pixel_pos = (x + y * gd.vmi.XResolution) * gd.bytes_per_pixel;
+    uint8_t *dest = (uint8_t *)gd.video_mem + pixel_pos;
+    
+    memcpy(dest, &color, gd.bytes_per_pixel);
+    return 0;
+}
+
 int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
-    for (uint16_t i = x; i < x + len; i++) {
-        unsigned int pixel_pos = (i + y * gd.vmi.XResolution) * gd.bytes_per_pixel;
-        
-        if (memcpy(&gd.video_mem[pixel_pos], &color, gd.bytes_per_pixel))
-            return 1;
-    }
+    for (uint16_t i = 0; i < len; i++) {
+        if (x + i < gd.vmi.XResolution && y < gd.vmi.YResolution)
+            if (vg_draw_pixel(x + i, y, color) != 0) 
+                return 1;
+    }    
 
     return 0;
 }
 
-int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
-    unsigned int pixel_pos = (x + y * gd.vmi.XResolution) * gd.bytes_per_pixel;
+int (release_esc_key)() {
+    KeyboardData* kbd_data = get_kbd_data();
+    IntData* int_data = get_int_data();
 
-    if (memcpy(&gd.video_mem[pixel_pos], &color, gd.bytes_per_pixel))
+    if (kbd_subscribe_int(&kbd_data->bit_no) != 0)
         return 1;
 
-    return 0;
-}
+    kbd_data->running = true;
 
-void (release_esc_key)() {
-    // Wait for ESC key (polling)
-    uint8_t scancode = 0;
-    while (scancode != ESC_KEY_BREAK) {
-        util_sys_inb(KBC_OB, &scancode);
-    }
+    while( kbd_data->running ) { /* You may want to use a different condition */
+        /* Get a request message. */
+        switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+        case 0xFF: {
+            // READY
+            handle_kbd_int();
+        } break;
+
+        case 0: {
+            // NOT READY
+            // do nothing
+        } break;
+
+        default: {
+            // ERROR
+            printf("driver_receive failed with: %d", int_data->r);
+        }
+        }
+    }  
+
+    if (kbd_unsubscribe_int() != 0) return 1;  
+
+    return 0;
 }
 
 int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
     gd.pixmap = xpm_load(xpm, XPM_INDEXED, &gd.img);
 
-    if (access_vram())
-        return 1;
-
-    for (uint16_t i = x; i < x + gd.img.width; i++) {
-        for (uint16_t j = y; j < y + gd.img.height; j++) {
-            uint8_t *pixel = gd.img.bytes + (j * gd.img.width + i) * gd.bytes_per_pixel;
-            uint32_t color = 0;
-            if (memcpy(&color, &pixel, gd.bytes_per_pixel))
+    for (uint16_t i = 0; i < gd.img.width; i++) {
+        for (uint16_t j = 0; j < gd.img.height; j++) {
+            uint32_t color = *(gd.pixmap + j * gd.img.width + i);
+            
+            if (vg_draw_pixel(x + i, y + j, color))
                 return 1;
-
-            if (vg_draw_pixel(i, j, color))
-                return 1;       
         }
     }
-    
+
     return 0;
 }

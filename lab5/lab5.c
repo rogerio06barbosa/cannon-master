@@ -50,19 +50,20 @@ int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y,
 
     GraphicsData* gd = get_graphics_data();
     gd->mode = mode;
-    
-    if (set_graphics_mode(mode) != 0)
+
+    if (access_vram() != 0)
         return 1;
     
-    if (access_vram() != 0)
+    if (set_graphics_mode(mode) != 0)
         return 1;
 
     // Draw the rectangle
     for (uint16_t j = y; j < y + height; j++)
         vg_draw_hline(x, j, width, color);
 
-    // Wait for ESC key (polling)
-    release_esc_key();
+    // Wait for ESC key (interrupt)
+    if (release_esc_key())
+        return 1;
 
     // Return to text mode
     if (vg_exit() != 0)
@@ -75,13 +76,17 @@ int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
     GraphicsData* gd = get_graphics_data();
     gd->mode = VBE_MODE_1;
 
+    if (access_vram())
+        return 1;
+
     if (set_graphics_mode(gd->mode))
         return 1;
 
     if (draw_xpm(xpm, x, y))
         return 1;
 
-    release_esc_key();
+    if (release_esc_key())
+        return 1;
 
     if (vg_exit())
         return 1;

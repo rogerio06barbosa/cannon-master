@@ -5,6 +5,8 @@
 #include <string.h>
 
 #include "../lab3/i8042.h"
+#include "../lab3/keyboard.h"
+#include "../lab2/int.h"
 
 // BIOS Standard Services
 #define VIDEO_CARD 0x10
@@ -69,7 +71,7 @@ int (access_vram)();
 int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color);
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color);
 int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y);
-void (release_esc_key)();
+int (release_esc_key)();
 // int vbe_get_mode_info(uint16_t mode, vbe_mode_info_t *vmi_p);
 // int sys_privctl(endpoint_t proc_ep, int request, void *p);
 // void *vm_map_phys(endpoint_t who, void *phaddr, size_t len);
