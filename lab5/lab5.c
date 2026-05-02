@@ -6,12 +6,8 @@
 #include <stdint.h>
 #include <stdio.h>
 
-// Any header files included below this line should have been created by you
 #include "graphics.h"
 
-static char *video_mem;
-static vbe_mode_info_t vmi;
-static unsigned bytes_per_pixel;
 
 int main(int argc, char *argv[]) {
     // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -38,7 +34,7 @@ int main(int argc, char *argv[]) {
 }
 
 int(video_test_init)(uint16_t mode, uint8_t delay) {
-    if (set_graphic_mode(mode) != 0) {
+    if (set_graphics_mode(mode) != 0) {
         return 1;
     }
     sleep(delay);
@@ -46,66 +42,49 @@ int(video_test_init)(uint16_t mode, uint8_t delay) {
         return 1;
     }
     return 0;
+
 }
 
 int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y,
                           uint16_t width, uint16_t height, uint32_t color) {
 
-    struct minix_mem_range mr;
-    unsigned int vram_base;
-    unsigned int vram_size;
-
-    if (vbe_get_mode_info(mode, &vmi) != 0) return 1;
-
+    GraphicsData* gd = get_graphics_data();
+    gd->mode = mode;
     
-    vram_base = vmi.PhysBasePtr;
-    bytes_per_pixel = (vmi.BitsPerPixel + 7) / 8;
-    vram_size = vmi.XResolution * vmi.YResolution * bytes_per_pixel;
-
-    mr.mr_base = vram_base;
-    mr.mr_limit = mr.mr_base + vram_size;
-
-    if (sys_privctl(SELF, SYS_PRIV_ADD_MEM, &mr) != 0)
+    if (set_graphics_mode(mode) != 0)
         return 1;
-
-    // Map VRAM into process address space
-    video_mem = vm_map_phys(SELF, (void *)mr.mr_base, vram_size);
-    if (video_mem == MAP_FAILED)
-        return 1;
-
-    // Set graphics mode using helper function (from graphics.c)
-    if (set_graphic_mode(mode) != 0)
+    
+    if (access_vram() != 0)
         return 1;
 
     // Draw the rectangle
-    for (uint16_t i = 0; i < height; i++) {
-        for (uint16_t j = 0; j < width; j++) {
-
-         
-            unsigned int pos = ((y + i) * vmi.XResolution + (x + j)) * bytes_per_pixel;
-
-        
-            memcpy(&video_mem[pos], &color, bytes_per_pixel);
-        }
-    }
+    for (uint16_t j = y; j < y + height; j++)
+        vg_draw_hline(x, j, width, color);
 
     // Wait for ESC key (polling)
-    uint8_t scancode = 0;
-    while (scancode != 0x81) {
-        util_sys_inb(0x60, &scancode);
-    }
+    release_esc_key();
 
     // Return to text mode
-    vg_exit();
-
+    if (vg_exit() != 0)
+        return 1;
 
     return 0;
 }
 
 int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
-    /* To be completed */
-    printf("%s(%8p, %u, %u): under construction\n", __func__, xpm, x, y);
+    GraphicsData* gd = get_graphics_data();
+    gd->mode = VBE_MODE_1;
 
-    return 1;
+    if (set_graphics_mode(gd->mode))
+        return 1;
+
+    if (draw_xpm(xpm, x, y))
+        return 1;
+
+    release_esc_key();
+
+    if (vg_exit())
+        return 1;
+
+    return 0;
 }
-
