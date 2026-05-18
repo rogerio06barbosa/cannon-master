@@ -92,6 +92,13 @@ int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
     return 0;
 }
 
+int (vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
+    for (uint16_t j = y; j < y + height; j++)
+        vg_draw_hline(x, j, width, color);
+
+    return 0;
+}
+
 int (release_esc_key)() {
     KeyboardData* kbd_data = get_kbd_data();
     IntData* int_data = get_int_data();

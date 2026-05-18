@@ -57,10 +57,8 @@ int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y,
     if (set_graphics_mode(mode) != 0)
         return 1;
 
-    // Draw the rectangle
-    for (uint16_t j = y; j < y + height; j++)
-        vg_draw_hline(x, j, width, color);
-
+    vg_draw_rectangle(x, y, width, height, color);
+    
     // Wait for ESC key (interrupt)
     if (release_esc_key())
         return 1;
