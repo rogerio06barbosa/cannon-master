@@ -148,3 +148,11 @@ void (handle_kbd_poll)() {
         tickdelay(micros_to_ticks(DELAY_US));
     }
 }
+
+/*
+typedef int (*callback_keyboard_t)(void*, void*);
+
+int my_callback_handler(callback_keyboard_t f, void* my_state) {
+    MyState* ustate = my_state;
+}
+*/
