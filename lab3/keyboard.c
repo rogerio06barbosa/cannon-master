@@ -156,3 +156,13 @@ int my_callback_handler(callback_keyboard_t f, void* my_state) {
     MyState* ustate = my_state;
 }
 */
+
+int keyboard_handler_int(callback_t f, UserData data) {
+    kbc_ih();
+    if (kbd_has_error()) return 1;
+    if (kbd_process_scancode()) {
+        kd.size = 0;
+    }
+
+    return f(&kd, data);
+}

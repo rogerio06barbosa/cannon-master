@@ -5,6 +5,7 @@
 
 #include "i8042.h"
 
+
 typedef struct {
     uint8_t scancode; //= 0;
     int hook_id; //= 1;
@@ -17,6 +18,8 @@ typedef struct {
 } KeyboardData;
 
 KeyboardData* (get_kbd_data)();
+
+int (keyboard_handler_int)(callback_t f, UserData data);
 
 void (kbc_ih)();
 int (kbd_subscribe_int)(uint8_t *bit_no);
