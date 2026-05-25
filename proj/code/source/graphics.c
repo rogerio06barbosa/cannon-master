@@ -113,7 +113,7 @@ int (release_esc_key)() {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
         case 0xFF: {
             // READY
-            handle_kbd_int();
+            handle_kbd_int(&int_data->irq_set, &kbd_data->irq_set);
         } break;
 
         case 0: {

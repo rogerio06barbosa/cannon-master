@@ -114,7 +114,7 @@ int (handle_kbd_with_data)(uint32_t *irq_set, void *data, void (*func)(void *), 
     return 0;
 }
 
-void (handle_kbd_int)() {
+void (print_scancode_int)() {
    kbc_ih();
 
     if (kbd_has_error()) return;   
@@ -129,6 +129,20 @@ void (handle_kbd_int)() {
 
         kd.size = 0;
     }
+}
+
+int (handle_kbd_int)(uint32_t *irq_set, uint32_t *kbd_set) {
+    if (*irq_set & *kbd_set) {
+        kbc_ih();
+        
+        if (kbd_has_error()) return 1;   
+
+        if (kbd_process_scancode()) {
+            kd.size = 0;
+        }
+    }
+
+    return 0;
 }
 
 void (handle_kbd_poll)() {
@@ -150,13 +164,6 @@ void (handle_kbd_poll)() {
 }
 
 /*
-typedef int (*callback_keyboard_t)(void*, void*);
-
-int my_callback_handler(callback_keyboard_t f, void* my_state) {
-    MyState* ustate = my_state;
-}
-*/
-
 int keyboard_handler_int(callback_t f, UserData data) {
     kbc_ih();
     if (kbd_has_error()) return 1;
@@ -165,4 +172,17 @@ int keyboard_handler_int(callback_t f, UserData data) {
     }
 
     return f(&kd, data);
+}
+*/
+int (handle_kbd_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *kbd_set) {
+    if (handle_kbd_int(irq_set, kbd_set))
+        return 1;
+
+    if (f != NULL) {
+        if (f((DriverData) &kd, data) != 0) {
+            return 1; 
+        }
+    }
+
+    return 0;
 }

@@ -5,6 +5,8 @@
 
 #include "i8042.h"
 
+#include "utils.h"
+
 
 typedef struct {
     uint8_t scancode; //= 0;
@@ -19,7 +21,7 @@ typedef struct {
 
 KeyboardData* (get_kbd_data)();
 
-int (keyboard_handler_int)(callback_t f, UserData data);
+int (handle_kbd_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *timer_set);
 
 void (kbc_ih)();
 int (kbd_subscribe_int)(uint8_t *bit_no);
@@ -31,8 +33,9 @@ bool (kbd_is_esc)();
 void (kbd_reset_buffer)();
 uint8_t (kbd_get_sc)();
 bool (kbd_has_error)();
-int (handle_kbd_with_data)(uint32_t *irq_set, void *data, void (*func)(void*), uint32_t *mouse_set);
-void (handle_kbd_int)();
+int (handle_kbd_with_data)(uint32_t *irq_set, void *data, void (*func)(void*), uint32_t *kbd_set);
+void (print_scancode_int)();
+int (handle_kbd_int)(uint32_t *irq_set, uint32_t *kbd_set);
 void (handle_kbd_poll)();
 
 #endif /* _LCOM_KEYBOARD_H */

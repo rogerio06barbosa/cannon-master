@@ -103,7 +103,7 @@ bool (mouse_has_error)() {
     return kbc_data->error;
 }
 
-int (handle_mouse)(uint32_t *irq_set, void (*func)(),  uint32_t *mouse_set) {
+int (print_packet_int)(uint32_t *irq_set, void (*func)(),  uint32_t *mouse_set) {
     if (*irq_set & *mouse_set) {
         mouse_ih(); 
 
@@ -119,4 +119,33 @@ int (handle_mouse)(uint32_t *irq_set, void (*func)(),  uint32_t *mouse_set) {
     }    
     
     return 0; 
+}
+
+int (handle_mouse_int)(uint32_t *irq_set, void (*func)(),  uint32_t *mouse_set) {
+    if (*irq_set & *mouse_set) {
+        mouse_ih(); 
+
+        if (mouse_has_error()) return 1;
+        
+        if (mouse_packet_ready()) {
+            mouse_get_packet(&md.p);
+
+            if (func != NULL) func(); 
+        }
+    }    
+    
+    return 0; 
+}
+
+int (handle_mouse_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *mouse_set) {
+    if (handle_mouse_int(irq_set, NULL, mouse_set))
+        return 1;
+
+    if (f != NULL) {
+        if (f((DriverData) &md, data) != 0) {
+            return 1; 
+        }
+    }
+
+    return 0;
 }

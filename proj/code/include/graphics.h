@@ -4,9 +4,11 @@
 #include <lcom/lcf.h>
 #include <string.h>
 
-#include "../lab3/i8042.h"
-#include "../lab3/keyboard.h"
-#include "../lab2/int.h"
+#include "i8042.h"
+#include "keyboard.h"
+#include "int.h"
+
+#include "utils.h"
 
 // BIOS Standard Services
 #define VIDEO_CARD 0x10

@@ -1,0 +1,99 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "int.h"
+#include "rtc.h"
+#include "timer.h"
+#include "keyboard.h"
+#include "mouse.h"
+#include "graphics.h"
+#include "state.h"
+
+int(proj_main_loop)(int argc, char* argv[]) {
+    IntData *int_data = get_int_data();
+    TimerData *timer_data = get_timer_data();
+    KeyboardData *kbd_data = get_kbd_data();
+    MouseData *mouse_data = get_mouse_data();
+
+    if (timer_subscribe_int(&timer_data->bit_no) != 0) {
+        return 1;
+    }
+    if (kbd_subscribe_int(&kbd_data->bit_no) != 0) {
+        return 1;
+    }
+    if (mouse_subscribe_int(&mouse_data->bit_no) != 0) {
+        return 1;
+    }
+
+    bit_no_to_irq_set(&timer_data->irq_set, timer_data->bit_no);
+    bit_no_to_irq_set(&kbd_data->irq_set, kbd_data->bit_no);
+    bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);
+
+    GameState *gs = get_game_state();
+    gs->current_state = MENU;
+    gs->running = 1;
+
+    while (gs->running != 0) {
+        switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+            case 0xFF: {
+                // READY
+                handle_timer_int_cb(timer_cb, (UserData) gs, &int_data->irq_set, &timer_data->irq_set);
+                handle_kbd_int_cb(kbd_cb, (UserData) gs, &int_data->irq_set, &kbd_data->irq_set);
+                handle_mouse_int_cb(mouse_cb, (UserData) gs, &int_data->irq_set, &mouse_data->irq_set);
+                
+                switch (gs->current_state) {
+                    case MENU:
+                        // update_menu_logic();
+                        // draw_menu();
+                        break;
+                    case LEVEL:
+                        // update_level_physics();
+                        // draw_level();
+                        break;
+                    case EXIT:
+                        gs->running = 0; 
+                        break;
+                }
+            } break;
+
+            case 0: {
+                // NOT READY
+                // do nothing
+            } break;
+
+            default: {
+                // ERROR
+                printf("driver_receive failed with: %d", int_data->r);
+            }
+        }
+    }
+
+    timer_unsubscribe_int();
+    kbd_unsubscribe_int();
+    mouse_unsubscribe_int();
+
+    return 0;
+}
+
+int main(int argc, char* argv[]) {
+    // sets the language of LCF messages (can be either EN-US or PT-PT)
+    lcf_set_language("EN-US");
+
+    // enables to log function invocations that are being "wrapped" by LCF
+    // [comment this out if you don't want/need it]
+    lcf_trace_calls("/home/lcom/labs/shared/proj/trace.txt");
+
+    // enables to save the output of printf function calls on a file
+    // [comment this out if you don't want/need it]
+    lcf_log_output("/home/lcom/labs/shared/proj/output.txt");
+
+    // handles control over to LCF
+    // [LCF handles command line arguments and invokes the right function]
+    if (lcf_start(argc, argv))
+        return 1;
+
+    // LCF clean up tasks
+    // [must be the last statement before return]
+    lcf_cleanup();
+
+    return 0;
+}
