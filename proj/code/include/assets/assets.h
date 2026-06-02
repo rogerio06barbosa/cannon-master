@@ -1,0 +1,12 @@
+#ifndef _ASSETS_H_
+#define _ASSETS_H_
+
+#include <lcom/lcf.h>
+
+#include "graphics.h" 
+
+void load_all_assets();
+
+sprite_t get_bg_sprite();
+
+#endif

@@ -1,0 +1,805 @@
+@lcflib.a:2019, lcf_start
+  proj_main_loop(argc, argv)
+> proj_main_loop(0, [NULL])
+  @./source/main.c:22, proj_main_loop
+    mouse_enable_data_reporting()
+  @./source/main.c:24, proj_main_loop
+    timer_subscribe_int(&timer_data->bit_no)
+  > timer_subscribe_int(addr: 0x86ca414 [0])
+    @./source/timer.c:55, timer_subscribe_int
+      sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &td.hook_id)
+    > sys_irqsetpolicy(0, 1, addr: 0x86ca40c [0])
+    < sys_irqsetpolicy(0, 1, addr: 0x86ca40c [10]) -> (ret: 0)
+  < timer_subscribe_int(addr: 0x86ca414 [0]) -> (ret: 0)
+  @./source/keyboard.c:49, kbd_subscribe_int
+    sys_irqsetpolicy(IRQ_KBD, IRQ_REENABLE | IRQ_EXCLUSIVE, &kd.hook_id)
+  > sys_irqsetpolicy(1, 3, addr: 0x86ca3d8 [1])
+  < sys_irqsetpolicy(1, 3, addr: 0x86ca3d8 [11]) -> (ret: 0)
+  @./source/mouse.c:46, mouse_subscribe_int
+    sys_irqsetpolicy(IRQ_MOUSE, IRQ_REENABLE | IRQ_EXCLUSIVE, &md.hook_id)
+  > sys_irqsetpolicy(12, 3, addr: 0x86ca3ec [2])
+  < sys_irqsetpolicy(12, 3, addr: 0x86ca3ec [12]) -> (ret: 0)
+  @./source/graphics.c:24, access_vram
+    vbe_get_mode_info(gd.mode, &gd.vmi)
+  > vbe_get_mode_info(0x11a, addr: 0x86ca248)
+  < vbe_get_mode_info(0x11a, addr: 0x86ca248 [0xe0000000, 1280x1024, 5:6:5 (16) <2.5 MiB>]) -> (ret: 0)
+  @./source/graphics.c:35, access_vram
+    sys_privctl(SELF, SYS_PRIV_ADD_MEM, &gd.mr)
+  > sys_privctl(SELF, SYS_PRIV_ADD_MEM, addr: 0x86ca350 [0xe0000000 - 0xe0280000 <2.5 MiB>])
+  < sys_privctl(SELF, SYS_PRIV_ADD_MEM, &gd.mr) -> (ret: 0)
+  @./source/graphics.c:39, access_vram
+    vm_map_phys(SELF, (void *)gd.mr.mr_base, gd.vram_size)
+  < vm_map_phys(SELF, addr: 0xe0000000, 2.5 MiB) -> (ret: 0xef77b000)
+  @./source/graphics.c:16, set_graphics_mode
+    sys_int86(&reg)
+  > sys_int86(addr: 0xeffff740 [AX: 4f02, BX: 411a, CX: 0000, DX: 0000, ES: 0000, DI: 0000])
+  < sys_int86(addr: 0xeffff740 [AX: 004f, BX: 411a, CX: 0000, DX: 0000, ES: 0000, DI: 0000]) -> (ret: 0)
+  @./source/assets.c:7, load_all_assets
+    xpm_load((xpm_map_t) background_xpm, XPM_5_6_5, &bg.img)
+  > xpm_load(addr: 0x86a61cc, XPM_5_6_5, addr: 0x86ca434)
+  < xpm_load(addr: 0x86a61cc, XPM_5_6_5, addr: 0x86ca434 [1365x1024 : 2795520 bytes]) -> (ret: 0x8a80000)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000001]>)
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000011]>)
+  @./source/keyboard.c:136, handle_kbd_int
+    kbc_ih()
+    @./source/utils.c:16, util_sys_inb
+      sys_inb(port, &read_value)
+    > sys_inb(0x64, addr: 0xeffff6a4)
+    < sys_inb(0x64, addr: 0xeffff6a4 [0x1d = 0b00011101])
+    @./source/utils.c:16, util_sys_inb
+      sys_inb(port, &read_value)
+    > sys_inb(0x60, addr: 0xeffff6a4)
+    < sys_inb(0x60, addr: 0xeffff6a4 [0x01 = 0b00000001])
+  @./source/int.c:20, get_irq_set
+    driver_receive(ANY, &id.msg, &id.ipc_status)
+  > driver_receive(ANY, addr: 0x86ca380, addr: 0x86ca370)
+  < driver_receive(<[HARDWARE: 0b0000000000000000000000000000000000000000000000000000000000000011]>)
+  @./source/keyboard.c:136, handle_kbd_int
+    kbc_ih()
+    @./source/utils.c:16, util_sys_inb
+      sys_inb(port, &read_value)
+    > sys_inb(0x64, addr: 0xeffff6a4)
+    < sys_inb(0x64, addr: 0xeffff6a4 [0x1d = 0b00011101])
+    @./source/utils.c:16, util_sys_inb
+      sys_inb(port, &read_value)
+    > sys_inb(0x60, addr: 0xeffff6a4)
+    < sys_inb(0x60, addr: 0xeffff6a4 [0x81 = 0b10000001])
+  @./source/main.c:84, proj_main_loop
+    timer_unsubscribe_int()
+    @./source/timer.c:62, timer_unsubscribe_int
+      sys_irqrmpolicy(&td.hook_id)
+    > sys_irqrmpolicy(addr: 0x86ca40c [10])
+    < sys_irqrmpolicy(addr: 0x86ca40c [10]) -> (ret: 0)
+  @./source/keyboard.c:56, kbd_unsubscribe_int
+    sys_irqrmpolicy(&kd.hook_id)
+  > sys_irqrmpolicy(addr: 0x86ca3d8 [11])
+  < sys_irqrmpolicy(addr: 0x86ca3d8 [11]) -> (ret: 0)
+  @./source/mouse.c:53, mouse_unsubscribe_int
+    sys_irqrmpolicy(&md.hook_id)
+  > sys_irqrmpolicy(addr: 0x86ca3ec [12])
+  < sys_irqrmpolicy(addr: 0x86ca3ec [12]) -> (ret: 0)
+  @./source/utils.c:16, util_sys_inb
+    sys_inb(port, &read_value)
+  > sys_inb(0x64, addr: 0xeffff708)
+  < sys_inb(0x64, addr: 0xeffff708 [0x1c = 0b00011100])
+  @./source/kbc.c:20, kbc_write
+    sys_outb(port, cmd)
+  > sys_outb(0x64, 0xd4 = 0b11010100)
+  @./source/utils.c:16, util_sys_inb
+    sys_inb(port, &read_value)
+  > sys_inb(0x64, addr: 0xeffff708)
+  < sys_inb(0x64, addr: 0xeffff708 [0x1c = 0b00011100])
+  @./source/kbc.c:20, kbc_write
+    sys_outb(port, cmd)
+  > sys_outb(0x60, 0xf5 = 0b11110101)
+  @./source/mouse.c:82, mouse_write_command
+    micros_to_ticks(DELAY_US)
+  @./source/mouse.c:82, mouse_write_command
+    tickdelay(micros_to_ticks(DELAY_US))
+  > tickdelay(1 [16.7 ms])
+  @./source/utils.c:16, util_sys_inb
+    sys_inb(port, &read_value)
+  > sys_inb(0x60, addr: 0xeffff738)
+  < sys_inb(0x60, addr: 0xeffff738 [0xfa = 0b11111010])
+  @./source/main.c:95, proj_main_loop
+    vg_exit()
+  < vg_exit() -> (ret: 0)
+< proj_main_loop(0, [NULL]) -> (ret: 0)

@@ -25,23 +25,18 @@ int timer_cb(DriverData driver_data, UserData user_data) {
 }
 
 int kbd_cb(DriverData driver_data, UserData user_data) {
-    // TO DO
-    /*
     KeyboardData *kd = (KeyboardData *) driver_data;
     GameState *gs = (GameState *) user_data;
 
-    // Só atua se o scancode estiver completo (kd->size == 0 após processar)
-    if (kd->size == 0) {
-        if (kbd_is_esc()) {
-            gs->current_state = EXIT; // Sai do jogo se carregar no ESC
+    if (kd->scancode == ESC_KEY_BREAK) {    
+        if (gs->current_state == MENU) {
+            gs->current_state = EXIT;
         }
-        
-        // Exemplo: Mover jogador no nível
-        if (gs->current_state == LEVEL) {
-            // se kd->bytes for a tecla 'W', move para cima, etc.
+        else if (gs->current_state == LEVEL) {
+            gs->current_state = MENU; 
         }
     }
-    */
+    
     return 0;
 }
 

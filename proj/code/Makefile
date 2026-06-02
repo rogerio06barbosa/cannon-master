@@ -2,11 +2,12 @@
 PROG=proj
 
 # 1. Indica ao compilador onde procurar os ficheiros .c 
-# (Procura na pasta atual para o main.c e na pasta source para os restantes)
-.PATH.c: . ./source
+# SOLUÇÃO: Adicionámos "./source/model" ao caminho de busca!
+.PATH.c: . ./source ./source/model
 
 # 2. Ficheiros de código-fonte a compilar
-SRCS = main.c graphics.c int.c kbc.c keyboard.c mouse.c rtc.c timer.c utils.c state.c
+# SOLUÇÃO: Mudámos "model/menu.c" para apenas "menu.c"
+SRCS = main.c graphics.c int.c kbc.c keyboard.c mouse.c rtc.c timer.c utils.c state.c menu.c physics.c assets.c
 
 # 3. Flags de compilação
 # O "-I./include" é CRÍTICO aqui: diz ao compilador para procurar os .h na pasta include!

@@ -175,6 +175,9 @@ int keyboard_handler_int(callback_t f, UserData data) {
 }
 */
 int (handle_kbd_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *kbd_set) {
+    if (!(*irq_set & *kbd_set))
+        return 0; 
+
     if (handle_kbd_int(irq_set, kbd_set))
         return 1;
 

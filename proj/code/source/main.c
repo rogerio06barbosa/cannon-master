@@ -1,18 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
+
 #include "int.h"
 #include "rtc.h"
 #include "timer.h"
 #include "keyboard.h"
 #include "mouse.h"
 #include "graphics.h"
+
 #include "state.h"
+#include "model/menu.h"
+#include "assets/assets.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
     TimerData *timer_data = get_timer_data();
     KeyboardData *kbd_data = get_kbd_data();
     MouseData *mouse_data = get_mouse_data();
+    GraphicsData *graphics_data = get_graphics_data();
+
+    mouse_enable_data_reporting();
 
     if (timer_subscribe_int(&timer_data->bit_no) != 0) {
         return 1;
@@ -32,6 +39,12 @@ int(proj_main_loop)(int argc, char* argv[]) {
     gs->current_state = MENU;
     gs->running = 1;
 
+    graphics_data->mode = VBE_MODE_4;
+    access_vram();
+    set_graphics_mode(graphics_data->mode);
+
+    load_all_assets();
+
     while (gs->running != 0) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
@@ -42,8 +55,9 @@ int(proj_main_loop)(int argc, char* argv[]) {
                 
                 switch (gs->current_state) {
                     case MENU:
-                        // update_menu_logic();
-                        // draw_menu();
+                        clear_double_buffer();
+                        draw_menu();
+                        copy_buffer_to_vram();
                         break;
                     case LEVEL:
                         // update_level_physics();
@@ -70,6 +84,15 @@ int(proj_main_loop)(int argc, char* argv[]) {
     timer_unsubscribe_int();
     kbd_unsubscribe_int();
     mouse_unsubscribe_int();
+        
+    mouse_disable_data_reporting();
+
+    if (graphics_data->double_buffer != NULL) {
+        free(graphics_data->double_buffer);
+        graphics_data->double_buffer = NULL;
+    }
+
+    vg_exit();
 
     return 0;
 }
@@ -80,11 +103,11 @@ int main(int argc, char* argv[]) {
 
     // enables to log function invocations that are being "wrapped" by LCF
     // [comment this out if you don't want/need it]
-    lcf_trace_calls("/home/lcom/labs/shared/proj/trace.txt");
+    lcf_trace_calls("/home/lcom/labs/shared/proj/code/trace.txt");
 
     // enables to save the output of printf function calls on a file
     // [comment this out if you don't want/need it]
-    lcf_log_output("/home/lcom/labs/shared/proj/output.txt");
+    lcf_log_output("/home/lcom/labs/shared/proj/code/output.txt");
 
     // handles control over to LCF
     // [LCF handles command line arguments and invokes the right function]
