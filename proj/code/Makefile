@@ -3,7 +3,7 @@ PROG=proj
 
 # 1. Indica ao compilador onde procurar os ficheiros .c 
 # SOLUÇÃO: Adicionámos "./source/model" ao caminho de busca!
-.PATH.c: . ./source ./source/model
+.PATH.c: . ./source ./source/model ./source/controller
 
 # 2. Ficheiros de código-fonte a compilar
 # SOLUÇÃO: Mudámos "model/menu.c" para apenas "menu.c"
