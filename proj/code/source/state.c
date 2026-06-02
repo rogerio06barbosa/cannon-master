@@ -24,6 +24,43 @@ int timer_cb(DriverData driver_data, UserData user_data) {
     return 0;
 }
 
+// W ou seta cima 
+static bool is_nav_up(KeyboardData *kd) {
+    if (kd->size == 1 && kd->bytes[0] == W_KEY_MAKE) return true;
+    if (kd->size == 2 && kd->bytes[0] == PREFIX_SPECIAL_KEYS
+                      && kd->bytes[1] == ARROW_UP_MAKE) return true;
+    return false;
+}
+ 
+// S ou seta baixo 
+static bool is_nav_down(KeyboardData *kd) {
+    if (kd->size == 1 && kd->bytes[0] == S_KEY_MAKE) return true;
+    if (kd->size == 2 && kd->bytes[0] == PREFIX_SPECIAL_KEYS
+                      && kd->bytes[1] == ARROW_DOWN_MAKE) return true;
+    return false;
+}
+ 
+// A ou seta esquerda
+static bool is_nav_left(KeyboardData *kd) {
+    if (kd->size == 1 && kd->bytes[0] == A_KEY_MAKE) return true;
+    if (kd->size == 2 && kd->bytes[0] == PREFIX_SPECIAL_KEYS
+                      && kd->bytes[1] == ARROW_LEFT_MAKE) return true;
+    return false;
+}
+ 
+//D ou seta direita
+static bool is_nav_right(KeyboardData *kd) {
+    if (kd->size == 1 && kd->bytes[0] == D_KEY_MAKE) return true;
+    if (kd->size == 2 && kd->bytes[0] == PREFIX_SPECIAL_KEYS
+                      && kd->bytes[1] == ARROW_RIGHT_MAKE) return true;
+    return false;
+}
+ 
+//Enter 
+static bool is_nav_enter(KeyboardData *kd) {
+    return (kd->size == 1 && kd->bytes[0] == ENTER_KEY_MAKE);
+}
+
 int kbd_cb(DriverData driver_data, UserData user_data) {
     KeyboardData *kd = (KeyboardData *) driver_data;
     GameState *gs = (GameState *) user_data;
@@ -34,6 +71,42 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
         }
         else if (gs->current_state == LEVEL) {
             gs->current_state = MENU; 
+        }
+        return 0;
+
+    }
+ 
+    // processa apenas make codes
+    if (!kd->make)
+        return 0;
+ 
+    // menu nav + confirmação
+    if (gs->current_state == MENU) {
+        if (is_nav_up(kd)) {
+            menu_move_up();
+        } else if (is_nav_down(kd)) {
+            menu_move_down();
+        } else if (is_nav_enter(kd)) {
+            switch (menu_get_selected()) {
+                case MENU_PLAY:
+                    gs->current_state = LEVEL;
+                    break;
+                case MENU_EXIT:
+                    gs->current_state = EXIT;
+                    break;
+                default:
+                    break;
+            }
+        }
+    }else if (gs->current_state == LEVEL) {
+        if (is_nav_left(kd)) {
+            /* TODO */
+        } else if (is_nav_right(kd)) {
+            /* TODO */
+        } else if (is_nav_up(kd)) {
+            /* TODO */
+        } else if (is_nav_down(kd)) {
+            /* TODO */
         }
     }
     

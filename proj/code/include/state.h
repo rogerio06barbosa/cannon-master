@@ -4,6 +4,8 @@
 #include <lcom/lcf.h>
 
 #include "utils.h"
+#include "keyboard.h"
+#include "model/menu.h"
 
 enum State {EXIT, MENU, LEVEL};
 
