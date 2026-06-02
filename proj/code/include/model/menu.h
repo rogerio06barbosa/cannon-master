@@ -10,8 +10,11 @@
 typedef enum {
     MENU_PLAY = 0,
     MENU_EXIT,
+    MENU_CONTROLS,
     MENU_OPTION_COUNT
 } MenuOption;
+
+void draw_menu(MenuOption selected);
 
 typedef struct {
     MenuOption selected;

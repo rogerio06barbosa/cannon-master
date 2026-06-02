@@ -178,13 +178,15 @@ int (handle_kbd_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t
     if (!(*irq_set & *kbd_set))
         return 0; 
 
-    if (handle_kbd_int(irq_set, kbd_set))
-        return 1;
+    kbc_ih();
+    if (kbd_has_error()) return 1;
 
-    if (f != NULL) {
-        if (f((DriverData) &kd, data) != 0) {
-            return 1; 
+    if (kbd_process_scancode()) {
+        if (f != NULL) {
+            if (f((DriverData) &kd, data) != 0)
+                return 1;
         }
+        kd.size = 0;  
     }
 
     return 0;

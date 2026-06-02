@@ -22,7 +22,10 @@ MenuOption (menu_get_selected)() {
     return ms.selected;
 }
 
-void draw_menu() {
+void draw_menu(MenuOption selected) {
     draw_xpm(get_bg_sprite(), 0, 0);
-    
+
+    draw_xpm(selected == MENU_PLAY     ? get_start_btn_on_sprite()    : get_start_btn_sprite(),    500, 350);
+    draw_xpm(selected == MENU_CONTROLS ? get_controls_btn_on_sprite() : get_controls_btn_sprite(), 500, 500);
+    draw_xpm(selected == MENU_EXIT     ? get_exit_btn_on_sprite()     : get_exit_btn_sprite(),     500, 650);
 }

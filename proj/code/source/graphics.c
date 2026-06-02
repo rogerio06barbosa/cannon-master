@@ -107,33 +107,6 @@ int (draw_xpm)(sprite_t sprite, uint16_t x, uint16_t y) {
     return 0;
 }
 
-int (draw_xpm_scaled)(sprite_t sprite, uint16_t x, uint16_t y, uint8_t scale) {
-    if (gd.mode == VBE_MODE_1) {
-        for (uint16_t i = 0; i < sprite.img.width; i++) {
-            for (uint16_t j = 0; j < sprite.img.height; j++) {
-                uint32_t color = *(sprite.pixmap + j * sprite.img.width + i);
-                vg_draw_rectangle(x + (i * scale), y + (j * scale), scale, scale, color);
-            }
-        }
-    }
-    else if (gd.mode == VBE_MODE_4) {
-        uint16_t *pixel_array = (uint16_t *) sprite.pixmap;
-        uint16_t transparent_color = xpm_transparency_color(XPM_5_6_5);
-
-        for (uint16_t i = 0; i < sprite.img.width; i++) {
-            for (uint16_t j = 0; j < sprite.img.height; j++) {
-                uint16_t color = *(pixel_array + j * sprite.img.width + i);
-                
-                if (color != transparent_color) {
-                    vg_draw_rectangle(x + (i * scale), y + (j * scale), scale, scale, color);
-                }
-            }
-        }
-    }
-
-    return 0;
-}
-
 int (copy_buffer_to_vram)() {
     memcpy(gd.video_mem, gd.double_buffer, gd.vram_size);
     return 0;

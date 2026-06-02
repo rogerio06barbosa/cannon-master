@@ -83,13 +83,16 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
     // menu nav + confirmação
     if (gs->current_state == MENU) {
         if (is_nav_up(kd)) {
-            menu_move_up();
-        } else if (is_nav_down(kd)) {
             menu_move_down();
+        } else if (is_nav_down(kd)) {
+            menu_move_up();
         } else if (is_nav_enter(kd)) {
             switch (menu_get_selected()) {
                 case MENU_PLAY:
                     gs->current_state = LEVEL;
+                    break;
+                case MENU_CONTROLS:
+                    // gs->current_state = CONTROLS; // quando tiveres esse estado
                     break;
                 case MENU_EXIT:
                     gs->current_state = EXIT;
