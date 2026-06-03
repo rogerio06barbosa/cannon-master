@@ -22,6 +22,7 @@
 #define D_KEY_MAKE    0x20
 
 #define ENTER_KEY_MAKE 0x1C
+#define SPACE_KEY_MAKE 0x39
 
 #define ARROW_UP_MAKE    0x48
 #define ARROW_DOWN_MAKE  0x50

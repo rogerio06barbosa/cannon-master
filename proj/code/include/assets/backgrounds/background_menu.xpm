@@ -1,5 +1,5 @@
 /* XPM */
-static char * background_xpm[] = {
+static char * background_menu_xpm[] = {
 "1365 1024 35063 3",
 "   	c #634281",
 ".  	c #624281",

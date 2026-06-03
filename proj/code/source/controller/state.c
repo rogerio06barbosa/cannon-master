@@ -1,4 +1,5 @@
-#include "state.h"
+#include "controller/state.h"
+
 #include "timer.h"
 #include "keyboard.h"
 #include "mouse.h"
@@ -58,13 +59,14 @@ static bool is_nav_right(KeyboardData *kd) {
  
 //Enter 
 static bool is_nav_enter(KeyboardData *kd) {
-    return (kd->size == 1 && kd->bytes[0] == ENTER_KEY_MAKE);
+    return (kd->size == 1 && (kd->bytes[0] == ENTER_KEY_MAKE || kd->bytes[0] == SPACE_KEY_MAKE));
 }
 
 int kbd_cb(DriverData driver_data, UserData user_data) {
     KeyboardData *kd = (KeyboardData *) driver_data;
     GameState *gs = (GameState *) user_data;
 
+    /*
     if (kd->scancode == ESC_KEY_BREAK) {    
         if (gs->current_state == MENU) {
             gs->current_state = EXIT;
@@ -73,8 +75,8 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
             gs->current_state = MENU; 
         }
         return 0;
-
     }
+    */
  
     // processa apenas make codes
     if (!kd->make)
@@ -88,7 +90,7 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
             menu_move_up();
         } else if (is_nav_enter(kd)) {
             switch (menu_get_selected()) {
-                case MENU_PLAY:
+                case MENU_START:
                     gs->current_state = LEVEL;
                     break;
                 case MENU_CONTROLS:
@@ -110,7 +112,9 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
             /* TODO */
         } else if (is_nav_down(kd)) {
             /* TODO */
-        }
+        } else if (is_nav_enter(kd)) {
+            gs->current_state = MENU;
+        }    
     }
     
     return 0;

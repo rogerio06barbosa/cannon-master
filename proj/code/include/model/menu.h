@@ -8,23 +8,21 @@
 #include "utils.h"
 
 typedef enum {
-    MENU_PLAY = 0,
+    MENU_START = 0,
     MENU_EXIT,
     MENU_CONTROLS,
     MENU_OPTION_COUNT
 } MenuOption;
-
-void draw_menu(MenuOption selected);
 
 typedef struct {
     MenuOption selected;
 } MenuState;
 
 MenuState* (get_menu_state)();
+MenuOption (menu_get_selected)();
 void (menu_move_up)();
 void (menu_move_down)();
-MenuOption (menu_get_selected)();
 
-void draw_menu();
+void draw_menu(MenuOption selected);
 
 #endif /* _LCOM_MENU_H */

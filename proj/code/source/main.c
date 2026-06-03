@@ -8,9 +8,11 @@
 #include "mouse.h"
 #include "graphics.h"
 
-#include "state.h"
-#include "model/menu.h"
+#include "controller/state.h"
+
 #include "assets/assets.h"
+#include "model/menu.h"
+#include "model/level.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
@@ -56,12 +58,18 @@ int(proj_main_loop)(int argc, char* argv[]) {
                 switch (gs->current_state) {
                     case MENU:
                         clear_double_buffer();
+
                         draw_menu(menu_get_selected());
+
                         copy_buffer_to_vram();
                         break;
                     case LEVEL:
+                        clear_double_buffer();
+
                         // update_level_physics();
-                        // draw_level();
+                        draw_level(level_get_selected());
+
+                        copy_buffer_to_vram();
                         break;
                     case EXIT:
                         gs->running = 0; 
