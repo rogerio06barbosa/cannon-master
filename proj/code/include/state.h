@@ -10,6 +10,8 @@ enum State {EXIT, MENU, LEVEL};
 typedef struct {
     int current_state; 
     int running;
+    int mouse_x;
+    int mouse_y;
 
 } GameState;
 

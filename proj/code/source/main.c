@@ -38,6 +38,8 @@ int(proj_main_loop)(int argc, char* argv[]) {
     GameState *gs = get_game_state();
     gs->current_state = MENU;
     gs->running = 1;
+    gs->mouse_x = 400;
+    gs->mouse_y = 300;
 
     graphics_data->mode = VBE_MODE_4;
     access_vram();
@@ -56,7 +58,9 @@ int(proj_main_loop)(int argc, char* argv[]) {
                 switch (gs->current_state) {
                     case MENU:
                         clear_double_buffer();
+
                         draw_menu();
+
                         copy_buffer_to_vram();
                         break;
                     case LEVEL:

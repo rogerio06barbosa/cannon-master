@@ -14,5 +14,6 @@ sprite_t get_exit_btn_sprite();
 sprite_t get_start_btn_on_sprite();
 sprite_t get_controls_btn_on_sprite();
 sprite_t get_exit_btn_on_sprite();
+sprite_t get_crosshair_sprite();
 
 #endif

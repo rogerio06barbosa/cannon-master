@@ -41,15 +41,18 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
 }
 
 int mouse_cb(DriverData driver_data, UserData user_data) {
-    // TO DO
-    /*
+
     MouseData *md = (MouseData *) driver_data;
     GameState *gs = (GameState *) user_data;
 
-    // Se o pacote do rato estiver completo e formou a struct
-    // if (gs->current_state == MENU && md->left_click) {
-    //      button_click();
-    // }
-    */
+    gs->mouse_x += md->p.delta_x;
+    gs->mouse_y -= md->p.delta_y;
+
+    if (gs->mouse_x < 0) gs->mouse_x = 0;
+    if (gs->mouse_y < 0) gs->mouse_y = 0;
+
+    if (gs->mouse_x > 1270) gs->mouse_x = 1270;
+    if (gs->mouse_y > 1014) gs->mouse_y = 1014;
+
     return 0;
 }
