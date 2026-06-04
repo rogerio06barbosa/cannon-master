@@ -1,6 +1,7 @@
 #include "model/level.h"
 #include "assets/assets.h"
 #include "model/font.h"
+#include "controller/state.h"
 #include <stdlib.h>
 #include <math.h>
 
@@ -16,6 +17,16 @@ void (decrement_level_time)() {
     if (ls->time_left > 0) {
         ls->time_left--;
     }
+}
+
+void (reset_level_score)() {
+    LevelState *ls = get_level_state();
+    ls->score = 0;
+}
+
+void (increment_level_score)() {
+    LevelState *ls = get_level_state();
+    ls->score += 100;
 }
 
 int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2) {
@@ -38,8 +49,8 @@ int (check_bullet_target_collision)(Bullet *b, Target *t) {
     
     double target_center_x = t->x + (t->width / 2.0);
     double target_center_y = t->y + (t->height / 2.0);
-    double hit_radius = 80.0;
-         
+    double hit_radius = 75.0;
+
     double dx = tip_x - target_center_x;
     double dy = tip_y - target_center_y;
     double distance = sqrt(dx * dx + dy * dy);
@@ -60,6 +71,7 @@ void (check_all_collisions)() {
             if (check_bullet_target_collision(&bullets[i], &targets[j])) {
                 bullets[i].active = false;  
                 targets[j].hit = true;  
+                increment_level_score();
                 break; 
             }
         }
@@ -228,6 +240,14 @@ void (update_bullets)() {
             bullets[i].x += bullets[i].vx;
             bullets[i].y += bullets[i].vy;
 
+            double speed = sqrt(bullets[i].vx * bullets[i].vx + bullets[i].vy * bullets[i].vy);
+            bullets[i].traveled_distance += speed;
+
+            if (bullets[i].traveled_distance >= bullets[i].max_distance) {
+                bullets[i].active = false;
+                continue;
+            }
+
             bullets[i].anim_ticks++;
             if (bullets[i].anim_ticks > 5) {
                 bullets[i].anim_ticks = 0;
@@ -247,6 +267,7 @@ void (fire_cannon)() {
 
     Bullet *bullets = get_bullets();
     LevelState *ls = get_level_state();
+    GameState *gs = get_game_state();
 
     for (int i = 0; i < MAX_BULLETS; i++) {
         if (!bullets[i].active) {
@@ -262,6 +283,17 @@ void (fire_cannon)() {
             double speed = 8.0; 
             bullets[i].vx = speed * cos(ls->cannon_angle);
             bullets[i].vy = speed * sin(ls->cannon_angle);
+
+            int crosshair_w = get_crosshair_sprite().img.width;
+            int crosshair_h = get_crosshair_sprite().img.height;
+            double target_x = gs->mouse_x + (crosshair_w / 2.0); 
+            double target_y = gs->mouse_y + (crosshair_h / 2.0);
+
+            double dx = target_x - bullets[i].x;
+            double dy = target_y - bullets[i].y;
+
+            bullets[i].max_distance = sqrt(dx * dx + dy * dy);
+            bullets[i].traveled_distance = 0.0;
 
             bullets[i].anim = get_bullet_sprite(); 
             bullets[i].anim.cur_pixamp = 0;

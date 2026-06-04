@@ -34,7 +34,7 @@ void (draw_level)(LevelOption selected, int mouse_x, int mouse_y) {
     draw_xpm(get_home_btn_sprite(), 25, 50);
 
     char text[50]; 
-    sprintf(text, "SCORE: 0"); 
+    sprintf(text, "SCORE: %d", ls->score);
     draw_string(get_font_small_sprite(), text, 150, 50);
 
     sprintf(text, "LEVEL 1"); 

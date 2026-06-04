@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-static LevelState ls = { .selected = LEVEL_HOME, .time_left = 180 };
+static LevelState ls = { .selected = LEVEL_HOME, .time_left = 180, .score = 0};
 static Target targets[MAX_TARGETS];
 static double target_spawn_time = 1.5;
 static double target_dispawn_time = 8.0;

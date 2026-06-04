@@ -16,6 +16,7 @@ typedef enum {
 typedef struct {
     LevelOption selected;
     int time_left;
+    int score;
     double cannon_angle; 
 } LevelState;
 
@@ -54,6 +55,8 @@ double (get_target_speed)();
 #define MAX_BULLETS 5
 
 typedef struct {
+    double max_distance;
+    double traveled_distance;
     double x, y;            
     double vx, vy;          
     int active;            
