@@ -1,0 +1,27 @@
+#ifndef _LCOM_STATE_H_
+#define _LCOM_STATE_H_
+
+#include <lcom/lcf.h>
+
+#include "utils.h"
+#include "keyboard.h"
+#include "model/menu.h"
+
+enum State {EXIT, MENU, LEVEL};
+
+typedef struct {
+    int current_state; 
+    int running;
+    
+    int mouse_x;
+    int mouse_y;
+
+} GameState;
+
+GameState* (get_game_state)();
+
+int timer_cb(DriverData driver_data, UserData user_data);
+int kbd_cb(DriverData driver_data, UserData user_data);
+int mouse_cb(DriverData driver_data, UserData user_data);
+
+#endif /* _LCOM_STATE_H */

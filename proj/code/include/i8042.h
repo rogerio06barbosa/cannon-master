@@ -16,6 +16,19 @@
 #define ESC_KEY_BREAK 0x81
 #define PREFIX_SPECIAL_KEYS 0xE0
 
+#define W_KEY_MAKE    0x11
+#define A_KEY_MAKE    0x1E
+#define S_KEY_MAKE    0x1F
+#define D_KEY_MAKE    0x20
+
+#define ENTER_KEY_MAKE 0x1C
+#define SPACE_KEY_MAKE 0x39
+
+#define ARROW_UP_MAKE    0x48
+#define ARROW_DOWN_MAKE  0x50
+#define ARROW_LEFT_MAKE  0x4B
+#define ARROW_RIGHT_MAKE 0x4D
+
 #define IRQ_KBD 1
 #define IRQ_MOUSE 12
 #define IRQ_SET_KBD BIT(1)

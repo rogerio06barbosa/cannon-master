@@ -1,0 +1,12 @@
+#ifndef _LCOM_FONT_H_
+#define _LCOM_FONT_H_
+
+#include <lcom/lcf.h>
+#include <string.h>
+
+#include "graphics.h"
+
+int draw_char(sprite_t font_sprite, char c, uint16_t x, uint16_t y);
+int draw_string(sprite_t font_sprite, const char* text, uint16_t start_x, uint16_t start_y);
+
+#endif /* _LCOM_FONT_H */

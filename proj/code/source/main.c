@@ -8,9 +8,11 @@
 #include "mouse.h"
 #include "graphics.h"
 
-#include "state.h"
-#include "model/menu.h"
+#include "controller/state.h"
+
 #include "assets/assets.h"
+#include "model/menu.h"
+#include "model/level.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
@@ -21,6 +23,10 @@ int(proj_main_loop)(int argc, char* argv[]) {
 
     mouse_enable_data_reporting();
 
+    if (timer_set_frequency(0, 60) != 0) {
+        return 1;
+    }
+    
     if (timer_subscribe_int(&timer_data->bit_no) != 0) {
         return 1;
     }
@@ -55,22 +61,28 @@ int(proj_main_loop)(int argc, char* argv[]) {
                 handle_kbd_int_cb(kbd_cb, (UserData) gs, &int_data->irq_set, &kbd_data->irq_set);
                 handle_mouse_int_cb(mouse_cb, (UserData) gs, &int_data->irq_set, &mouse_data->irq_set);
                 
-                switch (gs->current_state) {
-                    case MENU:
-                        clear_double_buffer();
+                if (int_data->irq_set & timer_data->irq_set) {
+                    switch (gs->current_state) {
+                        case MENU:
+                            clear_double_buffer();
 
-                        draw_menu();
+                            draw_menu(menu_get_selected());
 
-                        copy_buffer_to_vram();
-                        break;
-                    case LEVEL:
-                        // update_level_physics();
-                        // draw_level();
-                        break;
-                    case EXIT:
-                        gs->running = 0; 
-                        break;
-                }
+                            copy_buffer_to_vram();
+                            break;
+                        case LEVEL:
+                            clear_double_buffer();
+
+                            // update_level_physics();
+                            draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
+
+                            copy_buffer_to_vram();
+                            break;
+                        case EXIT:
+                            gs->running = 0; 
+                            break;
+                    }
+                }    
             } break;
 
             case 0: {
