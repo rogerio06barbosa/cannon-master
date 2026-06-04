@@ -15,7 +15,6 @@ typedef struct {
     
     int mouse_x;
     int mouse_y;
-
 } GameState;
 
 GameState* (get_game_state)();

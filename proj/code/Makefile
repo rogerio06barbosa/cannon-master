@@ -7,7 +7,7 @@ PROG=proj
 
 # 2. Ficheiros de código-fonte a compilar
 # SOLUÇÃO: Mudámos "model/menu.c" para apenas "menu.c"
-SRCS = main.c graphics.c int.c kbc.c keyboard.c mouse.c rtc.c timer.c utils.c state.c menu.c physics.c assets.c font.c level.c
+SRCS = main.c graphics.c int.c kbc.c keyboard.c mouse.c rtc.c timer.c utils.c state.c menu.c assets.c font.c level.c level_controller.c level_view.c
 
 # 3. Flags de compilação
 # O "-I./include" é CRÍTICO aqui: diz ao compilador para procurar os .h na pasta include!

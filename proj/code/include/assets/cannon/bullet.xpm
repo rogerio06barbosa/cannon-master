@@ -1,5 +1,5 @@
 /* XPM */
-static char * ball_xpm[] = {
+static char * bullet_xpm[] = {
 "64 64 6 1",
 " 	c None",
 ".	c #000000",

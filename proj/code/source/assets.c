@@ -13,7 +13,7 @@
 
 #include "assets/buttons/home.xpm" 
 #include "assets/cannon/cannon1.xpm" 
-#include "assets/cannon/ball.xpm"
+#include "assets/cannon/bullet.xpm"
 #include "assets/crosshair/crosshair.xpm"
 
 static sprite_t font;
@@ -30,7 +30,7 @@ static sprite_t exit_btn_on;
 static sprite_t home_btn;
 static sprite_t crosshair;
 static sprite_t cannon1;
-static sprite_t ball;
+static animated_sprite_t bullet;
 
 void load_all_assets() {
     font.pixmap = xpm_load((xpm_map_t) font_xpm, XPM_5_6_5, &font.img);
@@ -47,7 +47,10 @@ void load_all_assets() {
     home_btn.pixmap = xpm_load((xpm_map_t) home_xpm, XPM_5_6_5, &home_btn.img);
     crosshair.pixmap = xpm_load((xpm_map_t) crosshair_xpm, XPM_5_6_5, &crosshair.img);
     cannon1.pixmap = xpm_load((xpm_map_t) cannon1_xpm, XPM_5_6_5, &cannon1.img);
-    ball.pixmap = xpm_load((xpm_map_t) ball_xpm, XPM_5_6_5, &ball.img);
+    
+    bullet.no_pixamps = 4; 
+    bullet.cur_pixamp = 0;
+    // bullet.pixmaps[0] = xpm_load((xpm_map_t) bullet_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
 }
 
 sprite_t get_font_sprite() { return font; }
@@ -64,4 +67,4 @@ sprite_t get_exit_btn_on_sprite() { return exit_btn_on; }
 sprite_t get_home_btn_sprite() { return home_btn; }
 sprite_t get_crosshair_sprite() { return crosshair; }
 sprite_t get_cannon1_sprite() { return cannon1; }
-sprite_t get_ball_sprite() { return ball; }
+animated_sprite_t get_bullet_sprite() { return bullet; }
