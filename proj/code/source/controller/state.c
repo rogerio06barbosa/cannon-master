@@ -29,46 +29,15 @@ int timer_cb(DriverData driver_data, UserData user_data) {
     if (gs->current_state == LEVEL) {
         update_targets();
         update_bullets();
+        check_all_collisions();
+
         if (td->ticks % sys_hz() == 0) {
             decrement_level_time();
             if (get_level_time() == 0) {
                 gs->current_state = MENU;
             }
         }
-        /*
-        // Exemplo: Atualizar a física do jogo a cada "tick"
-        // move_targets();
-        */
     }
-
-    /*
-    GameState *gs = (GameState *) user_data;
-    CounterData *cd = get_counter_data(); 
-
-    switch (gs->current_state) {
-        case MENU:
-            // Lógica do menu (ex: animação dos botões a piscar, etc.)
-            break;
-            
-        case LEVEL:        
-            // 1. Reduzir o tempo de jogo (ex: a cada 60 frames, passou 1 segundo)
-            if (cd->counter % 60 == 0) {
-                // level_decrease_time();
-            }
-
-            // 2. Mover as coisas do nível
-            // update_ball_physics();
-            // move_enemies();
-            
-            // 3. Verificar colisões
-            // check_collisions();
-
-            break;
-            
-        case EXIT:
-            break;
-    }
-    */
     
     return 0;
 }

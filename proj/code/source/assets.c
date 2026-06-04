@@ -19,6 +19,14 @@
 #include "assets/bullets/bullet_red3.xpm"
 #include "assets/bullets/bullet_red4.xpm"
 
+#include "assets/targets/asteroid1.xpm"
+#include "assets/targets/asteroid2.xpm"
+#include "assets/targets/asteroid3.xpm"
+#include "assets/targets/asteroid4.xpm"
+#include "assets/targets/asteroid5.xpm"
+#include "assets/targets/asteroid6.xpm"
+#include "assets/targets/asteroid7.xpm"
+
 static sprite_t font;
 static sprite_t font_small;
 
@@ -34,6 +42,7 @@ static sprite_t home_btn;
 static sprite_t crosshair;
 static sprite_t cannon1;
 static animated_sprite_t bullet;
+static animated_sprite_t asteroid;
 
 void load_all_assets() {
     font.pixmap = xpm_load((xpm_map_t) font_xpm, XPM_5_6_5, &font.img);
@@ -59,6 +68,18 @@ void load_all_assets() {
     bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
     bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
     bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
+
+    asteroid.no_pixamps = 7; 
+    asteroid.cur_pixamp = 0;
+    asteroid.x = 0;
+    asteroid.y = 0;
+    asteroid.pixmaps[0].pixmap = xpm_load((xpm_map_t) asteroid1_xpm, XPM_5_6_5, &asteroid.pixmaps[0].img);
+    asteroid.pixmaps[1].pixmap = xpm_load((xpm_map_t) asteroid2_xpm, XPM_5_6_5, &asteroid.pixmaps[1].img);
+    asteroid.pixmaps[2].pixmap = xpm_load((xpm_map_t) asteroid3_xpm, XPM_5_6_5, &asteroid.pixmaps[2].img);
+    asteroid.pixmaps[3].pixmap = xpm_load((xpm_map_t) asteroid4_xpm, XPM_5_6_5, &asteroid.pixmaps[3].img);
+    asteroid.pixmaps[4].pixmap = xpm_load((xpm_map_t) asteroid5_xpm, XPM_5_6_5, &asteroid.pixmaps[4].img);
+    asteroid.pixmaps[5].pixmap = xpm_load((xpm_map_t) asteroid6_xpm, XPM_5_6_5, &asteroid.pixmaps[5].img);
+    asteroid.pixmaps[6].pixmap = xpm_load((xpm_map_t) asteroid7_xpm, XPM_5_6_5, &asteroid.pixmaps[6].img);
 }
 
 sprite_t get_font_sprite() { return font; }
@@ -76,3 +97,4 @@ sprite_t get_home_btn_sprite() { return home_btn; }
 sprite_t get_crosshair_sprite() { return crosshair; }
 sprite_t get_cannon1_sprite() { return cannon1; }
 animated_sprite_t get_bullet_sprite() { return bullet; }
+animated_sprite_t get_asteroid_sprite() { return asteroid; }

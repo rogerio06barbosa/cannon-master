@@ -22,6 +22,36 @@ int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2
     return (x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2);
 }
 
+int (check_target_target_collision)(Target *t1, Target *t2) {
+    return check_collision(t1->x, t1->y, t1->width, t1->height, t2->x, t2->y, t2->width, t2->height);
+}
+
+int (check_bullet_target_collision)(Bullet *b, Target *t) {
+    int b_width = b->anim.pixmaps[b->anim.cur_pixamp].img.width;
+    int b_height = b->anim.pixmaps[b->anim.cur_pixamp].img.height;
+
+    return check_collision(b->x, b->y, b_width, b_height, t->x, t->y, t->width, t->height);
+}
+
+void (check_all_collisions)() {
+    Target *targets = get_targets();
+    Bullet *bullets = get_bullets();
+
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (!bullets[i].active) continue;
+
+        for (int j = 0; j < MAX_TARGETS; j++) {
+            if (!targets[j].active) continue;
+
+            if (check_bullet_target_collision(&bullets[i], &targets[j])) {
+                bullets[i].active = false;  
+                targets[j].hit = true;  
+                break; 
+            }
+        }
+    }
+}
+
 void (spawn_target)() {
     uint16_t screen_width = get_graphics_data()->vmi.XResolution;
     uint16_t screen_height = get_graphics_data()->vmi.YResolution;
@@ -38,31 +68,20 @@ void (spawn_target)() {
 
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (!targets[i].active) {
+            targets[i].anim = get_asteroid_sprite(); 
+            targets[i].anim.cur_pixamp = 0;
+            targets[i].anim_ticks = 0;
+
             targets[i].active = true;
+            targets[i].hit = false;
             targets[i].spawn_time = get_target_spawn_time();
             targets[i].dispawn_time = get_target_dispawn_time();
             targets[i].time_left = targets[i].dispawn_time;
             targets[i].width = 40;
             targets[i].height = 40;
 
-            int attempts = 0;
-            int collision;
-            do {
-                collision = 0;
-                targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
-                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
-
-                for (int j = 0; j < MAX_TARGETS; j++) {
-                    if (i != j && targets[j].active) {
-                        if (check_collision(targets[i].x, targets[i].y, targets[i].width, targets[i].height,
-                                            targets[j].x, targets[j].y, targets[j].width, targets[j].height)) {
-                            collision = 1;
-                            break;
-                        }
-                    }
-                }
-                attempts++;
-            } while (collision && attempts < 100);
+            targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
+            targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
 
             double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
             targets[i].vx = cos(angle);
@@ -105,32 +124,26 @@ void (update_targets)() {
         }
     }
 
-    // 2. Resolve target-to-target collisions (60Hz)
     for (int i = 0; i < MAX_TARGETS; i++) {
-        if (!targets[i].active) continue;
-        for (int j = i + 1; j < MAX_TARGETS; j++) {
-            if (!targets[j].active) continue;
-            if (check_collision(targets[i].x, targets[i].y, targets[i].width, targets[i].height,
-                                targets[j].x, targets[j].y, targets[j].width, targets[j].height)) {
-                // Swap velocities
-                double temp_vx = targets[i].vx;
-                targets[i].vx = targets[j].vx;
-                targets[j].vx = temp_vx;
-
-                double temp_vy = targets[i].vy;
-                targets[i].vy = targets[j].vy;
-                targets[j].vy = temp_vy;
-
-                double temp_speed = targets[i].speed;
-                targets[i].speed = targets[j].speed;
-                targets[j].speed = temp_speed;
-
-                // Move them one step to resolve overlap
-                targets[i].x += targets[i].vx * targets[i].speed;
-                targets[i].y += targets[i].vy * targets[i].speed;
-                targets[j].x += targets[j].vx * targets[j].speed;
-                targets[j].y += targets[j].vy * targets[j].speed;
+        if (targets[i].active) {        
+            if (!targets[i].hit) {
+                targets[i].anim.cur_pixamp = 0;
+                targets[i].anim_ticks = 0;
+            } 
+            else {
+                targets[i].anim_ticks++;
+                
+                if (targets[i].anim_ticks > 5) {
+                    targets[i].anim_ticks = 0;
+                    targets[i].anim.cur_pixamp++; 
+                    
+                    if (targets[i].anim.cur_pixamp >= targets[i].anim.no_pixamps) {
+                        targets[i].active = false; 
+                        targets[i].hit = false;   
+                    }
+                }
             }
+            
         }
     }
 

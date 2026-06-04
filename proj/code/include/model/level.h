@@ -38,6 +38,9 @@ typedef struct {
     double vy;
     double speed;     
     int active;
+    int hit;
+    int anim_ticks;
+    animated_sprite_t anim; 
 } Target;
 
 Target* (get_targets)();
