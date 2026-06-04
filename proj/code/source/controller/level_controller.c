@@ -18,7 +18,7 @@ void (decrement_level_time)() {
     }
 }
 
-int check_collision(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2) {
+int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2) {
     return (x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2);
 }
 
@@ -179,6 +179,71 @@ void (update_targets)() {
 void (reset_bullets)() {
     for (int i = 0; i < MAX_BULLETS; i++) {
         get_bullets()[i].active = 0;
+    }
+}
+
+static double fire_cooldown = 0.0;
+
+void (update_bullets)() {
+    uint16_t screen_width = get_graphics_data()->vmi.XResolution;
+    uint16_t screen_height = get_graphics_data()->vmi.YResolution;
+    if (screen_width == 0) screen_width = 1280;
+    if (screen_height == 0) screen_height = 1024;
+
+    double time_delta = 1.0 / sys_hz();
+
+    if (fire_cooldown > 0.0) {
+        fire_cooldown -= time_delta;
+    }
+
+    Bullet *bullets = get_bullets();
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (bullets[i].active) {
+            bullets[i].x += bullets[i].vx;
+            bullets[i].y += bullets[i].vy;
+
+            bullets[i].anim_ticks++;
+            if (bullets[i].anim_ticks > 5) {
+                bullets[i].anim_ticks = 0;
+                bullets[i].anim.cur_pixamp = (bullets[i].anim.cur_pixamp + 1) % bullets[i].anim.no_pixamps;
+            }
+
+            if (bullets[i].x < 0 || bullets[i].x > screen_width || 
+                bullets[i].y < 0 || bullets[i].y > screen_height) {
+                bullets[i].active = false;
+            }
+        }
+    }
+}
+
+void (fire_cannon)() {
+    if (fire_cooldown > 0.0) return;
+
+    Bullet *bullets = get_bullets();
+    LevelState *ls = get_level_state();
+
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (!bullets[i].active) {
+           bullets[i].active = true;
+
+            double cx = 520.0 + (get_cannon1_sprite().img.width / 2.0);
+            double cy = 730.0 + (get_cannon1_sprite().img.height / 2.0);
+            
+            double barrel_length = get_cannon1_sprite().img.width / 2.0; 
+            bullets[i].x = cx + barrel_length * cos(ls->cannon_angle);
+            bullets[i].y = cy + barrel_length * sin(ls->cannon_angle);
+
+            double speed = 8.0; 
+            bullets[i].vx = speed * cos(ls->cannon_angle);
+            bullets[i].vy = speed * sin(ls->cannon_angle);
+
+            bullets[i].anim = get_bullet_sprite(); 
+            bullets[i].anim.cur_pixamp = 0;
+            bullets[i].anim_ticks = 0;
+
+            fire_cooldown = 0.4; 
+            break;
+        }
     }
 }
 

@@ -2,6 +2,8 @@
 #include "model/font.h"
 #include "assets/assets.h"
 
+#include <math.h>
+
 void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
     LevelState *ls = get_level_state();
 
@@ -24,7 +26,15 @@ void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
     int cannon_center_x = 520 + (get_cannon1_sprite().img.width / 2);
     int cannon_center_y = 730 + (get_cannon1_sprite().img.height / 2);
     draw_xpm_rotated(get_cannon1_sprite(), cannon_center_x, cannon_center_y, get_level_state()->cannon_angle);
-    // draw_xpm(get_bullet_sprite(), 530, 650);
+    
+    Bullet *bullets = get_bullets();
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (bullets[i].active) {
+            sprite_t current_frame = bullets[i].anim.pixmaps[bullets[i].anim.cur_pixamp];
+            double bullet_angle = atan2(bullets[i].vy, bullets[i].vx);
+            draw_xpm_rotated(current_frame, (int)bullets[i].x, (int)bullets[i].y, bullet_angle);
+        }
+    }
 
     draw_targets();
 

@@ -28,6 +28,7 @@ int timer_cb(DriverData driver_data, UserData user_data) {
 
     if (gs->current_state == LEVEL) {
         update_targets();
+        update_bullets();
         if (td->ticks % sys_hz() == 0) {
             decrement_level_time();
             if (get_level_time() == 0) {
@@ -185,11 +186,7 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
     if (gs->mouse_x < 0) gs->mouse_x = 0;
     if (gs->mouse_y < 0) gs->mouse_y = 0;
     if (gs->mouse_x > gd->vmi.XResolution - crosshair_width) gs->mouse_x = gd->vmi.XResolution - crosshair_width;
-    if (gs->mouse_y > gd->vmi.YResolution - crosshair_height) gs->mouse_y = gd->vmi.YResolution - crosshair_height;
-
-    // if (gs->current_state == LEVEL && md->p.lb) { 
-    //     shoot_cannon(); 
-    // }
+    if (gs->mouse_y > gd->vmi.YResolution - crosshair_height) gs->mouse_y = gd->vmi.YResolution - crosshair_height;    
 
     md->p.delta_x = 0;
     md->p.delta_y = 0;
@@ -200,8 +197,12 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
     int delta_x = gs->mouse_x - cannon_center_x;
     int delta_y = gs->mouse_y - cannon_center_y; 
 
-    double angle = atan2(delta_y, delta_x) + (M_PI / 2);
+    double angle = atan2(delta_y, delta_x);
     get_level_state()->cannon_angle = angle;
+
+    if (gs->current_state == LEVEL && md->p.lb) { 
+        fire_cannon(); 
+    }
 
     return 0;
 }

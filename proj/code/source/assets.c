@@ -13,8 +13,11 @@
 
 #include "assets/buttons/home.xpm" 
 #include "assets/cannon/cannon1.xpm" 
-#include "assets/cannon/bullet.xpm"
 #include "assets/crosshair/crosshair.xpm"
+#include "assets/bullets/bullet_red1.xpm"
+#include "assets/bullets/bullet_red2.xpm"
+#include "assets/bullets/bullet_red3.xpm"
+#include "assets/bullets/bullet_red4.xpm"
 
 static sprite_t font;
 static sprite_t font_small;
@@ -50,7 +53,12 @@ void load_all_assets() {
     
     bullet.no_pixamps = 4; 
     bullet.cur_pixamp = 0;
-    // bullet.pixmaps[0] = xpm_load((xpm_map_t) bullet_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
+    bullet.x = 0;
+    bullet.y = 0;
+    bullet.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
+    bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
+    bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
+    bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
 }
 
 sprite_t get_font_sprite() { return font; }

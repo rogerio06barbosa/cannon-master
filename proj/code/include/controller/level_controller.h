@@ -9,13 +9,15 @@
 void (reset_level_time)();
 void (decrement_level_time)();
 
-int check_collision(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2);
-
 void (spawn_target)();
 void (reset_targets)();
 void (update_targets)();
 
 void (reset_bullets)();
+void (update_bullets)();
+
+void (fire_cannon)();
+int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2);
 
 // void (level_move_up)();
 // void (level_move_down)();
