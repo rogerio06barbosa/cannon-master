@@ -19,7 +19,7 @@ typedef struct {
     int time_left;
 } LevelState;
 
-void draw_level(LevelOption selected);
+void draw_level(LevelOption selected, int mouse_x, int mouse_y);
 
 LevelState* (get_level_state)();
 LevelOption (level_get_selected)();

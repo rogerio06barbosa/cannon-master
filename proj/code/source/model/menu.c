@@ -1,9 +1,10 @@
 #include "model/menu.h"
 #include "assets/assets.h"
+#include "controller/state.h"
 #include "model/font.h"
 
 static MenuState ms = { .selected = MENU_START };
-
+   
 MenuState* (get_menu_state)() {
     return &ms;
 }
@@ -24,7 +25,7 @@ void (menu_move_down)() {
 }
 
 void draw_menu(MenuOption selected) {
-    draw_xpm(get_bg_menu_sprite(), 0, 0);
+    memcpy(get_graphics_data()->double_buffer, get_bg_menu_sprite().pixmap, get_graphics_data()->vram_size);
 
     char text[50]; 
     sprintf(text, "CANNON MASTER"); 

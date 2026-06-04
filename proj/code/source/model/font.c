@@ -13,15 +13,18 @@ int draw_char(sprite_t font_sprite, char c, uint16_t x, uint16_t y) {
 
     uint16_t *pixels = (uint16_t *) font_sprite.pixmap;
 
-    for (int i = 0; i < char_width; i++) {
-        for (int j = 0; j < char_height; j++) {
-            uint16_t color = *(pixels + (sprite_y + j) * font_sprite.img.width + (sprite_x + i));
+    for (int j = 0; j < char_height; j++) {
+        int row_offset = (sprite_y + j) * font_sprite.img.width; 
+    
+        for (int i = 0; i < char_width; i++) {
+            uint16_t color = *(pixels + row_offset + (sprite_x + i));
             
-            if (color == 0xFFFF) { 
+            if (color == 0xFFFF) {
                 vg_draw_pixel(x + i, y + j, color);
             }
         }
     }
+    
     return 0;
 }
 

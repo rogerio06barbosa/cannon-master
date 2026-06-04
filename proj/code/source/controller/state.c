@@ -34,6 +34,36 @@ int timer_cb(DriverData driver_data, UserData user_data) {
         // move_targets();
         */
     }
+
+    /*
+    GameState *gs = (GameState *) user_data;
+    CounterData *cd = get_counter_data(); 
+
+    switch (gs->current_state) {
+        case MENU:
+            // Lógica do menu (ex: animação dos botões a piscar, etc.)
+            break;
+            
+        case LEVEL:        
+            // 1. Reduzir o tempo de jogo (ex: a cada 60 frames, passou 1 segundo)
+            if (cd->counter % 60 == 0) {
+                // level_decrease_time();
+            }
+
+            // 2. Mover as coisas do nível
+            // update_ball_physics();
+            // move_enemies();
+            
+            // 3. Verificar colisões
+            // check_collisions();
+
+            break;
+            
+        case EXIT:
+            break;
+    }
+    */
+    
     return 0;
 }
 
@@ -134,15 +164,22 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
 }
 
 int mouse_cb(DriverData driver_data, UserData user_data) {
-    // TO DO
-    /*
     MouseData *md = (MouseData *) driver_data;
     GameState *gs = (GameState *) user_data;
 
-    // Se o pacote do rato estiver completo e formou a struct
-    // if (gs->current_state == MENU && md->left_click) {
-    //      button_click();
+    GraphicsData *gd = get_graphics_data();
+
+    gs->mouse_x += md->p.delta_x;
+    gs->mouse_y -= md->p.delta_y;
+
+    if (gs->mouse_x < 0) gs->mouse_x = 0;
+    if (gs->mouse_y < 0) gs->mouse_y = 0;
+    if (gs->mouse_x > gd->vmi.XResolution - 1) gs->mouse_x = gd->vmi.XResolution - 1;
+    if (gs->mouse_y > gd->vmi.YResolution - 1) gs->mouse_y = gd->vmi.YResolution - 1;
+
+    // if (gs->current_state == LEVEL && md->p.lb) { 
+    //     shoot_cannon(); 
     // }
-    */
+
     return 0;
 }

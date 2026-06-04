@@ -39,8 +39,8 @@ void (level_move_down)() {
 }
 */
 
-void draw_level(LevelOption selected) {
-    draw_xpm(get_bg_menu_sprite(), 0, 0);
+void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
+    memcpy(get_graphics_data()->double_buffer, get_bg_menu_sprite().pixmap, get_graphics_data()->vram_size);
 
     char text[50]; 
     sprintf(text, "SCORE: 0"); 
@@ -58,5 +58,5 @@ void draw_level(LevelOption selected) {
 
     draw_xpm(get_cannon1_sprite(), 460, 720);
     draw_xpm(get_ball_sprite(), 525, 650);
-    draw_xpm(get_crosshair_sprite(), 450, 400);
+    draw_xpm(get_crosshair_sprite(), mouse_x, mouse_y);
 }

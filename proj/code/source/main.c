@@ -23,6 +23,10 @@ int(proj_main_loop)(int argc, char* argv[]) {
 
     mouse_enable_data_reporting();
 
+    if (timer_set_frequency(0, 60) != 0) {
+        return 1;
+    }
+    
     if (timer_subscribe_int(&timer_data->bit_no) != 0) {
         return 1;
     }
@@ -40,6 +44,8 @@ int(proj_main_loop)(int argc, char* argv[]) {
     GameState *gs = get_game_state();
     gs->current_state = MENU;
     gs->running = 1;
+    gs->mouse_x = 400;
+    gs->mouse_y = 300;
 
     graphics_data->mode = VBE_MODE_4;
     access_vram();
@@ -68,7 +74,7 @@ int(proj_main_loop)(int argc, char* argv[]) {
                         case LEVEL:
                             clear_double_buffer();
                             // update_level_physics();
-                            draw_level(level_get_selected());
+                            draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
                             copy_buffer_to_vram();
                             break;
                         default:
