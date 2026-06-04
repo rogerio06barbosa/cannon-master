@@ -2,13 +2,18 @@
 #include "assets/assets.h"
 #include "model/font.h"
 #include <stdlib.h>
+#include <math.h>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 static LevelState ls = { .selected = LEVEL_HOME, .time_left = 180 };
 static Target targets[MAX_TARGETS];
-static int spawn_seconds_counter = 0;
-static int target_spawn_time = 3;
-static int target_dispawn_time = 5;
-static int target_speed = 1;
+static double spawn_seconds_counter = 0.0;
+static double target_spawn_time = 1.5;
+static double target_dispawn_time = 8.0;
+static double target_speed = 2.0;
 
 LevelState* (get_level_state)() {
     return &ls;
@@ -36,7 +41,9 @@ Target* (get_targets)() {
     return targets;
 }
 
-static uint32_t tick_counter = 0;
+static bool check_collision(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2) {
+    return (x1 < x2 + w2 && x1 + w1 > x2 && y1 < y2 + h2 && y1 + h1 > y2);
+}
 
 void (spawn_target)() {
     uint16_t screen_width = get_graphics_data()->vmi.XResolution;
@@ -48,7 +55,7 @@ void (spawn_target)() {
     int min_x = 50;
     int max_x = screen_width - 100;
     int min_y = 150;
-    int max_y = screen_height - 450;
+    int max_y = screen_height - 300;
 
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (!targets[i].active) {
@@ -58,10 +65,29 @@ void (spawn_target)() {
             targets[i].time_left = targets[i].dispawn_time;
             targets[i].width = 40;
             targets[i].height = 40;
-            targets[i].x = rand() % (max_x - min_x + 1) + min_x;
-            targets[i].y = rand() % (max_y - min_y + 1) + min_y;
-            targets[i].vx = (rand() % 2 == 0) ? 1 : -1;
-            targets[i].vy = (rand() % 2 == 0) ? 1 : -1;
+
+            int attempts = 0;
+            bool collision;
+            do {
+                collision = false;
+                targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
+                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+
+                for (int j = 0; j < MAX_TARGETS; j++) {
+                    if (i != j && targets[j].active) {
+                        if (check_collision(targets[i].x, targets[i].y, targets[i].width, targets[i].height,
+                                            targets[j].x, targets[j].y, targets[j].width, targets[j].height)) {
+                            collision = true;
+                            break;
+                        }
+                    }
+                }
+                attempts++;
+            } while (collision && attempts < 100);
+
+            double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
+            targets[i].vx = cos(angle);
+            targets[i].vy = sin(angle);
             targets[i].speed = target_speed;
             break;
         }
@@ -72,8 +98,7 @@ void (reset_targets)() {
     for (int i = 0; i < MAX_TARGETS; i++) {
         targets[i].active = false;
     }
-    spawn_seconds_counter = 0;
-    tick_counter = 0;
+    spawn_seconds_counter = 0.0;
     spawn_target();
 }
 
@@ -86,14 +111,48 @@ void (update_targets)() {
     int left_bound = 50;
     int right_bound = screen_width - 50;
     int top_bound = 150;
-    int bottom_bound = screen_height - 450;
+    int bottom_bound = screen_height - 300;
 
-    // 1. Move active targets and bounce them off borders (60Hz)
+    // 1. Move active targets (60Hz)
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {
             targets[i].x += targets[i].vx * targets[i].speed;
             targets[i].y += targets[i].vy * targets[i].speed;
+        }
+    }
 
+    // 2. Resolve target-to-target collisions (60Hz)
+    for (int i = 0; i < MAX_TARGETS; i++) {
+        if (!targets[i].active) continue;
+        for (int j = i + 1; j < MAX_TARGETS; j++) {
+            if (!targets[j].active) continue;
+            if (check_collision(targets[i].x, targets[i].y, targets[i].width, targets[i].height,
+                                targets[j].x, targets[j].y, targets[j].width, targets[j].height)) {
+                // Swap velocities
+                double temp_vx = targets[i].vx;
+                targets[i].vx = targets[j].vx;
+                targets[j].vx = temp_vx;
+
+                double temp_vy = targets[i].vy;
+                targets[i].vy = targets[j].vy;
+                targets[j].vy = temp_vy;
+
+                double temp_speed = targets[i].speed;
+                targets[i].speed = targets[j].speed;
+                targets[j].speed = temp_speed;
+
+                // Move them one step to resolve overlap
+                targets[i].x += targets[i].vx * targets[i].speed;
+                targets[i].y += targets[i].vy * targets[i].speed;
+                targets[j].x += targets[j].vx * targets[j].speed;
+                targets[j].y += targets[j].vy * targets[j].speed;
+            }
+        }
+    }
+
+    // 3. Resolve wall collisions (60Hz)
+    for (int i = 0; i < MAX_TARGETS; i++) {
+        if (targets[i].active) {
             if (targets[i].x < left_bound) {
                 targets[i].x = left_bound;
                 targets[i].vx = -targets[i].vx;
@@ -114,56 +173,53 @@ void (update_targets)() {
         }
     }
 
-    // 2. Decrement lifespan and handle spawning (1Hz)
-    tick_counter++;
-    if (tick_counter >= sys_hz()) {
-        tick_counter = 0;
+    // 4. Decrement lifespan and handle spawning (every tick/frame using time delta)
+    double time_delta = 1.0 / sys_hz();
 
-        for (int i = 0; i < MAX_TARGETS; i++) {
-            if (targets[i].active) {
-                targets[i].time_left--;
-                if (targets[i].time_left <= 0) {
-                    targets[i].active = false;
-                }
+    for (int i = 0; i < MAX_TARGETS; i++) {
+        if (targets[i].active) {
+            targets[i].time_left -= time_delta;
+            if (targets[i].time_left <= 0.0) {
+                targets[i].active = false;
             }
         }
+    }
 
-        spawn_seconds_counter++;
-        if (spawn_seconds_counter >= target_spawn_time) {
-            spawn_target();
-            spawn_seconds_counter = 0;
-        }
+    spawn_seconds_counter += time_delta;
+    if (spawn_seconds_counter >= target_spawn_time) {
+        spawn_target();
+        spawn_seconds_counter = 0.0;
     }
 }
 
-void (set_target_spawn_time)(int seconds) {
+void (set_target_spawn_time)(double seconds) {
     target_spawn_time = seconds;
 }
 
-void (set_target_dispawn_time)(int seconds) {
+void (set_target_dispawn_time)(double seconds) {
     target_dispawn_time = seconds;
 }
 
-void (set_target_speed)(int speed) {
+void (set_target_speed)(double speed) {
     target_speed = speed;
 }
 
-int (get_target_spawn_time)() {
+double (get_target_spawn_time)() {
     return target_spawn_time;
 }
 
-int (get_target_dispawn_time)() {
+double (get_target_dispawn_time)() {
     return target_dispawn_time;
 }
 
-int (get_target_speed)() {
+double (get_target_speed)() {
     return target_speed;
 }
 
 void (draw_targets)() {
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {
-            vg_draw_rectangle(targets[i].x, targets[i].y, targets[i].width, targets[i].height, 0xF800);
+            vg_draw_rectangle((uint16_t)targets[i].x, (uint16_t)targets[i].y, targets[i].width, targets[i].height, 0xF800);
         }
     }
 }

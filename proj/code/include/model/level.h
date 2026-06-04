@@ -32,16 +32,16 @@ int (get_level_time)();
 #define MAX_TARGETS 10
 
 typedef struct {
-    int x;
-    int y;
+    double x;
+    double y;
     int width;
     int height;
-    int spawn_time;    
-    int dispawn_time;  
-    int time_left;
-    int vx;
-    int vy;
-    int speed;     
+    double spawn_time;    
+    double dispawn_time;  
+    double time_left;
+    double vx;
+    double vy;
+    double speed;     
     bool active;
 } Target;
 
@@ -49,12 +49,12 @@ Target* (get_targets)();
 void (reset_targets)();
 void (update_targets)();
 void (draw_targets)();
-void (set_target_spawn_time)(int seconds);
-void (set_target_dispawn_time)(int seconds);
-void (set_target_speed)(int speed);
-int (get_target_spawn_time)();
-int (get_target_dispawn_time)();
-int (get_target_speed)();
+void (set_target_spawn_time)(double seconds);
+void (set_target_dispawn_time)(double seconds);
+void (set_target_speed)(double speed);
+double (get_target_spawn_time)();
+double (get_target_dispawn_time)();
+double (get_target_speed)();
 
 // void (level_move_up)();
 // void (level_move_down)();
