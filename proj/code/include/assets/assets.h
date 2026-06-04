@@ -8,6 +8,7 @@
 void load_all_assets();
 
 sprite_t get_font_sprite();
+sprite_t get_font_small_sprite();
 
 sprite_t get_bg_menu_sprite();
 sprite_t get_start_btn_sprite();

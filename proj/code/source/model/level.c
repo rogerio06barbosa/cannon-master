@@ -44,19 +44,19 @@ void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
 
     char text[50]; 
     sprintf(text, "SCORE: 0"); 
-    draw_string(get_font_sprite(), text, 400, 50);
+    draw_string(get_font_small_sprite(), text, 150, 50);
 
     sprintf(text, "LEVEL 1"); 
-    draw_string(get_font_sprite(), text, 400, 150);
+    draw_string(get_font_small_sprite(), text, 550, 50);
 
     int minutes = ls.time_left / 60;
     int seconds = ls.time_left % 60;
     sprintf(text, "TIME: %02d:%02d", minutes, seconds); 
-    draw_string(get_font_sprite(), text, 400, 250);
+    draw_string(get_font_small_sprite(), text, 900, 50);
 
     draw_xpm(get_home_btn_sprite(), 25, 50);
 
-    draw_xpm(get_cannon1_sprite(), 460, 720);
-    draw_xpm(get_ball_sprite(), 525, 650);
+    draw_xpm(get_cannon1_sprite(), 520, 710);
+    // draw_xpm(get_ball_sprite(), 530, 650);
     draw_xpm(get_crosshair_sprite(), mouse_x, mouse_y);
 }

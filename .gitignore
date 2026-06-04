@@ -26,3 +26,7 @@ lab5/.vscode
 lab5/.gdbinit
 lab5/*.o
 lab5/lab5
+
+proj/code/*.o
+proj/code/proj
+proj/code/.gdbinit

@@ -169,8 +169,10 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
 
     GraphicsData *gd = get_graphics_data();
 
-    gs->mouse_x += md->p.delta_x;
-    gs->mouse_y -= md->p.delta_y;
+    int sense = 2;
+
+    gs->mouse_x += (md->p.delta_x * sense);
+    gs->mouse_y -= (md->p.delta_y * sense);
 
     if (gs->mouse_x < 0) gs->mouse_x = 0;
     if (gs->mouse_y < 0) gs->mouse_y = 0;
@@ -180,6 +182,9 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
     // if (gs->current_state == LEVEL && md->p.lb) { 
     //     shoot_cannon(); 
     // }
+
+    md->p.delta_x = 0;
+    md->p.delta_y = 0;
 
     return 0;
 }

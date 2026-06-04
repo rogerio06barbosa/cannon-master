@@ -1,6 +1,7 @@
 #include "assets/assets.h"
 
 #include "assets/fonts/font.xpm"
+#include "assets/fonts/font_small.xpm"
 
 #include "assets/backgrounds/background_menu2.xpm" 
 #include "assets/buttons/start_button.xpm" 
@@ -16,6 +17,7 @@
 #include "assets/crosshair/crosshair.xpm"
 
 static sprite_t font;
+static sprite_t font_small;
 
 static sprite_t bg_menu;
 static sprite_t start_btn;
@@ -32,6 +34,7 @@ static sprite_t ball;
 
 void load_all_assets() {
     font.pixmap = xpm_load((xpm_map_t) font_xpm, XPM_5_6_5, &font.img);
+    font_small.pixmap = xpm_load((xpm_map_t) font_small_xpm, XPM_5_6_5, &font_small.img);
     
     bg_menu.pixmap = xpm_load((xpm_map_t) background_menu2_xpm, XPM_5_6_5, &bg_menu.img);
     start_btn.pixmap = xpm_load((xpm_map_t) start_button_xpm, XPM_5_6_5, &start_btn.img);
@@ -48,6 +51,7 @@ void load_all_assets() {
 }
 
 sprite_t get_font_sprite() { return font; }
+sprite_t get_font_small_sprite() { return font_small; }
 
 sprite_t get_bg_menu_sprite() { return bg_menu; }
 sprite_t get_start_btn_sprite() { return start_btn; }
