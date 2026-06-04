@@ -14,8 +14,8 @@ SRCS = main.c graphics.c int.c kbc.c keyboard.c mouse.c rtc.c timer.c utils.c st
 CFLAGS += -pedantic -I./include
 
 # list of library dependencies (for Lab 2, only LCF library)
-DPADD += ${LIBLCF}
-LDADD += -llcf
+DPADD += ${LIBLCF} ${LIBMATH}
+LDADD += -llcf -lm
 
 # include LCOM's makefile that does all the "heavy lifting"
 .include <minix.lcom.mk>

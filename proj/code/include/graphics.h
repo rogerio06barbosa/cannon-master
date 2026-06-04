@@ -3,6 +3,7 @@
 
 #include <lcom/lcf.h>
 #include <string.h>
+#include <math.h>
 
 #include "i8042.h"
 #include "keyboard.h"
@@ -84,6 +85,8 @@ int (access_vram)();
 int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color);
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color);
 int (draw_xpm)(sprite_t sprite, uint16_t x, uint16_t y);
+int (draw_xpm)(sprite_t sprite, uint16_t x, uint16_t y);
+int (draw_xpm_rotated)(sprite_t sprite, uint16_t center_x, uint16_t center_y, double angle);
 // int vbe_get_mode_info(uint16_t mode, vbe_mode_info_t *vmi_p);
 // int sys_privctl(endpoint_t proc_ep, int request, void *p);
 // void *vm_map_phys(endpoint_t who, void *phaddr, size_t len);

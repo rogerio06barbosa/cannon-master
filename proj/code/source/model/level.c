@@ -42,6 +42,8 @@ void (level_move_down)() {
 void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
     memcpy(get_graphics_data()->double_buffer, get_bg_menu_sprite().pixmap, get_graphics_data()->vram_size);
 
+    draw_xpm(get_home_btn_sprite(), 25, 50);
+
     char text[50]; 
     sprintf(text, "SCORE: 0"); 
     draw_string(get_font_small_sprite(), text, 150, 50);
@@ -54,9 +56,10 @@ void draw_level(LevelOption selected, int mouse_x, int mouse_y) {
     sprintf(text, "TIME: %02d:%02d", minutes, seconds); 
     draw_string(get_font_small_sprite(), text, 900, 50);
 
-    draw_xpm(get_home_btn_sprite(), 25, 50);
-
-    draw_xpm(get_cannon1_sprite(), 520, 710);
+    int cannon_center_x = 520 + (get_cannon1_sprite().img.width / 2);
+    int cannon_center_y = 730 + (get_cannon1_sprite().img.height / 2);
+    draw_xpm_rotated(get_cannon1_sprite(), cannon_center_x, cannon_center_y, get_level_state()->cannon_angle);
     // draw_xpm(get_ball_sprite(), 530, 650);
+
     draw_xpm(get_crosshair_sprite(), mouse_x, mouse_y);
 }

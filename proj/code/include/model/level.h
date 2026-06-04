@@ -17,6 +17,7 @@ typedef enum {
 typedef struct {
     LevelOption selected;
     int time_left;
+    double cannon_angle; 
 } LevelState;
 
 void draw_level(LevelOption selected, int mouse_x, int mouse_y);

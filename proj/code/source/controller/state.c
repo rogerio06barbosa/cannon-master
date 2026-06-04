@@ -4,6 +4,9 @@
 #include "keyboard.h"
 #include "mouse.h"
 #include "model/level.h"
+#include "assets/assets.h"
+
+#include <math.h>
 
 static GameState gs;
 
@@ -169,15 +172,17 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
 
     GraphicsData *gd = get_graphics_data();
 
-    int sense = 2;
-
+    int sense = 3;
+    
     gs->mouse_x += (md->p.delta_x * sense);
     gs->mouse_y -= (md->p.delta_y * sense);
 
+    int crosshair_width = get_crosshair_sprite().img.width;
+    int crosshair_height = get_crosshair_sprite().img.height;    
     if (gs->mouse_x < 0) gs->mouse_x = 0;
     if (gs->mouse_y < 0) gs->mouse_y = 0;
-    if (gs->mouse_x > gd->vmi.XResolution - 1) gs->mouse_x = gd->vmi.XResolution - 1;
-    if (gs->mouse_y > gd->vmi.YResolution - 1) gs->mouse_y = gd->vmi.YResolution - 1;
+    if (gs->mouse_x > gd->vmi.XResolution - crosshair_width) gs->mouse_x = gd->vmi.XResolution - crosshair_width;
+    if (gs->mouse_y > gd->vmi.YResolution - crosshair_height) gs->mouse_y = gd->vmi.YResolution - crosshair_height;
 
     // if (gs->current_state == LEVEL && md->p.lb) { 
     //     shoot_cannon(); 
@@ -185,6 +190,15 @@ int mouse_cb(DriverData driver_data, UserData user_data) {
 
     md->p.delta_x = 0;
     md->p.delta_y = 0;
+
+    int cannon_center_x = 520 + (get_cannon1_sprite().img.width / 2);
+    int cannon_center_y = 730 + (get_cannon1_sprite().img.height / 2);
+
+    int delta_x = gs->mouse_x - cannon_center_x;
+    int delta_y = gs->mouse_y - cannon_center_y; 
+
+    double angle = atan2(delta_y, delta_x) + (M_PI / 2);
+    get_level_state()->cannon_angle = angle;
 
     return 0;
 }

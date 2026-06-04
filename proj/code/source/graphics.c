@@ -107,6 +107,40 @@ int (draw_xpm)(sprite_t sprite, uint16_t x, uint16_t y) {
     return 0;
 }
 
+int draw_xpm_rotated(sprite_t sprite, uint16_t center_x, uint16_t center_y, double angle) {
+    double cos_a = cos(angle);
+    double sin_a = sin(angle);
+
+    int half_w = sprite.img.width / 2;
+    int half_h = sprite.img.height / 2;
+
+    int diag = (int)sqrt(sprite.img.width * sprite.img.width + sprite.img.height * sprite.img.height);
+    int half_diag = diag / 2;
+
+    uint16_t *pixels = (uint16_t *)sprite.pixmap;
+
+    for (int dx = -half_diag; dx <= half_diag; dx++) {
+        for (int dy = -half_diag; dy <= half_diag; dy++) {        
+            int orig_x = (int)(dx * cos_a + dy * sin_a);
+            int orig_y = (int)(-dx * sin_a + dy * cos_a);
+
+            orig_x += half_w;
+            orig_y += half_h;
+
+            if (orig_x >= 0 && orig_x < sprite.img.width && orig_y >= 0 && orig_y < sprite.img.height) {    
+                uint16_t color = pixels[orig_y * sprite.img.width + orig_x];
+                uint16_t transparent_color = xpm_transparency_color(XPM_5_6_5);
+                
+                if (color != transparent_color) { 
+                    vg_draw_pixel(center_x + dx, center_y + dy, color);
+                }
+            }
+        }
+    }
+    
+    return 0;
+}
+
 int (copy_buffer_to_vram)() {
     memcpy(gd.video_mem, gd.double_buffer, gd.vram_size);
     return 0;
