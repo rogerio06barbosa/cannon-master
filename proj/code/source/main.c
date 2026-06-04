@@ -73,7 +73,6 @@ int(proj_main_loop)(int argc, char* argv[]) {
                             break;
                         case LEVEL:
                             clear_double_buffer();
-                            // update_level_physics();
                             draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
                             copy_buffer_to_vram();
                             break;

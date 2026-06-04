@@ -27,10 +27,24 @@ int (check_target_target_collision)(Target *t1, Target *t2) {
 }
 
 int (check_bullet_target_collision)(Bullet *b, Target *t) {
-    int b_width = b->anim.pixmaps[b->anim.cur_pixamp].img.width;
-    int b_height = b->anim.pixmaps[b->anim.cur_pixamp].img.height;
-
-    return check_collision(b->x, b->y, b_width, b_height, t->x, t->y, t->width, t->height);
+    double speed = sqrt(b->vx * b->vx + b->vy * b->vy);
+    double dir_x = (speed != 0) ? (b->vx / speed) : 0;
+    double dir_y = (speed != 0) ? (b->vy / speed) : 0;
+    
+    double visual_bullet_length = 20.0;
+    
+    double tip_x = b->x + dir_x * (visual_bullet_length / 2.0);
+    double tip_y = b->y + dir_y * (visual_bullet_length / 2.0);    
+    
+    double target_center_x = t->x + (t->width / 2.0);
+    double target_center_y = t->y + (t->height / 2.0);
+    double hit_radius = 80.0;
+         
+    double dx = tip_x - target_center_x;
+    double dy = tip_y - target_center_y;
+    double distance = sqrt(dx * dx + dy * dy);
+    
+    return (distance <= hit_radius);
 }
 
 void (check_all_collisions)() {
@@ -77,9 +91,8 @@ void (spawn_target)() {
             targets[i].spawn_time = get_target_spawn_time();
             targets[i].dispawn_time = get_target_dispawn_time();
             targets[i].time_left = targets[i].dispawn_time;
-            targets[i].width = 40;
-            targets[i].height = 40;
-
+            targets[i].width = targets[i].anim.pixmaps[0].img.width;
+            targets[i].height = targets[i].anim.pixmaps[0].img.height;
             targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
             targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
 
