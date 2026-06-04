@@ -16,12 +16,17 @@ typedef enum {
 
 typedef struct {
     LevelOption selected;
+    int time_left;
 } LevelState;
 
 void draw_level(LevelOption selected);
 
 LevelState* (get_level_state)();
 LevelOption (level_get_selected)();
+
+void (reset_level_time)();
+void (decrement_level_time)();
+int (get_level_time)();
 
 // void (level_move_up)();
 // void (level_move_down)();

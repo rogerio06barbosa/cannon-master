@@ -55,25 +55,25 @@ int(proj_main_loop)(int argc, char* argv[]) {
                 handle_kbd_int_cb(kbd_cb, (UserData) gs, &int_data->irq_set, &kbd_data->irq_set);
                 handle_mouse_int_cb(mouse_cb, (UserData) gs, &int_data->irq_set, &mouse_data->irq_set);
                 
-                switch (gs->current_state) {
-                    case MENU:
-                        clear_double_buffer();
-
-                        draw_menu(menu_get_selected());
-
-                        copy_buffer_to_vram();
-                        break;
-                    case LEVEL:
-                        clear_double_buffer();
-
-                        // update_level_physics();
-                        draw_level(level_get_selected());
-
-                        copy_buffer_to_vram();
-                        break;
-                    case EXIT:
-                        gs->running = 0; 
-                        break;
+                if (gs->current_state == EXIT) {
+                    gs->running = 0;
+                }
+                else if (int_data->irq_set & timer_data->irq_set) {
+                    switch (gs->current_state) {
+                        case MENU:
+                            clear_double_buffer();
+                            draw_menu(menu_get_selected());
+                            copy_buffer_to_vram();
+                            break;
+                        case LEVEL:
+                            clear_double_buffer();
+                            // update_level_physics();
+                            draw_level(level_get_selected());
+                            copy_buffer_to_vram();
+                            break;
+                        default:
+                            break;
+                    }
                 }
             } break;
 

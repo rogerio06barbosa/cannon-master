@@ -3,6 +3,7 @@
 #include "timer.h"
 #include "keyboard.h"
 #include "mouse.h"
+#include "model/level.h"
 
 static GameState gs;
 
@@ -11,17 +12,28 @@ GameState* (get_game_state)() {
 }
 
 int timer_cb(DriverData driver_data, UserData user_data) {
-    // TODO
-    /*
-    TimerData *timer = (TimerData *) driver_data;
-    GameState *gs = (GameState *) user_data;
-    CounterData *cd = get_counter_data();
-
-    // Exemplo: Atualizar a física do jogo a cada "tick"
-    if (gs->current_state == LEVEL) {
-        // move_targets();
+    if (driver_data == NULL || user_data == NULL) {
+        return 1;
     }
-    */
+
+    TimerData *td = (TimerData *) driver_data;
+    GameState *gs = (GameState *) user_data;
+    //CounterData *cd = get_counter_data();
+
+    td->ticks++;
+
+    if (gs->current_state == LEVEL) {
+        if (td->ticks % sys_hz() == 0) {
+            decrement_level_time();
+            if (get_level_time() == 0) {
+                gs->current_state = MENU;
+            }
+        }
+        /*
+        // Exemplo: Atualizar a física do jogo a cada "tick"
+        // move_targets();
+        */
+    }
     return 0;
 }
 
@@ -92,6 +104,7 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
             switch (menu_get_selected()) {
                 case MENU_START:
                     gs->current_state = LEVEL;
+                    reset_level_time();
                     break;
                 case MENU_CONTROLS:
                     // gs->current_state = CONTROLS; // quando tiveres esse estado
