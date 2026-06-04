@@ -26,6 +26,7 @@ int timer_cb(DriverData driver_data, UserData user_data) {
     td->ticks++;
 
     if (gs->current_state == LEVEL) {
+        update_targets();
         if (td->ticks % sys_hz() == 0) {
             decrement_level_time();
             if (get_level_time() == 0) {
@@ -138,6 +139,7 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
                 case MENU_START:
                     gs->current_state = LEVEL;
                     reset_level_time();
+                    reset_targets();
                     break;
                 case MENU_CONTROLS:
                     // gs->current_state = CONTROLS; // quando tiveres esse estado
