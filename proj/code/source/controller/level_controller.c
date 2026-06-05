@@ -73,17 +73,23 @@ void (check_all_collisions)() {
         if (!bullets[i].active) continue;
 
         for (int j = 0; j < MAX_TARGETS; j++) {
-            if (!targets[j].active || targets[j].hit) continue;
+            if (!targets[j].active) continue;           
+            if (targets[j].hit) continue; 
 
             if (check_bullet_target_collision(&bullets[i], &targets[j])) {
                 bullets[i].active = false;  
-                targets[j].hp--;
+                targets[j].hp--; 
 
                 if (targets[j].hp <= 0) {
                     targets[j].hit = true;  
                     
                     if (targets[j].type == TARGET_WALKER) {
                         targets[j].anim.cur_pixamp = 1;
+                    } 
+                    else if (targets[j].type == TARGET_HEAVY) {
+                        targets[j].anim = get_explosion_sprite();
+                        targets[j].anim.cur_pixamp = 0;
+                        targets[j].anim_ticks = 0;
                     }
 
                     if (bullets[i].is_local) {
@@ -94,7 +100,8 @@ void (check_all_collisions)() {
                 } else {
                     targets[j].flash_ticks = 10;
                 }
-                break; 
+
+                break;
             }
         }
     }
@@ -135,22 +142,21 @@ void (spawn_target)() {
                 }
             }
 
-            // Atribuição de sprites e vida (HP)
             if (random_type == 0) {
                 targets[i].anim = get_asteroid_sprite();
                 targets[i].score_value = 50;
                 targets[i].type = TARGET_NORMAL;
-                targets[i].hp = 1; // 1 tiro
+                targets[i].hp = 1;
             } 
             else if (random_type == 1) {
                 targets[i].anim = get_laser_sprite(); 
-                targets[i].score_value = 100;
+                targets[i].score_value = 500;
                 targets[i].type = TARGET_WALKER;
                 targets[i].hp = 1; 
             } 
             else {
                 targets[i].anim = get_moon_sprite();   
-                targets[i].score_value = 200;
+                targets[i].score_value = 300;
                 targets[i].type = TARGET_HEAVY;
                 targets[i].hp = 3; 
             }
@@ -210,12 +216,13 @@ void (update_targets)() {
 
     Target *targets = get_targets();
 
-    // 1. Move active targets (60Hz)
     for (int i = 0; i < MAX_TARGETS; i++) {
-        if (targets[i].active) {
-            targets[i].x += targets[i].vx * targets[i].speed;
-            targets[i].y += targets[i].vy * targets[i].speed;
-            
+        if (targets[i].active) {        
+            if (!targets[i].hit) { 
+                targets[i].x += targets[i].vx * targets[i].speed;
+                targets[i].y += targets[i].vy * targets[i].speed;
+            }
+
             if (targets[i].flash_ticks > 0) {
                 targets[i].flash_ticks--;
             }
@@ -225,13 +232,21 @@ void (update_targets)() {
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {        
             if (!targets[i].hit) {
-                targets[i].anim.cur_pixamp = 0;
-                targets[i].anim_ticks = 0;
+                if (targets[i].type == TARGET_HEAVY) {
+                    targets[i].anim_ticks++;
+                    if (targets[i].anim_ticks > 3) {
+                        targets[i].anim_ticks = 0;
+                        targets[i].anim.cur_pixamp = (targets[i].anim.cur_pixamp + 1) % targets[i].anim.no_pixamps;
+                    }
+                } 
+                else {
+                    targets[i].anim.cur_pixamp = 0;
+                    targets[i].anim_ticks = 0;
+                }
             } 
             else {
                 targets[i].anim_ticks++;
-                
-                if (targets[i].anim_ticks > 5) {
+                if (targets[i].anim_ticks > 10) { 
                     targets[i].anim_ticks = 0;
                     targets[i].anim.cur_pixamp++; 
                     
@@ -241,11 +256,9 @@ void (update_targets)() {
                     }
                 }
             }
-            
         }
     }
 
-    // 3. Resolve wall collisions (60Hz)
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {
             if (targets[i].type == TARGET_WALKER) {

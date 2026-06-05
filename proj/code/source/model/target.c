@@ -44,39 +44,32 @@ void (draw_targets)() {
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {
             if (targets[i].hit) {
-                if (targets[i].type == TARGET_WALKER) {
-
+                sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
+                if (current_frame.pixmap == NULL) {
+                    continue; 
                 }
+                draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
+            }      
+            else {
+                if (targets[i].type == TARGET_WALKER) {
+                    sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
+                    if (current_frame.pixmap == NULL) {
+                        continue; 
+                    }
+                    draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
+                } 
                 else if (targets[i].type == TARGET_HEAVY) {
-                    sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
-                    if (current_frame.pixmap == NULL) {
-                        continue; 
-                    }
-                    draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
-                }
-                else {
-                    sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
-                    if (current_frame.pixmap == NULL) {
-                       continue; 
-                    }
-                    draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
-                }
-            } else {
-                if (targets[i].type == TARGET_WALKER) {
-                    sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
-                    if (current_frame.pixmap == NULL) {
-                        continue; 
-                    }
-                    draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
-                } else if (targets[i].type == TARGET_HEAVY) {
                     if (targets[i].flash_ticks > 0 && (targets[i].flash_ticks % 2 == 0)) {
                         vg_draw_rectangle((uint16_t)targets[i].x, (uint16_t)targets[i].y, (uint16_t)targets[i].width, (uint16_t)targets[i].height, 0xFFFF);
                     } else {
                         sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
+                        if (current_frame.pixmap == NULL) continue;
                         draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
                     }
-                } else {
+                } 
+                else {
                     sprite_t current_frame = targets[i].anim.pixmaps[targets[i].anim.cur_pixamp];
+                    if (current_frame.pixmap == NULL) continue;
                     draw_xpm(current_frame, (int)targets[i].x, (int)targets[i].y);
                 }
             }

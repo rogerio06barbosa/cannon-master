@@ -93,7 +93,7 @@ void (menu_select_option)(void *gs_void) {
             if (ms->selected == 0) { // Level 1
                 get_level_state()->level = 1;
                 set_target_spawn_time(1.5);
-                set_target_dispawn_time(8.0);
+                set_target_dispawn_time(5.0);
                 set_target_speed(2.0);
                 gs->current_state = LEVEL;
                 reset_level_time();
@@ -103,7 +103,7 @@ void (menu_select_option)(void *gs_void) {
             } else if (ms->selected == 1) { // Level 2
                 get_level_state()->level = 2;
                 set_target_spawn_time(1.0);
-                set_target_dispawn_time(5.0);
+                set_target_dispawn_time(4.0);
                 set_target_speed(3.5);
                 gs->current_state = LEVEL;
                 reset_level_time();
@@ -113,7 +113,7 @@ void (menu_select_option)(void *gs_void) {
             } else if (ms->selected == 2) { // Level 3
                 get_level_state()->level = 3;
                 set_target_spawn_time(0.6);
-                set_target_dispawn_time(1.5);
+                set_target_dispawn_time(3.0);
                 set_target_speed(5.5);
                 gs->current_state = LEVEL;
                 reset_level_time();
