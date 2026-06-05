@@ -4,7 +4,6 @@
 #include <lcom/lcf.h>
 
 #include "graphics.h"
-#include "utils.h"
 
 typedef enum {
     LEVEL_HOME = 0,
@@ -65,5 +64,9 @@ typedef struct {
 } Bullet;
 
 Bullet* (get_bullets)();
+
+void (draw_level)(LevelOption selected, int mouse_x, int mouse_y);
+void (draw_targets)();
+void (draw_bullets)();
 
 #endif /* _LCOM_LEVEL_H */

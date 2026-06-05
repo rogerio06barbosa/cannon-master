@@ -11,11 +11,11 @@ typedef enum {
     MENU_START = 0,
     MENU_CONTROLS,
     MENU_EXIT,
-    MENU_OPTION_COUNT
 } MenuOption;
 
 typedef enum {
     SUBMENU_MAIN,
+    SUBMENU_CONTROLS,
     SUBMENU_PLAY,
     SUBMENU_SOLO
 } SubMenu;
@@ -31,5 +31,6 @@ void (menu_move_down)();
 void (menu_select_option)(void *gs);
 
 void draw_menu();
+void draw_menu_option(const char* text, uint16_t y, bool selected);
 
 #endif /* _LCOM_MENU_H */

@@ -39,10 +39,15 @@ void (menu_select_option)(void *gs_void) {
                 ms.current_submenu = SUBMENU_PLAY;
                 ms.selected = 0;
             } else if (ms.selected == 1) { // Controls
-                // Do nothing
+                ms.current_submenu = SUBMENU_CONTROLS;
+                ms.selected = 0;
             } else if (ms.selected == 2) { // Exit
                 gs->current_state = EXIT;
             }
+            break;
+        case SUBMENU_CONTROLS:
+            // Back
+            ms.current_submenu = SUBMENU_MAIN;    
             break;
         case SUBMENU_PLAY:
             if (ms.selected == 0) { // Solo
@@ -85,22 +90,7 @@ void (menu_select_option)(void *gs_void) {
     }
 }
 
-static void draw_centered_string(const char* text, uint16_t y, uint16_t color) {
-    sprite_t font_sprite = get_font_sprite();
-    int col = 16;
-    int char_width = font_sprite.img.width / col;
-    int len = strlen(text);
-    int text_w = len * char_width;
-    int start_x = 640 - (text_w / 2);
-    
-    int x_curr = start_x;
-    for (int i = 0; text[i] != '\0'; i++) {
-        draw_char_color(font_sprite, text[i], x_curr, y, color);
-        x_curr += char_width;
-    }
-}
-
-static void draw_menu_option(const char* text, uint16_t y, bool selected) {
+void draw_menu_option(const char* text, uint16_t y, bool selected) {
     char formatted_text[64];
     if (selected) {
         sprintf(formatted_text, "> %s <", text);
@@ -135,15 +125,20 @@ void draw_menu() {
             draw_xpm(ms.selected == 2 ? get_exit_btn_on_sprite()     : get_exit_btn_sprite(),     500, 650);
             break;
         case SUBMENU_PLAY:
-            draw_centered_string("CANNON MASTER", 150, 0xFFFF);
-            draw_centered_string("SELECT GAME MODE", 230, 0xD6BA);
+            draw_centered_string("SELECT GAME MODE", 200, 0xD6BA);
             draw_menu_option("SOLO", 360, ms.selected == 0);
             draw_menu_option("1VS1", 460, ms.selected == 1);
             draw_menu_option("BACK", 560, ms.selected == 2);
             break;
+        case SUBMENU_CONTROLS:
+            draw_centered_string("CONTROLS", 200, 0xFFFF);
+            draw_string(get_font_small_sprite(), "WASD or Arrow Keys -> Navigate on Menu", 50, 350);
+            draw_string(get_font_small_sprite(), "Mouse Movement -> Control Crosshair", 50, 450);
+            draw_string(get_font_small_sprite(), "Mouse Left Button -> Fire Cannon", 50, 550);
+            draw_menu_option("BACK", 650, true);
+            break;    
         case SUBMENU_SOLO:
-            draw_centered_string("CANNON MASTER", 150, 0xFFFF);
-            draw_centered_string("SELECT LEVEL", 230, 0xD6BA);
+            draw_centered_string("SELECT LEVEL", 200, 0xD6BA);
             draw_menu_option("LEVEL 1", 360, ms.selected == 0);
             draw_menu_option("LEVEL 2", 440, ms.selected == 1);
             draw_menu_option("LEVEL 3", 520, ms.selected == 2);

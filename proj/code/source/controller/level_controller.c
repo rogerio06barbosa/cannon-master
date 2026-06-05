@@ -49,7 +49,7 @@ int (check_bullet_target_collision)(Bullet *b, Target *t) {
     
     double target_center_x = t->x + (t->width / 2.0);
     double target_center_y = t->y + (t->height / 2.0);
-    double hit_radius = 75.0;
+    double hit_radius = 70.0;
 
     double dx = tip_x - target_center_x;
     double dy = tip_y - target_center_y;

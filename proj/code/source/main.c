@@ -9,10 +9,11 @@
 #include "graphics.h"
 
 #include "controller/state.h"
+#include "utils.h"
 
 #include "assets/assets.h"
 #include "model/menu.h"
-#include "model/level_view.h"
+#include "model/level.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
