@@ -65,7 +65,7 @@ int (timer_unsubscribe_int)() {
   return 0;
 }
 
-void (timer_int_handler)() {
+void (timer_ih)() {
   cd.counter++;
 }
 
@@ -125,23 +125,23 @@ int (timer_display_conf)(uint8_t timer, uint8_t st,
   return 0;
 }
 
-int (handle_timer)(uint32_t *irq_set, void (*func)(),  uint32_t *timer_set) {
+int (handle_timer_int)(uint32_t *irq_set, void (*func)(),  uint32_t *timer_set) {
     if (*irq_set & *timer_set) {
-        timer_int_handler();
+        timer_ih();
 
         if (func != NULL) func();
+        
+        return 0;
     }
 
-    return 0;
+    return 1;
 }
 
-int (handle_timer_int)(uint32_t *irq_set, uint32_t *timer_set) {
-    if (*irq_set & *timer_set) {
-      timer_int_handler();
+int (print_elapsed_time)(uint32_t *irq_set, uint32_t *timer_set) {
+    handle_timer_int(irq_set, NULL, timer_set);
 
-      if (cd.counter % 60 == 0)
+     if (cd.counter % 60 == 0)
         timer_print_elapsed_time();
-    }
 
     return 0;
 }
@@ -180,4 +180,17 @@ void (inc_counter)() {
 
 void (reset_counter)() {
     cd.counter = 0; 
+}
+
+int (handle_timer_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *timer_set) {
+    if (handle_timer_int(irq_set, NULL, timer_set))
+      return 1;
+
+    if (f != NULL) {
+        if (f((DriverData) &td, data) != 0) {
+            return 1; 
+        }
+    }
+
+    return 0;
 }

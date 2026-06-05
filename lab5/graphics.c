@@ -43,40 +43,21 @@ int (access_vram)() {
         return 1;
     }    
 
+    gd.double_buffer = (uint8_t *) malloc(gd.vram_size);
+    if (gd.double_buffer == NULL) {
+        panic("couldn't allocate memory for double buffer");
+        return 1;
+    } 
+
     return 0;
 }
-
-xpm_row_t const* (get_pic)() {
-    static xpm_row_t const pic[] = {
-    "32 13 4",      /* number of columns and rows, in pixels, and colors */
-    ". 0",          /* ’.’ denotes color value 0 */
-    "x 2",          /* ’x’ denotes color value 2 */
-    "o 14",         /* .. and so on */
-    "+ 4",
-    "................................", /* pixels */
-    "..............xxx...............",
-    "............xxxxxxx.............",
-    ".........xxxxxx+xxxxxx..........",
-    "......xxxxxxx+++++xxxxxxx.......",
-    "....xxxxxxx+++++++++xxxxxxx.....",
-    "....xxxxxxx+++++++++xxxxxxx.....",
-    "......xxxxxxx+++++xxxxxxx.......",
-    ".........xxxxxx+xxxxxx..........",
-    "..........ooxxxxxxxoo...........",
-    ".......ooo...........ooo........",
-    ".....ooo...............ooo......",
-    "...ooo...................ooo...."
-    };
-
-    return pic;
-} 
 
 int (vg_draw_pixel)(uint16_t x, uint16_t y, uint32_t color) {
     if (x >= gd.vmi.XResolution || y >= gd.vmi.YResolution) 
         return 0;
 
     unsigned int pixel_pos = (x + y * gd.vmi.XResolution) * gd.bytes_per_pixel;
-    uint8_t *dest = (uint8_t *)gd.video_mem + pixel_pos;
+    uint8_t *dest = (uint8_t *)gd.double_buffer + pixel_pos;
     
     memcpy(dest, &color, gd.bytes_per_pixel);
     return 0;
@@ -99,51 +80,73 @@ int (vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
     return 0;
 }
 
-int (release_esc_key)() {
-    KeyboardData* kbd_data = get_kbd_data();
-    IntData* int_data = get_int_data();
-
-    if (kbd_subscribe_int(&kbd_data->bit_no) != 0)
-        return 1;
-
-    kbd_data->running = true;
-
-    while( kbd_data->running ) { /* You may want to use a different condition */
-        /* Get a request message. */
-        switch (int_data->r = get_irq_set(&int_data->irq_set)) {
-        case 0xFF: {
-            // READY
-            handle_kbd_int();
-        } break;
-
-        case 0: {
-            // NOT READY
-            // do nothing
-        } break;
-
-        default: {
-            // ERROR
-            printf("driver_receive failed with: %d", int_data->r);
+int (draw_xpm)(sprite_t sprite, uint16_t x, uint16_t y) {
+    if (gd.mode == VBE_MODE_1) {
+        for (uint16_t i = 0; i < sprite.img.width; i++) {
+            for (uint16_t j = 0; j < sprite.img.height; j++) {
+                uint32_t color = *(sprite.pixmap + j * sprite.img.width + i);
+                vg_draw_pixel(x + i, y + j, color);
+            }
         }
-        }
-    }  
+    }
+    else if (gd.mode == VBE_MODE_4) {
+        uint16_t *pixel_array = (uint16_t *) sprite.pixmap;
+        uint16_t transparent_color = xpm_transparency_color(XPM_5_6_5);
 
-    if (kbd_unsubscribe_int() != 0) return 1;  
+        for (uint16_t i = 0; i < sprite.img.width; i++) {
+            for (uint16_t j = 0; j < sprite.img.height; j++) {
+                uint16_t color = *(pixel_array + j * sprite.img.width + i);
+                
+                if (color != transparent_color) {
+                    vg_draw_pixel(x + i, y + j, color);
+                }
+            }
+        }
+    }
 
     return 0;
 }
 
-int (draw_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
-    gd.pixmap = xpm_load(xpm, XPM_INDEXED, &gd.img);
+int draw_xpm_rotated(sprite_t sprite, uint16_t center_x, uint16_t center_y, double angle) {
+    double cos_a = cos(angle);
+    double sin_a = sin(angle);
 
-    for (uint16_t i = 0; i < gd.img.width; i++) {
-        for (uint16_t j = 0; j < gd.img.height; j++) {
-            uint32_t color = *(gd.pixmap + j * gd.img.width + i);
-            
-            if (vg_draw_pixel(x + i, y + j, color))
-                return 1;
+    int half_w = sprite.img.width / 2;
+    int half_h = sprite.img.height / 2;
+
+    int diag = (int)sqrt(sprite.img.width * sprite.img.width + sprite.img.height * sprite.img.height);
+    int half_diag = diag / 2;
+
+    uint16_t *pixels = (uint16_t *)sprite.pixmap;
+
+    for (int dx = -half_diag; dx <= half_diag; dx++) {
+        for (int dy = -half_diag; dy <= half_diag; dy++) {        
+            int orig_x = (int)(dx * cos_a + dy * sin_a);
+            int orig_y = (int)(-dx * sin_a + dy * cos_a);
+
+            orig_x += half_w;
+            orig_y += half_h;
+
+            if (orig_x >= 0 && orig_x < sprite.img.width && orig_y >= 0 && orig_y < sprite.img.height) {    
+                uint16_t color = pixels[orig_y * sprite.img.width + orig_x];
+                uint16_t transparent_color = xpm_transparency_color(XPM_5_6_5);
+                
+                if (color != transparent_color) { 
+                    vg_draw_pixel(center_x + dx, center_y + dy, color);
+                }
+            }
         }
     }
+    
+    return 0;
+}
 
+int (copy_buffer_to_vram)() {
+    memcpy(gd.video_mem, gd.double_buffer, gd.vram_size);
+    return 0;
+}
+
+int (clear_double_buffer)() {
+    memset(gd.double_buffer, 0, gd.vram_size);
     return 0;
 }

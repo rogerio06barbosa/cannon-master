@@ -50,7 +50,7 @@ int (mouse_test_packet)(uint32_t cnt) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
-                handle_mouse(&int_data->irq_set, dec_counter, &mouse_data->irq_set);
+                handle_mouse_int(&int_data->irq_set, dec_counter, &mouse_data->irq_set);
             } break;
 
             case 0: {
@@ -101,8 +101,8 @@ int (mouse_test_async)(uint8_t idle_time) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case 0xFF: {
                 // READY
-                handle_timer(&int_data->irq_set, NULL, &timer_data->irq_set);
-                handle_mouse(&int_data->irq_set, reset_counter, &mouse_data->irq_set);
+                handle_timer_int(&int_data->irq_set, NULL, &timer_data->irq_set);
+                handle_mouse_int(&int_data->irq_set, reset_counter, &mouse_data->irq_set);
             } break;
 
             case 0: {

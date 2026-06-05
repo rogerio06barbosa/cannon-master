@@ -63,7 +63,7 @@ int(timer_test_int)(uint8_t time) {
     switch (int_data->r = get_irq_set(&int_data->irq_set)) {
       case 0xFF: {
           // READY
-          handle_timer_int(&int_data->irq_set, &timer_data->irq_set);
+          handle_timer_int(&int_data->irq_set, NULL, &timer_data->irq_set);
       } break;
 
       case 0: {

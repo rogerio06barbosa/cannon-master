@@ -1,13 +1,5 @@
 #include "int.h"
 
-/*
-static SystemData system_data;
-
-SystemData* (get_system_data)() {
-    return &system_data;
-}
-*/
-
 static IntData id;
 
 IntData* (get_int_data)() {

@@ -48,7 +48,7 @@ int(kbd_test_scan)() {
     switch (int_data->r = get_irq_set(&int_data->irq_set)) {
       case 0xFF: {
           // READY
-          handle_kbd_int();
+          handle_kbd_int(&int_data->irq_set, &kbd_data->irq_set);
       } break;
 
       case 0: {
@@ -111,12 +111,12 @@ int(kbd_test_timed_scan)(uint8_t n) {
       case 0xFF: {
           // READY
           if (int_data->irq_set & kbd_data->irq_set) {
-            handle_kbd_int();
+            handle_kbd_int(&int_data->irq_set, &kbd_data->irq_set);
             timer_data->ticks = 0;
           }
           
           if (int_data->irq_set & timer_data->irq_set) {
-            handle_timer(&int_data->irq_set, inc_ticks, &timer_data->irq_set);
+            handle_timer_int(&int_data->irq_set, inc_ticks, &timer_data->irq_set);
 
             if (timer_data->ticks >= timer_data->limit) 
               kbd_data->running = false;

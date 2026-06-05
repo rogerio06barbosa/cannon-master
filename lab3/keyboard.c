@@ -1,5 +1,6 @@
 #include "keyboard.h"
 #include "kbc.h"
+#include "../lab2/int.h"
 
 static KeyboardData kd;
 
@@ -114,7 +115,7 @@ int (handle_kbd_with_data)(uint32_t *irq_set, void *data, void (*func)(void *), 
     return 0;
 }
 
-void (handle_kbd_int)() {
+void (print_scancode_int)() {
    kbc_ih();
 
     if (kbd_has_error()) return;   
@@ -129,6 +130,20 @@ void (handle_kbd_int)() {
 
         kd.size = 0;
     }
+}
+
+int (handle_kbd_int)(uint32_t *irq_set, uint32_t *kbd_set) {
+    if (*irq_set & *kbd_set) {
+        kbc_ih();
+        
+        if (kbd_has_error()) return 1;   
+
+        if (kbd_process_scancode()) {
+            kd.size = 0;
+        }
+    }
+
+    return 0;
 }
 
 void (handle_kbd_poll)() {
@@ -149,20 +164,60 @@ void (handle_kbd_poll)() {
     }
 }
 
-/*
-typedef int (*callback_keyboard_t)(void*, void*);
+int(release_esc_key)() {
+  IntData* int_data = get_int_data();
 
-int my_callback_handler(callback_keyboard_t f, void* my_state) {
-    MyState* ustate = my_state;
+  if (kbd_subscribe_int(&kd.bit_no) != 0)
+    return 1;
+
+  kd.running = true;
+
+  while( kd.running ) { /* You may want to use a different condition */
+      /* Get a request message. */
+    switch (int_data->r = get_irq_set(&int_data->irq_set)) {
+      case 0xFF: {
+          // READY
+          handle_kbd_int(&int_data->irq_set, &kd.irq_set);
+          
+          if (int_data->irq_set & kd.irq_set) {
+            if (kbd_is_esc()) {
+                kd.running = false;
+            }
+          }  
+          
+      } break;
+
+      case 0: {
+          // NOT READY
+          // do nothing
+      } break;
+
+      default: {
+          // ERROR
+          printf("driver_receive failed with: %d", int_data->r);
+      }
+    }
+  }  
+
+  if (kbd_unsubscribe_int() != 0) return 1;  
+
+  return 0;
 }
-*/
 
-int keyboard_handler_int(callback_t f, UserData data) {
+int (handle_kbd_int_cb)(callback_t f, UserData data, uint32_t *irq_set, uint32_t *kbd_set) {
+    if (!(*irq_set & *kbd_set))
+        return 0; 
+
     kbc_ih();
     if (kbd_has_error()) return 1;
+
     if (kbd_process_scancode()) {
-        kd.size = 0;
+        if (f != NULL) {
+            if (f((DriverData) &kd, data) != 0)
+                return 1;
+        }
+        kd.size = 0;  
     }
 
-    return f(&kd, data);
+    return 0;
 }

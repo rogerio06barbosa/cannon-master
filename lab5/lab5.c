@@ -80,7 +80,10 @@ int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
     if (set_graphics_mode(gd->mode))
         return 1;
 
-    if (draw_xpm(xpm, x, y))
+    sprite_t sprite;
+    sprite.pixmap = xpm_load(xpm, XPM_8_8_8, &sprite.img);
+
+    if (draw_xpm(sprite, x, y))
         return 1;
 
     if (release_esc_key())
