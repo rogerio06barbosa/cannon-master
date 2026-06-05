@@ -20,6 +20,7 @@ void (reset_bullets)();
 void (update_bullets)();
 
 void (fire_cannon)();
+void (fire_cannon_opp)(uint16_t target_x, uint16_t target_y);
 
 int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2);
 int (check_target_target_collision)(Target *t1, Target *t2);

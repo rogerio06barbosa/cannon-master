@@ -7,6 +7,9 @@
 #define COM1_IRQ 4       
 #define COM1_ADDR 0x3F8  
 #define FIXED_FREQ 115200
+#define SP_DEFAULT_WORD_LEN  8 
+#define SP_DEFAULT_STOP_BITS 1      
+#define SP_DEFAULT_BIT_RATE  115200
 
 // Registers Offsets
 #define SP_RBR 0       
@@ -51,6 +54,9 @@
 #define SP_OP_MOUSE_MOVE 0x01
 #define SP_OP_FIRE 0x02
 #define SP_OP_SEED 0x03
+#define SP_OP_READY 0x04  
+#define SP_OP_DISCONNECT 0x05  
+
 #define SP_BUF_SIZE 256
 
 typedef struct {
@@ -62,8 +68,11 @@ typedef struct {
 
 SerialPortData* (get_sp_data)();
 
+void sp_push_byte(uint8_t byte);
+int sp_pop_byte(uint8_t *byte);
+
 int (get_lcr)(uint8_t *lcr);
-int (set_bit_rate)(uint16_t bit_rate);
+int (set_bit_rate)(int bit_rate);
 int (setup_lcr)(int len, int stop);
 int (get_ier)(uint8_t *p);
 int (ier_enable_receive)();

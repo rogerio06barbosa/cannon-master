@@ -13,7 +13,12 @@
 
 #include "assets/buttons/home.xpm" 
 #include "assets/cannon/cannon1.xpm" 
+#include "assets/cannon/cannon2.xpm" 
 #include "assets/crosshair/crosshair.xpm"
+#include "assets/bullets/bullet_blue1.xpm"
+#include "assets/bullets/bullet_blue2.xpm"
+#include "assets/bullets/bullet_blue3.xpm"
+#include "assets/bullets/bullet_blue4.xpm"
 #include "assets/bullets/bullet_red1.xpm"
 #include "assets/bullets/bullet_red2.xpm"
 #include "assets/bullets/bullet_red3.xpm"
@@ -41,7 +46,9 @@ static sprite_t exit_btn_on;
 static sprite_t home_btn;
 static sprite_t crosshair;
 static sprite_t cannon1;
-static animated_sprite_t bullet;
+static sprite_t cannon2;
+static animated_sprite_t bullet_blue;
+static animated_sprite_t bullet_red;
 static animated_sprite_t asteroid;
 
 void load_all_assets() {
@@ -59,15 +66,25 @@ void load_all_assets() {
     home_btn.pixmap = xpm_load((xpm_map_t) home_xpm, XPM_5_6_5, &home_btn.img);
     crosshair.pixmap = xpm_load((xpm_map_t) crosshair_xpm, XPM_5_6_5, &crosshair.img);
     cannon1.pixmap = xpm_load((xpm_map_t) cannon1_xpm, XPM_5_6_5, &cannon1.img);
-    
-    bullet.no_pixamps = 4; 
-    bullet.cur_pixamp = 0;
-    bullet.x = 0;
-    bullet.y = 0;
-    bullet.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
-    bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
-    bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
-    bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
+    cannon2.pixmap = xpm_load((xpm_map_t) cannon2_xpm, XPM_5_6_5, &cannon2.img);
+
+    bullet_blue.no_pixamps = 4; 
+    bullet_blue.cur_pixamp = 0;
+    bullet_blue.x = 0;
+    bullet_blue.y = 0;
+    bullet_blue.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_blue4_xpm, XPM_5_6_5, &bullet_blue.pixmaps[0].img);
+    bullet_blue.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_blue3_xpm, XPM_5_6_5, &bullet_blue.pixmaps[1].img);
+    bullet_blue.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_blue2_xpm, XPM_5_6_5, &bullet_blue.pixmaps[2].img);
+    bullet_blue.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_blue1_xpm, XPM_5_6_5, &bullet_blue.pixmaps[3].img);
+
+    bullet_red.no_pixamps = 4; 
+    bullet_red.cur_pixamp = 0;
+    bullet_red.x = 0;
+    bullet_red.y = 0;
+    bullet_red.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet_red.pixmaps[0].img);
+    bullet_red.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet_red.pixmaps[1].img);
+    bullet_red.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet_red.pixmaps[2].img);
+    bullet_red.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet_red.pixmaps[3].img);
 
     asteroid.no_pixamps = 7; 
     asteroid.cur_pixamp = 0;
@@ -96,5 +113,7 @@ sprite_t get_exit_btn_on_sprite() { return exit_btn_on; }
 sprite_t get_home_btn_sprite() { return home_btn; }
 sprite_t get_crosshair_sprite() { return crosshair; }
 sprite_t get_cannon1_sprite() { return cannon1; }
-animated_sprite_t get_bullet_sprite() { return bullet; }
+sprite_t get_cannon2_sprite() { return cannon2; }
+animated_sprite_t get_bullet_blue_sprite() { return bullet_blue; }
+animated_sprite_t get_bullet_red_sprite() { return bullet_red; }
 animated_sprite_t get_asteroid_sprite() { return asteroid; }

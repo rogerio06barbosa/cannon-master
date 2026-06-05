@@ -5,6 +5,8 @@
 #include "model/level.h"
 #include "controller/level_controller.h"
 
+#include "serial_port.h"
+
 static MenuState ms = { .current_submenu = SUBMENU_MAIN, .selected = 0 };
    
 MenuState* (get_menu_state)() {
@@ -12,6 +14,8 @@ MenuState* (get_menu_state)() {
 }
 
 void (menu_move_up)() {
+    if (ms.current_submenu == SUBMENU_WAIT_OPPONENT || ms.current_submenu == SUBMENU_CONTROLS) return;
+
     int max_opt = 3;
     if (ms.current_submenu == SUBMENU_SOLO) {
         max_opt = 4;
@@ -24,6 +28,8 @@ void (menu_move_up)() {
 }
 
 void (menu_move_down)() {
+    if (ms.current_submenu == SUBMENU_WAIT_OPPONENT || ms.current_submenu == SUBMENU_CONTROLS) return;
+
     int max_opt = 3;
     if (ms.current_submenu == SUBMENU_SOLO) {
         max_opt = 4;
@@ -51,10 +57,35 @@ void (menu_select_option)(void *gs_void) {
             break;
         case SUBMENU_PLAY:
             if (ms.selected == 0) { // Solo
+                get_level_state()->is_multiplayer = false;
                 ms.current_submenu = SUBMENU_SOLO;
                 ms.selected = 0;
             } else if (ms.selected == 1) { // 1vs1
-                // Do nothing
+                gs->local_ready = true;
+
+                if (gs->opp_ready) {
+                    get_level_state()->player_id = 2;
+
+                    send_char(SP_SYNC_BYTE);
+                    send_char(SP_OP_READY);
+
+                    srand(12345);
+                    reset_level_time();
+                    reset_level_score();
+                    reset_targets();
+                    reset_bullets();
+                    get_level_state()->is_multiplayer = 1;
+                    gs->current_state = LEVEL;
+
+                    gs->local_ready = false;
+                    gs->opp_ready = false;
+                } else {
+                    get_level_state()->player_id = 1;
+
+                    ms.current_submenu = SUBMENU_WAIT_OPPONENT;
+                    send_char(SP_SYNC_BYTE);
+                    send_char(SP_OP_READY);
+                }
             } else if (ms.selected == 2) { // Back
                 ms.current_submenu = SUBMENU_MAIN;
                 ms.selected = 0;
@@ -86,6 +117,13 @@ void (menu_select_option)(void *gs_void) {
                 ms.current_submenu = SUBMENU_PLAY;
                 ms.selected = 0;
             }
+            break;
+        case SUBMENU_WAIT_OPPONENT:
+            gs->local_ready = false;
+            send_char(SP_SYNC_BYTE);
+            send_char(SP_OP_DISCONNECT); 
+            ms.current_submenu = SUBMENU_PLAY;    
+            ms.selected = 1;   
             break;
     }
 }
@@ -144,5 +182,17 @@ void draw_menu() {
             draw_menu_option("LEVEL 3", 520, ms.selected == 2);
             draw_menu_option("BACK",    600, ms.selected == 3);
             break;
+        case SUBMENU_WAIT_OPPONENT:
+            draw_centered_string("MULTIPLAYER LOBBY", 150, 0xFFFF);        
+            draw_centered_string("YOU: READY (WAITING)", 350, 0x07E0);
+            draw_menu_option("BACK", 650, true);
+
+            if (get_game_state()->opp_ready) {
+                draw_centered_string("OPPONENT: READY!", 480, 0x07E0); 
+                draw_centered_string("STARTING MATCH...", 600, 0xFFFF);
+            } else {
+                draw_centered_string("OPP: CONNECTING...", 480, 0xF800); 
+            }
+            break;    
     }
 }

@@ -8,16 +8,28 @@ SerialPortData* (get_sp_data)() {
     return &spd;
 }
 
-void sp_add_to_buffer(uint8_t data) {
-    spd.buffer[spd.tail] = data;
-    spd.tail = (spd.tail + 1) % SP_BUF_SIZE;
+void sp_push_byte(uint8_t byte) {
+    int next = (spd.tail + 1) % SP_BUF_SIZE;
+    
+    if (next != spd.head) { 
+        spd.buffer[spd.tail] = byte;
+        spd.tail = next;
+    }
+}
+
+int sp_pop_byte(uint8_t *byte) {
+    if (spd.head == spd.tail) return 1;
+    
+    *byte = spd.buffer[spd.head];
+    spd.head = (spd.head + 1) % SP_BUF_SIZE;
+    return 0;
 }
 
 int (get_lcr)(uint8_t *lcr) {
     return util_sys_inb(COM1_ADDR + SP_LCR, lcr);
 }
 
-int (set_bit_rate)(uint16_t bit_rate) {
+int (set_bit_rate)(int bit_rate) {
     uint8_t lcr;
     get_lcr(&lcr);
 
@@ -140,6 +152,8 @@ int (sp_unsubscribe_int)() {
     get_ier(&ier);
 
     if (sys_outb(COM1_ADDR + SP_IER, ier & IER_CLEAR_INT_MASK)) return 0;
+
+    return 0;
 }
 
 int (ier_enable_transmit)() {
@@ -152,19 +166,19 @@ int (ier_enable_transmit)() {
 }
 
 void (sp_ih)() {
-    uint8_t iir;
-    if (util_sys_inb(COM1_ADDR + SP_IIR, &iir)) return;
+    uint8_t lsr;
+    
+    while (true) {
+        if (get_lsr(&lsr) != 0) break;
 
-    if (!(iir & IIR_INT_NOT_PENDING)) {
-        uint8_t status = iir & IIR_INT_ID_MASK; 
-
-        if (status == IIR_INT_RECEIVED_DATA) {
+        if (lsr & LSR_DATA_READY) {
             uint8_t data;
-            if (read_char(&data) == 0) {
-                sp_add_to_buffer(data);
+            if (util_sys_inb(COM1_ADDR + SP_RBR, &data) == 0) {
+                sp_push_byte(data); 
             }
-        }  
-        else if (status == IIR_INT_THR_EMPTY) {
+        } else {
+            // BUFFER IS EMPTY
+            break; 
         }
     }
 }
@@ -176,7 +190,11 @@ int (setup_sp)() {
         printf("fifo error\n");
         return 1;
     }
-    if (setup_lcr(8, 1)) {
+    if (set_bit_rate(SP_DEFAULT_BIT_RATE)) {
+        printf("bit rate error\n");
+        return 1;
+    }
+    if (setup_lcr(SP_DEFAULT_WORD_LEN, SP_DEFAULT_STOP_BITS)) {
         printf("lcr error\n");
         return 1;
     }
@@ -184,14 +202,12 @@ int (setup_sp)() {
         printf("ier rec error\n");
         return 1;
     }
-    if (ier_enable_transmit_lcr()) {
+    /*
+    if (ier_enable_transmit()) {
         printf("transmit error\n");
         return 1;
     }
-    if (set_bit_rate(10)) {
-        printf("bit rate error\n");
-        return 1;
-    }
+    */
     if (sp_subscribe_int(&bit_no)) {
         printf("sp subscribe error\n");
         return 1;

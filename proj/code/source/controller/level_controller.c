@@ -61,6 +61,7 @@ int (check_bullet_target_collision)(Bullet *b, Target *t) {
 void (check_all_collisions)() {
     Target *targets = get_targets();
     Bullet *bullets = get_bullets();
+    LevelState *ls = get_level_state();
 
     for (int i = 0; i < MAX_BULLETS; i++) {
         if (!bullets[i].active) continue;
@@ -71,7 +72,11 @@ void (check_all_collisions)() {
             if (check_bullet_target_collision(&bullets[i], &targets[j])) {
                 bullets[i].active = false;  
                 targets[j].hit = true;  
-                increment_level_score();
+                if (bullets[i].is_local) {
+                    increment_level_score();
+                } else {
+                    ls->score_opp += 100; 
+                }
                 break; 
             }
         }
@@ -271,9 +276,15 @@ void (fire_cannon)() {
 
     for (int i = 0; i < MAX_BULLETS; i++) {
         if (!bullets[i].active) {
-           bullets[i].active = true;
+            bullets[i].active = true;
+            bullets[i].is_local = 1;
 
-            double cx = 520.0 + (get_cannon1_sprite().img.width / 2.0);
+            double base_x = 520.0; 
+            if (ls->is_multiplayer) {
+                base_x = (ls->player_id == 1) ? 320.0 : 720.0;
+            }
+
+            double cx = base_x + (get_cannon1_sprite().img.width / 2.0);
             double cy = 730.0 + (get_cannon1_sprite().img.height / 2.0);
             
             double barrel_length = get_cannon1_sprite().img.width / 2.0; 
@@ -289,17 +300,53 @@ void (fire_cannon)() {
             double target_x = gs->mouse_x + (crosshair_w / 2.0); 
             double target_y = gs->mouse_y + (crosshair_h / 2.0);
 
-            double dx = target_x - bullets[i].x;
-            double dy = target_y - bullets[i].y;
+            double dx = target_x - cx;
+            double dy = target_y - cy;
 
             bullets[i].max_distance = sqrt(dx * dx + dy * dy);
             bullets[i].traveled_distance = 0.0;
 
-            bullets[i].anim = get_bullet_sprite(); 
+            bullets[i].anim = get_bullet_blue_sprite(); 
             bullets[i].anim.cur_pixamp = 0;
             bullets[i].anim_ticks = 0;
 
             fire_cooldown = 0.4; 
+            break;
+        }
+    }
+}
+
+void (fire_cannon_opp)(uint16_t target_x, uint16_t target_y) {
+    Bullet *bullets = get_bullets();
+    LevelState *ls = get_level_state();
+
+    for (int i = 0; i < MAX_BULLETS; i++) {
+        if (!bullets[i].active) {
+            bullets[i].active = true;
+            bullets[i].is_local = 0;
+
+            double base_x = (ls->player_id == 1) ? 720.0 : 320.0;
+            double cx = base_x + (get_cannon2_sprite().img.width / 2.0);
+            double cy = 730.0 + (get_cannon2_sprite().img.height / 2.0);
+            
+            double dx = target_x - cx;
+            double dy = target_y - cy;
+            ls->cannon_angle_opp = atan2(dy, dx);
+
+            double barrel_length = get_cannon2_sprite().img.width / 2.0; 
+            bullets[i].x = cx + barrel_length * cos(ls->cannon_angle_opp);
+            bullets[i].y = cy + barrel_length * sin(ls->cannon_angle_opp);
+
+            double speed = 8.0; 
+            bullets[i].vx = speed * cos(ls->cannon_angle_opp);
+            bullets[i].vy = speed * sin(ls->cannon_angle_opp);
+
+            bullets[i].max_distance = sqrt(dx * dx + dy * dy);
+            bullets[i].traveled_distance = 0.0;
+
+            bullets[i].anim = get_bullet_red_sprite(); 
+            bullets[i].anim.cur_pixamp = 0;
+            bullets[i].anim_ticks = 0;
             break;
         }
     }

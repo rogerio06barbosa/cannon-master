@@ -17,7 +17,8 @@ typedef enum {
     SUBMENU_MAIN,
     SUBMENU_CONTROLS,
     SUBMENU_PLAY,
-    SUBMENU_SOLO
+    SUBMENU_SOLO,
+    SUBMENU_WAIT_OPPONENT
 } SubMenu;
 
 typedef struct {

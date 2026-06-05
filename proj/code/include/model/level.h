@@ -16,7 +16,11 @@ typedef struct {
     LevelOption selected;
     int time_left;
     int score;
-    double cannon_angle; 
+    int score_opp;
+    double cannon_angle;
+    double cannon_angle_opp;
+    int is_multiplayer; 
+    int player_id;
 } LevelState;
 
 LevelState* (get_level_state)();
@@ -59,7 +63,8 @@ typedef struct {
     double x, y;            
     double vx, vy;          
     int active;            
-    int anim_ticks;         
+    int anim_ticks;   
+    int is_local;      
     animated_sprite_t anim; 
 } Bullet;
 

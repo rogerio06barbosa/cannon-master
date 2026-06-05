@@ -10,7 +10,7 @@ SRCS = main.c state.c menu.c assets.c font.c level.c level_controller.c serial_p
 # 3. Flags de compilação
 # ADICIONADO: O -I../shared diz ao compilador para procurar os .h dos drivers lá!
 # (Muda o "../shared" para o nome real da pasta onde estão os .h dos teus drivers)
-CFLAGS += -pedantic -I./include -I../../lab1 -I../../lab2 -I../../lab3 -I../../lab4 -I../../lab5
+CFLAGS += -pedantic -I./include -I../../lab1 -I../../lab2 -I../../lab3 -I../../lab4 -I../../lab5 -I./serial_port
 
 # 4. Flags de Linker
 # ADICIONADO: O -L diz ao linker ONDE procurar as tuas bibliotecas (o ficheiro .a)

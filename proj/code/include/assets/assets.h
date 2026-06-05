@@ -22,7 +22,9 @@ sprite_t get_crosshair_sprite();
 sprite_t get_home_btn_sprite();
 sprite_t get_crosshair_sprite();
 sprite_t get_cannon1_sprite();
-animated_sprite_t get_bullet_sprite();
+sprite_t get_cannon2_sprite();
+animated_sprite_t get_bullet_blue_sprite();
+animated_sprite_t get_bullet_red_sprite();
 animated_sprite_t get_asteroid_sprite();
 
 #endif

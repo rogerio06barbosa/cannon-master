@@ -18,7 +18,6 @@
 
 // Game Configurations
 #define GAME_FPS             60
-#define TIMER_SEL0           0
 #define INITIAL_MOUSE_X      400
 #define INITIAL_MOUSE_Y      300
 
@@ -52,8 +51,9 @@ int(proj_main_loop)(int argc, char* argv[]) {
     bit_no_to_irq_set(&kbd_data->irq_set, kbd_data->bit_no);
     bit_no_to_irq_set(&mouse_data->irq_set, mouse_data->bit_no);
 
+    uint32_t sp_irq_set = BIT(get_sp_data()->hook_id);
     setup_sp();
-
+    
     GameState *gs = get_game_state();
     gs->current_state = MENU;
     gs->running = 1;
@@ -70,6 +70,11 @@ int(proj_main_loop)(int argc, char* argv[]) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
             case INT_STATUS_READY: {
                 // READY
+                if (int_data->irq_set & sp_irq_set) {
+                    sp_ih();                      
+                    process_serial_port_data();
+                }
+
                 handle_timer_int_cb(timer_cb, (UserData) gs, &int_data->irq_set, &timer_data->irq_set);
                 handle_kbd_int_cb(kbd_cb, (UserData) gs, &int_data->irq_set, &kbd_data->irq_set);
                 handle_mouse_int_cb(mouse_cb, (UserData) gs, &int_data->irq_set, &mouse_data->irq_set);
