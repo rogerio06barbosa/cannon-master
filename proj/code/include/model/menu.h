@@ -9,20 +9,27 @@
 
 typedef enum {
     MENU_START = 0,
-    MENU_EXIT,
     MENU_CONTROLS,
+    MENU_EXIT,
     MENU_OPTION_COUNT
 } MenuOption;
 
+typedef enum {
+    SUBMENU_MAIN,
+    SUBMENU_PLAY,
+    SUBMENU_SOLO
+} SubMenu;
+
 typedef struct {
-    MenuOption selected;
+    SubMenu current_submenu;
+    int selected;
 } MenuState;
 
 MenuState* (get_menu_state)();
-MenuOption (menu_get_selected)();
 void (menu_move_up)();
 void (menu_move_down)();
+void (menu_select_option)(void *gs);
 
-void draw_menu(MenuOption selected);
+void draw_menu();
 
 #endif /* _LCOM_MENU_H */

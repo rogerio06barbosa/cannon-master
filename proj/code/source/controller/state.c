@@ -35,6 +35,8 @@ int timer_cb(DriverData driver_data, UserData user_data) {
             decrement_level_time();
             if (get_level_time() == 0) {
                 gs->current_state = MENU;
+                get_menu_state()->current_submenu = SUBMENU_MAIN;
+                get_menu_state()->selected = 0;
             }
         }
     }
@@ -102,25 +104,11 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
     // menu nav + confirmação
     if (gs->current_state == MENU) {
         if (is_nav_up(kd)) {
-            menu_move_down();
-        } else if (is_nav_down(kd)) {
             menu_move_up();
+        } else if (is_nav_down(kd)) {
+            menu_move_down();
         } else if (is_nav_enter(kd)) {
-            switch (menu_get_selected()) {
-                case MENU_START:
-                    gs->current_state = LEVEL;
-                    reset_level_time();
-                    reset_targets();
-                    break;
-                case MENU_CONTROLS:
-                    // gs->current_state = CONTROLS; // quando tiveres esse estado
-                    break;
-                case MENU_EXIT:
-                    gs->current_state = EXIT;
-                    break;
-                default:
-                    break;
-            }
+            menu_select_option(gs);
         }
     }else if (gs->current_state == LEVEL) {
         if (is_nav_left(kd)) {
@@ -133,6 +121,8 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
             /* TODO */
         } else if (is_nav_enter(kd)) {
             gs->current_state = MENU;
+            get_menu_state()->current_submenu = SUBMENU_MAIN;
+            get_menu_state()->selected = 0;
         }    
     }
     

@@ -68,7 +68,7 @@ int(proj_main_loop)(int argc, char* argv[]) {
                     switch (gs->current_state) {
                         case MENU:
                             clear_double_buffer();
-                            draw_menu(menu_get_selected());
+                            draw_menu();
                             copy_buffer_to_vram();
                             break;
                         case LEVEL:
