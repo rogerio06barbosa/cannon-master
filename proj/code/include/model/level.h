@@ -12,6 +12,12 @@ typedef enum {
     // MENU_OPTION_COUNT
 } LevelOption;
 
+typedef enum {
+    TARGET_NORMAL,
+    TARGET_WALKER,
+    TARGET_HEAVY
+} TargetType;
+
 typedef struct {
     LevelOption selected;
     int time_left;
@@ -21,6 +27,7 @@ typedef struct {
     double cannon_angle_opp;
     int is_multiplayer; 
     int player_id;
+    int level;
 } LevelState;
 
 LevelState* (get_level_state)();
@@ -45,6 +52,9 @@ typedef struct {
     int hit;
     int anim_ticks;
     animated_sprite_t anim; 
+    TargetType type;
+    int hp;
+    int flash_ticks;
 } Target;
 
 Target* (get_targets)();
