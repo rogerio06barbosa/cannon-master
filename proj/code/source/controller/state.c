@@ -7,6 +7,7 @@
 #include "model/level.h"
 #include "controller/level_controller.h"
 #include "assets/assets.h"
+#include "model/pause.h"
 
 #include <math.h>
 
@@ -114,7 +115,7 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
         } else if (is_nav_enter(kd)) {
             menu_select_option(gs);
         }
-    }else if (gs->current_state == LEVEL) {
+    } else if (gs->current_state == LEVEL) {
         if (is_nav_left(kd)) {
             /* TODO */
         } else if (is_nav_right(kd)) {
@@ -124,10 +125,34 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
         } else if (is_nav_down(kd)) {
             /* TODO */
         } else if (is_nav_enter(kd)) {
-            gs->current_state = MENU;
-            get_menu_state()->current_submenu = SUBMENU_MAIN;
-            get_menu_state()->selected = 0;
+            gs->current_state = PAUSE;
         }    
+    } else if (gs->current_state == PAUSE) {
+
+        if (is_nav_up(kd)) {
+            pause_move_up();
+        }
+
+        else if (is_nav_down(kd)) {
+            pause_move_down();
+        }
+
+        else if (is_nav_enter(kd)) {
+
+            switch (pause_get_selected()) {
+
+                case PAUSE_CONTINUE:
+                    gs->current_state = LEVEL;
+                    break;
+
+                case PAUSE_MENU:
+                    gs->current_state = MENU;
+                    break;
+
+                default:
+                    break;
+            }
+        }
     }
     
     return 0;

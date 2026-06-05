@@ -31,6 +31,11 @@
 #include "assets/targets/asteroid5.xpm"
 #include "assets/targets/asteroid6.xpm"
 #include "assets/targets/asteroid7.xpm"
+#include "assets/buttons/continue_button.xpm"
+#include "assets/buttons/continue_button_on.xpm"
+
+#include "assets/buttons/menu_button.xpm"
+#include "assets/buttons/menu_button_on.xpm"
 
 static sprite_t font;
 static sprite_t font_small;
@@ -50,6 +55,12 @@ static sprite_t cannon2;
 static animated_sprite_t bullet_blue;
 static animated_sprite_t bullet_red;
 static animated_sprite_t asteroid;
+
+static sprite_t continue_btn;
+static sprite_t continue_btn_on;
+
+static sprite_t menu_btn;
+static sprite_t menu_btn_on;
 
 void load_all_assets() {
     font.pixmap = xpm_load((xpm_map_t) font_xpm, XPM_5_6_5, &font.img);
@@ -97,6 +108,20 @@ void load_all_assets() {
     asteroid.pixmaps[4].pixmap = xpm_load((xpm_map_t) asteroid5_xpm, XPM_5_6_5, &asteroid.pixmaps[4].img);
     asteroid.pixmaps[5].pixmap = xpm_load((xpm_map_t) asteroid6_xpm, XPM_5_6_5, &asteroid.pixmaps[5].img);
     asteroid.pixmaps[6].pixmap = xpm_load((xpm_map_t) asteroid7_xpm, XPM_5_6_5, &asteroid.pixmaps[6].img);
+    
+    bullet.no_pixamps = 4; 
+    bullet.cur_pixamp = 0;
+    bullet.x = 0;
+    bullet.y = 0;
+    bullet.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
+    bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
+    bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
+    bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
+
+    continue_btn.pixmap = xpm_load((xpm_map_t) continue_button_xpm, XPM_5_6_5, &continue_btn.img);
+    continue_btn_on.pixmap = xpm_load((xpm_map_t) continue_button_on_xpm, XPM_5_6_5, &continue_btn_on.img);
+    menu_btn.pixmap = xpm_load((xpm_map_t) menu_button_xpm, XPM_5_6_5, &menu_btn.img);
+    menu_btn_on.pixmap = xpm_load((xpm_map_t) menu_button_on_xpm, XPM_5_6_5, &menu_btn_on.img);
 }
 
 sprite_t get_font_sprite() { return font; }
@@ -117,3 +142,8 @@ sprite_t get_cannon2_sprite() { return cannon2; }
 animated_sprite_t get_bullet_blue_sprite() { return bullet_blue; }
 animated_sprite_t get_bullet_red_sprite() { return bullet_red; }
 animated_sprite_t get_asteroid_sprite() { return asteroid; }
+
+sprite_t get_continue_btn_sprite() { return continue_btn;}
+sprite_t get_continue_btn_on_sprite() { return continue_btn_on; }
+sprite_t get_menu_btn_sprite() { return menu_btn;}
+sprite_t get_menu_btn_on_sprite() { return menu_btn_on; }

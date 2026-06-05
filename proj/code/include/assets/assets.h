@@ -27,4 +27,10 @@ animated_sprite_t get_bullet_blue_sprite();
 animated_sprite_t get_bullet_red_sprite();
 animated_sprite_t get_asteroid_sprite();
 
+
+sprite_t get_continue_btn_sprite();
+sprite_t get_continue_btn_on_sprite();
+
+sprite_t get_menu_btn_sprite();
+sprite_t get_menu_btn_on_sprite();
 #endif

@@ -7,7 +7,7 @@
 #include "keyboard.h"
 #include "model/menu.h"
 
-enum State {EXIT, MENU, LEVEL};
+enum State {EXIT, MENU, LEVEL, PAUSE};
 
 typedef struct {
     int current_state; 

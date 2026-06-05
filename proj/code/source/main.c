@@ -13,6 +13,7 @@
 #include "assets/assets.h"
 #include "model/menu.h"
 #include "model/level.h"
+#include "model/pause.h"
 
 #include "serial_port.h"
 
@@ -92,6 +93,11 @@ int(proj_main_loop)(int argc, char* argv[]) {
                         case LEVEL:
                             clear_double_buffer();
                             draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
+                            copy_buffer_to_vram();
+                            break;
+                        case PAUSE:
+                            clear_double_buffer();
+                            draw_pause(pause_get_selected());
                             copy_buffer_to_vram();
                             break;
                         default:
