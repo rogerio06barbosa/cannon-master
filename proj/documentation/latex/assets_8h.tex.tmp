@@ -42,6 +42,12 @@ sprite\+\_\+t {\bfseries get\+\_\+controls\+\_\+btn\+\_\+on\+\_\+sprite} ()
 \Hypertarget{assets_8h_a9e29bdd9ab7fecfd2765f7f744edb032}\label{assets_8h_a9e29bdd9ab7fecfd2765f7f744edb032} 
 sprite\+\_\+t {\bfseries get\+\_\+exit\+\_\+btn\+\_\+on\+\_\+sprite} ()
 \begin{DoxyCompactList}\small\item\em Gets the exit button sprite (highlighted/on). \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a2acc0327cd02dea242434410e82a1d6d}\label{assets_8h_a2acc0327cd02dea242434410e82a1d6d} 
+sprite\+\_\+t {\bfseries get\+\_\+leaderboard\+\_\+btn\+\_\+sprite} ()
+\item 
+\Hypertarget{assets_8h_a275a94f9584528a50538864130506f97}\label{assets_8h_a275a94f9584528a50538864130506f97} 
+sprite\+\_\+t {\bfseries get\+\_\+leaderboard\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\item 
 \Hypertarget{assets_8h_a5709ecb4a1e7f3ee8eff027ec1c47337}\label{assets_8h_a5709ecb4a1e7f3ee8eff027ec1c47337} 
 sprite\+\_\+t {\bfseries get\+\_\+home\+\_\+btn\+\_\+sprite} ()
 \begin{DoxyCompactList}\small\item\em Gets the home button sprite. \end{DoxyCompactList}\item 

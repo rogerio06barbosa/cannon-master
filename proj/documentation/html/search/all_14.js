@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['y_0',['y',['../structBullet.html#aba0f655a55ee5b257251cf199e5b1cf0',1,'Bullet::y'],['../structTarget.html#ae4511249f77b6a7e77398d05d8445875',1,'Target::y']]]
+  ['width_0',['width',['../structTarget.html#a594e8400d61c9dfcdfaa1666314d2178',1,'Target']]]
 ];

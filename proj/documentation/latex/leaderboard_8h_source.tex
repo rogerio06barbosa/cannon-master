@@ -1,0 +1,36 @@
+\doxysection{leaderboard.\+h}
+\hypertarget{leaderboard_8h_source}{}\label{leaderboard_8h_source}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/leaderboard.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/leaderboard.h}}
+\mbox{\hyperlink{leaderboard_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_LEADERBOARD\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ \_LCOM\_LEADERBOARD\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ MAX\_LEADERBOARD\_ENTRIES\ 10\ \ \ \ \ }}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ MAX\_NAME\_LEN\ 16\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ SCORES\_FILE\ "{}../../scores.txt"{}\ }}
+\DoxyCodeLine{00019\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{char}\ name[\mbox{\hyperlink{leaderboard_8h_afd709f201d7643c3909621f620ea648a}{MAX\_NAME\_LEN}}\ +\ 1];\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLeaderboardEntry_a3d3d97bd142d9de7352bdda2b21d88f9}{score}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \}\ \mbox{\hyperlink{structLeaderboardEntry}{LeaderboardEntry}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{structLeaderboardEntry}{LeaderboardEntry}}\ entries[\mbox{\hyperlink{leaderboard_8h_ae4a7e3f476a0320171588751c9d72a72}{MAX\_LEADERBOARD\_ENTRIES}}];\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLeaderboard_a18b9c0f1d42a2c5a387e201ffcdc661c}{count}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \}\ \mbox{\hyperlink{structLeaderboard}{Leaderboard}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_ade798ecddc9d92b5e6c60b71929de86f}{leaderboard\_load}}();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00043\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_a9c0f2facf489dd26e552088217a64f94}{leaderboard\_insert}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{int}\ score);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_ab797bf8d53690a154ac9f307864b6575}{leaderboard\_save}}();}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00054\ \mbox{\hyperlink{structLeaderboard}{Leaderboard}}*\ \mbox{\hyperlink{leaderboard_8h_a006670277196261e844a88c5c968d166}{get\_leaderboard}}();}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{leaderboard_8h_adc37ea95d6b131697311029bc38d65ea}{draw\_leaderboard}}();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_LEADERBOARD\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

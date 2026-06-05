@@ -10,7 +10,7 @@ static double spawn_seconds_counter = 0.0;
 
 void (reset_level_time)() {
     LevelState *ls = get_level_state();
-    ls->time_left = 180;
+    ls->time_left = 120;
 }
 
 void (decrement_level_time)() {

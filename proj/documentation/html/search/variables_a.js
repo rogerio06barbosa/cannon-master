@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['player_5fid_0',['player_id',['../structLevelState.html#a1adfa9ccbc1f9395441ee7e37efe0da0',1,'LevelState']]]
+  ['name_0',['name',['../structLeaderboardEntry.html#a3f3c4b8b03d6473a7e8da0ee78402a24',1,'LeaderboardEntry']]]
 ];

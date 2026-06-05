@@ -45,8 +45,11 @@ enum \mbox{\hyperlink{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5}{Sub\+Menu}} \{ 
 \Hypertarget{menu_8h_a8b6c981db3aad686de04545c1e87f33c}\label{menu_8h_a8b6c981db3aad686de04545c1e87f33c} 
 void {\bfseries draw\+\_\+menu} ()
 \begin{DoxyCompactList}\small\item\em Draws the current menu to the double buffer. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{menu_8h_af322f11beb6488315e957d5c9314a7dd}{draw\+\_\+menu\+\_\+option}} (const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t y, bool selected)
-\begin{DoxyCompactList}\small\item\em Draws a specific menu option, handling highlighting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+void \mbox{\hyperlink{menu_8h_ab70f1d9b01ed136d0f18096b9b809020}{draw\+\_\+menu\+\_\+option}} (const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t y, bool selected, uint16\+\_\+t selected\+\_\+color, uint16\+\_\+t unselected\+\_\+color)
+\begin{DoxyCompactList}\small\item\em Draws a specific menu option, handling highlighting. \end{DoxyCompactList}\item 
+\Hypertarget{menu_8h_ae5f68bdd32e2e602ff3e455c646394a0}\label{menu_8h_ae5f68bdd32e2e602ff3e455c646394a0} 
+void {\bfseries draw\+\_\+menu\+\_\+option\+\_\+small} (const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t y, bool selected, uint16\+\_\+t selected\+\_\+color, uint16\+\_\+t unselected\+\_\+color)
+\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -55,11 +58,11 @@ Menu state and drawing logic.
 
 
 \doxysubsection{Function Documentation}
-\Hypertarget{menu_8h_af322f11beb6488315e957d5c9314a7dd}\label{menu_8h_af322f11beb6488315e957d5c9314a7dd} 
+\Hypertarget{menu_8h_ab70f1d9b01ed136d0f18096b9b809020}\label{menu_8h_ab70f1d9b01ed136d0f18096b9b809020} 
 \index{menu.h@{menu.h}!draw\_menu\_option@{draw\_menu\_option}}
 \index{draw\_menu\_option@{draw\_menu\_option}!menu.h@{menu.h}}
 \doxysubsubsection{\texorpdfstring{draw\_menu\_option()}{draw\_menu\_option()}}
-{\footnotesize\ttfamily void draw\+\_\+menu\+\_\+option (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text,  }\item[{uint16\+\_\+t}]{y,  }\item[{bool}]{selected }\end{DoxyParamCaption})}
+{\footnotesize\ttfamily void draw\+\_\+menu\+\_\+option (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text,  }\item[{uint16\+\_\+t}]{y,  }\item[{bool}]{selected,  }\item[{uint16\+\_\+t}]{selected\+\_\+color,  }\item[{uint16\+\_\+t}]{unselected\+\_\+color }\end{DoxyParamCaption})}
 
 
 

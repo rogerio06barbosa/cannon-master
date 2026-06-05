@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['level_0',['level',['../structLevelState.html#a2a49f2d561858c2a5d1cc7c72e7ba629',1,'LevelState']]],
-  ['local_5fready_1',['local_ready',['../structGameState.html#ab5347042a5027c0d38751c607821fdd1',1,'GameState']]]
+  ['is_5flocal_0',['is_local',['../structBullet.html#ac6ba7429624773b6228252ae8b02761b',1,'Bullet']]],
+  ['is_5fmultiplayer_1',['is_multiplayer',['../structLevelState.html#aea1e42c5ed8f9ff597fbacd8aac1ed96',1,'LevelState']]]
 ];

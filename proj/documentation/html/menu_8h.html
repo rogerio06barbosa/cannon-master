@@ -135,15 +135,18 @@ Functions</h2></td></tr>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>draw_menu</b> ()</td></tr>
 <tr class="memdesc:a8b6c981db3aad686de04545c1e87f33c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the current menu to the double buffer. <br /></td></tr>
 <tr class="separator:a8b6c981db3aad686de04545c1e87f33c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af322f11beb6488315e957d5c9314a7dd" id="r_af322f11beb6488315e957d5c9314a7dd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="menu_8h.html#af322f11beb6488315e957d5c9314a7dd">draw_menu_option</a> (const char *text, uint16_t y, bool selected)</td></tr>
-<tr class="memdesc:af322f11beb6488315e957d5c9314a7dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a specific menu option, handling highlighting.  <br /></td></tr>
-<tr class="separator:af322f11beb6488315e957d5c9314a7dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab70f1d9b01ed136d0f18096b9b809020" id="r_ab70f1d9b01ed136d0f18096b9b809020"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="menu_8h.html#ab70f1d9b01ed136d0f18096b9b809020">draw_menu_option</a> (const char *text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color)</td></tr>
+<tr class="memdesc:ab70f1d9b01ed136d0f18096b9b809020"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a specific menu option, handling highlighting.  <br /></td></tr>
+<tr class="separator:ab70f1d9b01ed136d0f18096b9b809020"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5f68bdd32e2e602ff3e455c646394a0" id="r_ae5f68bdd32e2e602ff3e455c646394a0"><td class="memItemLeft" align="right" valign="top"><a id="ae5f68bdd32e2e602ff3e455c646394a0" name="ae5f68bdd32e2e602ff3e455c646394a0"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>draw_menu_option_small</b> (const char *text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color)</td></tr>
+<tr class="separator:ae5f68bdd32e2e602ff3e455c646394a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Menu state and drawing logic. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="af322f11beb6488315e957d5c9314a7dd" name="af322f11beb6488315e957d5c9314a7dd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af322f11beb6488315e957d5c9314a7dd">&#9670;&#160;</a></span>draw_menu_option()</h2>
+<a id="ab70f1d9b01ed136d0f18096b9b809020" name="ab70f1d9b01ed136d0f18096b9b809020"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab70f1d9b01ed136d0f18096b9b809020">&#9670;&#160;</a></span>draw_menu_option()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -164,7 +167,19 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>draw_menu</b> ()</td>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>selected</em>&#160;</td>
+          <td class="paramname"><em>selected</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>selected_color</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint16_t&#160;</td>
+          <td class="paramname"><em>unselected_color</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

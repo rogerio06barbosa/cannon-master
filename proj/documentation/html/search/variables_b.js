@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['running_0',['running',['../structGameState.html#a30601d3ba033f5485b57107547ce6b44',1,'GameState']]]
+  ['opp_5fready_0',['opp_ready',['../structGameState.html#ae02491a8afd4498a8e7f05d7e7ef8efb',1,'GameState']]]
 ];

@@ -8,6 +8,7 @@ var searchData=
   ['check_5ftarget_5ftarget_5fcollision_5',['check_target_target_collision',['../level__controller_8h.html#aecbc27087ae914884813bde2a0bde5b6',1,'level_controller.c']]],
   ['com1_5faddr_6',['COM1_ADDR',['../serial__port_8h.html#a172cc25a1eb81170b62f27f9cae96d3e',1,'serial_port.h']]],
   ['com1_5firq_7',['COM1_IRQ',['../serial__port_8h.html#a3685c78b9bd6dd0fa3861807e24a4e1b',1,'serial_port.h']]],
-  ['current_5fstate_8',['current_state',['../structGameState.html#a2cc968d18a554f3a5d44096bfff7707c',1,'GameState']]],
-  ['current_5fsubmenu_9',['current_submenu',['../structMenuState.html#a56faadfe95f12224a9a6ea4291389793',1,'MenuState']]]
+  ['count_8',['count',['../structLeaderboard.html#a18b9c0f1d42a2c5a387e201ffcdc661c',1,'Leaderboard']]],
+  ['current_5fstate_9',['current_state',['../structGameState.html#a2cc968d18a554f3a5d44096bfff7707c',1,'GameState']]],
+  ['current_5fsubmenu_10',['current_submenu',['../structMenuState.html#a56faadfe95f12224a9a6ea4291389793',1,'MenuState']]]
 ];

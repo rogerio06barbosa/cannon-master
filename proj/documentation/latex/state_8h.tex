@@ -9,6 +9,8 @@ Main game state machine and interrupt handlers.
 {\ttfamily \#include "{}utils.\+h"{}}\newline
 {\ttfamily \#include "{}keyboard.\+h"{}}\newline
 {\ttfamily \#include "{}model/menu.\+h"{}}\newline
+{\ttfamily \#include "{}model/leaderboard.\+h"{}}\newline
+{\ttfamily \#include "{}model/name\+\_\+input.\+h"{}}\newline
 Include dependency graph for state.\+h\+:
 % FIG 0
 \doxysubsubsection*{Classes}
@@ -20,9 +22,13 @@ struct \mbox{\hyperlink{structGameState}{Game\+State}}
 \begin{DoxyCompactItemize}
 \item 
 \Hypertarget{state_8h_a5d74787dedbc4e11c1ab15bf487e61f8}\label{state_8h_a5d74787dedbc4e11c1ab15bf487e61f8} 
-enum \mbox{\hyperlink{state_8h_a5d74787dedbc4e11c1ab15bf487e61f8}{State}} \{ {\bfseries EXIT}
+enum \mbox{\hyperlink{state_8h_a5d74787dedbc4e11c1ab15bf487e61f8}{State}} \{ \newline
+{\bfseries EXIT}
 , {\bfseries MENU}
 , {\bfseries LEVEL}
+, {\bfseries NAME\+\_\+\+INPUT}
+, \newline
+{\bfseries LEADERBOARD}
 , {\bfseries PAUSE}
  \}
 \begin{DoxyCompactList}\small\item\em Enumerates the main states of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}

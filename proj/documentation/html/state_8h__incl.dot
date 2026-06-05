@@ -19,4 +19,11 @@ digraph "/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-LCOM/shared/grupo_2leic10_4/
   Node5 -> Node7 [id="edge7_Node000005_Node000007",color="steelblue1",style="solid",tooltip=" "];
   Node7 [id="Node000007",label="graphics.h",height=0.2,width=0.4,color="grey60", fillcolor="#E0E0E0", style="filled",tooltip=" "];
   Node5 -> Node3 [id="edge8_Node000005_Node000003",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node8 [id="edge9_Node000001_Node000008",color="steelblue1",style="solid",tooltip=" "];
+  Node8 [id="Node000008",label="model/leaderboard.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$leaderboard_8h.html",tooltip="Definition and management of the game's leaderboard."];
+  Node8 -> Node2 [id="edge10_Node000008_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node1 -> Node9 [id="edge11_Node000001_Node000009",color="steelblue1",style="solid",tooltip=" "];
+  Node9 [id="Node000009",label="model/name_input.h",height=0.2,width=0.4,color="grey40", fillcolor="white", style="filled",URL="$name__input_8h_source.html",tooltip=" "];
+  Node9 -> Node2 [id="edge12_Node000009_Node000002",color="steelblue1",style="solid",tooltip=" "];
+  Node9 -> Node8 [id="edge13_Node000009_Node000008",color="steelblue1",style="solid",tooltip=" "];
 }

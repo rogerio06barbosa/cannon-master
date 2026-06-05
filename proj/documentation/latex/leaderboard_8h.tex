@@ -1,0 +1,96 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/leaderboard.h File Reference}
+\hypertarget{leaderboard_8h}{}\label{leaderboard_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/leaderboard.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/leaderboard.h}}
+
+
+Definition and management of the game\textquotesingle{}s leaderboard.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+Include dependency graph for leaderboard.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLeaderboardEntry}{Leaderboard\+Entry}}
+\begin{DoxyCompactList}\small\item\em Struct representing a single leaderboard entry. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structLeaderboard}{Leaderboard}}
+\begin{DoxyCompactList}\small\item\em Struct representing the full leaderboard. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{leaderboard_8h_ae4a7e3f476a0320171588751c9d72a72}\label{leaderboard_8h_ae4a7e3f476a0320171588751c9d72a72} 
+\#define {\bfseries MAX\+\_\+\+LEADERBOARD\+\_\+\+ENTRIES}~10
+\begin{DoxyCompactList}\small\item\em Maximum number of entries kept in the leaderboard. \end{DoxyCompactList}\item 
+\Hypertarget{leaderboard_8h_afd709f201d7643c3909621f620ea648a}\label{leaderboard_8h_afd709f201d7643c3909621f620ea648a} 
+\#define {\bfseries MAX\+\_\+\+NAME\+\_\+\+LEN}~16
+\begin{DoxyCompactList}\small\item\em Maximum length of a player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+\Hypertarget{leaderboard_8h_a69491fb6342cc455007905a63e7117ce}\label{leaderboard_8h_a69491fb6342cc455007905a63e7117ce} 
+\#define {\bfseries SCORES\+\_\+\+FILE}~"{}../../scores.\+txt"{}
+\begin{DoxyCompactList}\small\item\em File path used to save and load the scores. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{leaderboard_8h_ade798ecddc9d92b5e6c60b71929de86f}\label{leaderboard_8h_ade798ecddc9d92b5e6c60b71929de86f} 
+void {\bfseries leaderboard\+\_\+load} ()
+\begin{DoxyCompactList}\small\item\em Loads the scores from the file into memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{leaderboard_8h_a9c0f2facf489dd26e552088217a64f94}{leaderboard\+\_\+insert}} (const char \texorpdfstring{$\ast$}{*}name, int score)
+\begin{DoxyCompactList}\small\item\em Inserts a new score into the leaderboard. \end{DoxyCompactList}\item 
+\Hypertarget{leaderboard_8h_ab797bf8d53690a154ac9f307864b6575}\label{leaderboard_8h_ab797bf8d53690a154ac9f307864b6575} 
+void {\bfseries leaderboard\+\_\+save} ()
+\begin{DoxyCompactList}\small\item\em Saves the current leaderboard from memory to the file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structLeaderboard}{Leaderboard}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{leaderboard_8h_a006670277196261e844a88c5c968d166}{get\+\_\+leaderboard}} ()
+\begin{DoxyCompactList}\small\item\em Gets a pointer to the internal leaderboard state. \end{DoxyCompactList}\item 
+\Hypertarget{leaderboard_8h_adc37ea95d6b131697311029bc38d65ea}\label{leaderboard_8h_adc37ea95d6b131697311029bc38d65ea} 
+void {\bfseries draw\+\_\+leaderboard} ()
+\begin{DoxyCompactList}\small\item\em Draws the leaderboard on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definition and management of the game\textquotesingle{}s leaderboard. 
+
+
+\begin{DoxyItemize}
+\item Handles loading, saving, displaying, and updating the top scores. 
+\end{DoxyItemize}
+
+\doxysubsection{Function Documentation}
+\Hypertarget{leaderboard_8h_a006670277196261e844a88c5c968d166}\label{leaderboard_8h_a006670277196261e844a88c5c968d166} 
+\index{leaderboard.h@{leaderboard.h}!get\_leaderboard@{get\_leaderboard}}
+\index{get\_leaderboard@{get\_leaderboard}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{get\_leaderboard()}{get\_leaderboard()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structLeaderboard}{Leaderboard}} \texorpdfstring{$\ast$}{*} get\+\_\+leaderboard (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets a pointer to the internal leaderboard state. 
+
+
+\begin{DoxyItemize}
+\item \begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structLeaderboard}{Leaderboard} structure. 
+\end{DoxyReturn}
+
+\end{DoxyItemize}\Hypertarget{leaderboard_8h_a9c0f2facf489dd26e552088217a64f94}\label{leaderboard_8h_a9c0f2facf489dd26e552088217a64f94} 
+\index{leaderboard.h@{leaderboard.h}!leaderboard\_insert@{leaderboard\_insert}}
+\index{leaderboard\_insert@{leaderboard\_insert}!leaderboard.h@{leaderboard.h}}
+\doxysubsubsection{\texorpdfstring{leaderboard\_insert()}{leaderboard\_insert()}}
+{\footnotesize\ttfamily void leaderboard\+\_\+insert (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name,  }\item[{int}]{score }\end{DoxyParamCaption})}
+
+
+
+Inserts a new score into the leaderboard. 
+
+
+\begin{DoxyItemize}
+\item The list is automatically sorted and keeps only the top MAX\+\_\+\+LEADERBOARD\+\_\+\+ENTRIES.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em name} & The player\textquotesingle{}s name. \\
+\hline
+{\em score} & The player\textquotesingle{}s achieved score. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}

@@ -12,5 +12,5 @@ digraph "/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-LCOM/shared/grupo_2leic10_4/
   dir_2fa5f642e5a0e010859d53323becfcaa [label="serial_port", fillcolor="#edf0f7", color="grey50", style="filled", URL="dir_2fa5f642e5a0e010859d53323becfcaa.html",tooltip=""];
   dir_f8a5fb882cc5ea0f84873b4bfbe1e42c [label="include", fillcolor="#edf0f7", color="red", style="filled,dashed", URL="dir_f8a5fb882cc5ea0f84873b4bfbe1e42c.html",tooltip=""];
   dir_68c2a9ec0a73eadadd7d4ac64e7c36cf->dir_2fa5f642e5a0e010859d53323becfcaa [headlabel="1", labeldistance=1.5 headhref="dir_000006_000007.html" href="dir_000006_000007.html" color="steelblue1" fontcolor="steelblue1"];
-  dir_68c2a9ec0a73eadadd7d4ac64e7c36cf->dir_f8a5fb882cc5ea0f84873b4bfbe1e42c [headlabel="25", labeldistance=1.5 headhref="dir_000006_000004.html" href="dir_000006_000004.html" color="steelblue1" fontcolor="steelblue1"];
+  dir_68c2a9ec0a73eadadd7d4ac64e7c36cf->dir_f8a5fb882cc5ea0f84873b4bfbe1e42c [headlabel="31", labeldistance=1.5 headhref="dir_000006_000004.html" href="dir_000006_000004.html" color="steelblue1" fontcolor="steelblue1"];
 }
