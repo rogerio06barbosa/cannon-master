@@ -29,6 +29,7 @@ typedef struct {
 MenuState* (get_menu_state)();
 
 void draw_menu();
-void draw_menu_option(const char* text, uint16_t y, bool selected);
+void draw_menu_option(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color);
+void draw_menu_option_small(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color);
 
 #endif /* _LCOM_MENU_H */

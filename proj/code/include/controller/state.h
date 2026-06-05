@@ -6,8 +6,10 @@
 #include "utils.h"
 #include "keyboard.h"
 #include "model/menu.h"
+#include "model/leaderboard.h"
+#include "model/name_input.h"
 
-enum State {EXIT, MENU, LEVEL, PAUSE};
+enum State {EXIT, MENU, LEVEL, NAME_INPUT, LEADERBOARD, PAUSE};
 
 typedef struct {
     int current_state; 
