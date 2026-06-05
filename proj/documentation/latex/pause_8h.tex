@@ -1,0 +1,82 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/pause.h File Reference}
+\hypertarget{pause_8h}{}\label{pause_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/pause.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/pause.h}}
+
+
+Pause menu state and drawing representation.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+Include dependency graph for pause.\+h\+:
+% FIG 0
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{pause_8h_a9d3525b02a806f0769f92f22919f843d}\label{pause_8h_a9d3525b02a806f0769f92f22919f843d} 
+enum \mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}} \{ {\bfseries PAUSE\+\_\+\+CONTINUE} = 0
+, {\bfseries PAUSE\+\_\+\+MENU}
+, {\bfseries PAUSE\+\_\+\+OPTION\+\_\+\+COUNT}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerates the options available in the pause menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}} \mbox{\hyperlink{pause_8h_afc0929d2acbaeecb66ca61babcf68b4c}{pause\+\_\+get\+\_\+selected}} ()
+\begin{DoxyCompactList}\small\item\em Gets the currently selected option in the pause menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pause_8h_ad411595fd963bac5364caca8b1f7f799}{pause\+\_\+set\+\_\+selected}} (\mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}} opt)
+\begin{DoxyCompactList}\small\item\em Sets the currently selected option in the pause menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{pause_8h_a3b7831eff48607203a49cce73dcb3654}{draw\+\_\+pause}} (\mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}} selected)
+\begin{DoxyCompactList}\small\item\em Draws the pause menu on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Pause menu state and drawing representation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{pause_8h_a3b7831eff48607203a49cce73dcb3654}\label{pause_8h_a3b7831eff48607203a49cce73dcb3654} 
+\index{pause.h@{pause.h}!draw\_pause@{draw\_pause}}
+\index{draw\_pause@{draw\_pause}!pause.h@{pause.h}}
+\doxysubsubsection{\texorpdfstring{draw\_pause()}{draw\_pause()}}
+{\footnotesize\ttfamily void draw\+\_\+pause (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}}}]{selected }\end{DoxyParamCaption})}
+
+
+
+Draws the pause menu on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em selected} & The currently selected pause option. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{pause_8h_afc0929d2acbaeecb66ca61babcf68b4c}\label{pause_8h_afc0929d2acbaeecb66ca61babcf68b4c} 
+\index{pause.h@{pause.h}!pause\_get\_selected@{pause\_get\_selected}}
+\index{pause\_get\_selected@{pause\_get\_selected}!pause.h@{pause.h}}
+\doxysubsubsection{\texorpdfstring{pause\_get\_selected()}{pause\_get\_selected()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}} pause\+\_\+get\+\_\+selected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the currently selected option in the pause menu. 
+
+\begin{DoxyReturn}{Returns}
+The selected Pause\+Option. 
+\end{DoxyReturn}
+\Hypertarget{pause_8h_ad411595fd963bac5364caca8b1f7f799}\label{pause_8h_ad411595fd963bac5364caca8b1f7f799} 
+\index{pause.h@{pause.h}!pause\_set\_selected@{pause\_set\_selected}}
+\index{pause\_set\_selected@{pause\_set\_selected}!pause.h@{pause.h}}
+\doxysubsubsection{\texorpdfstring{pause\_set\_selected()}{pause\_set\_selected()}}
+{\footnotesize\ttfamily void pause\+\_\+set\+\_\+selected (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{pause_8h_a9d3525b02a806f0769f92f22919f843d}{Pause\+Option}}}]{opt }\end{DoxyParamCaption})}
+
+
+
+Sets the currently selected option in the pause menu. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em opt} & The new Pause\+Option to be selected. \\
+\hline
+\end{DoxyParams}

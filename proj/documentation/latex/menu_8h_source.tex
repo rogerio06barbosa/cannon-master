@@ -1,0 +1,42 @@
+\doxysection{menu.\+h}
+\hypertarget{menu_8h_source}{}\label{menu_8h_source}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/menu.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/menu.h}}
+\mbox{\hyperlink{menu_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_MENU\_H\_}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ \_LCOM\_MENU\_H\_}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}graphics.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}utils.h"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00019\ \ \ \ \ MENU\_START\ =\ 0,}
+\DoxyCodeLine{00020\ \ \ \ \ MENU\_CONTROLS,}
+\DoxyCodeLine{00021\ \ \ \ \ MENU\_EXIT,}
+\DoxyCodeLine{00022\ \}\ \mbox{\hyperlink{menu_8h_a5be5e47a3042bc91460d05e47f32120d}{MenuOption}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ SUBMENU\_MAIN,}
+\DoxyCodeLine{00029\ \ \ \ \ SUBMENU\_CONTROLS,}
+\DoxyCodeLine{00030\ \ \ \ \ SUBMENU\_PLAY,}
+\DoxyCodeLine{00031\ \ \ \ \ SUBMENU\_SOLO,}
+\DoxyCodeLine{00032\ \ \ \ \ SUBMENU\_WAIT\_OPPONENT}
+\DoxyCodeLine{00033\ \}\ \mbox{\hyperlink{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5}{SubMenu}};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00039\ \ \ \ \ \mbox{\hyperlink{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5}{SubMenu}}\ \mbox{\hyperlink{structMenuState_a56faadfe95f12224a9a6ea4291389793}{current\_submenu}};\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structMenuState_a26a63cc3731749afd1e025ecfd4a125e}{selected}};\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \}\ \mbox{\hyperlink{structMenuState}{MenuState}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \mbox{\hyperlink{structMenuState}{MenuState}}*\ (\mbox{\hyperlink{menu_8h_afbb157f01be0445dc973aac14da14289}{get\_menu\_state}})();}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu_8h_a8b6c981db3aad686de04545c1e87f33c}{draw\_menu}}();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{menu_8h_af322f11beb6488315e957d5c9314a7dd}{draw\_menu\_option}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ text,\ uint16\_t\ y,\ \textcolor{keywordtype}{bool}\ selected);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_MENU\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

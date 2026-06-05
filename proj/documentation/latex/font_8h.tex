@@ -1,0 +1,124 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/font.h File Reference}
+\hypertarget{font_8h}{}\label{font_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/font.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/font.h}}
+
+
+Font rendering functions.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+Include dependency graph for font.\+h\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{font_8h_ae1a4b0900cd9499fc7098a81a95c0f11}{draw\+\_\+char}} (sprite\+\_\+t font\+\_\+sprite, char c, uint16\+\_\+t x, uint16\+\_\+t y)
+\begin{DoxyCompactList}\small\item\em Draws a single character using the default color. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{font_8h_a1fa7367581da0bf595298b84d4d2ea4b}{draw\+\_\+char\+\_\+color}} (sprite\+\_\+t font\+\_\+sprite, char c, uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t draw\+\_\+color)
+\begin{DoxyCompactList}\small\item\em Draws a single character with a specific color. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{font_8h_aef1aa1f3560c6cbe97607ed6f00605a9}{draw\+\_\+string}} (sprite\+\_\+t font\+\_\+sprite, const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t start\+\_\+x, uint16\+\_\+t start\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Draws a full string on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{font_8h_a5fdbc853df92f5112674a9ebebdac575}{draw\+\_\+centered\+\_\+string}} (const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t y, uint16\+\_\+t color)
+\begin{DoxyCompactList}\small\item\em Draws a string horizontally centered on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Font rendering functions. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{font_8h_a5fdbc853df92f5112674a9ebebdac575}\label{font_8h_a5fdbc853df92f5112674a9ebebdac575} 
+\index{font.h@{font.h}!draw\_centered\_string@{draw\_centered\_string}}
+\index{draw\_centered\_string@{draw\_centered\_string}!font.h@{font.h}}
+\doxysubsubsection{\texorpdfstring{draw\_centered\_string()}{draw\_centered\_string()}}
+{\footnotesize\ttfamily void draw\+\_\+centered\+\_\+string (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint16\+\_\+t}]{color }\end{DoxyParamCaption})}
+
+
+
+Draws a string horizontally centered on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The string to draw. \\
+\hline
+{\em y} & The Y coordinate. \\
+\hline
+{\em color} & The color to draw the text in. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{font_8h_ae1a4b0900cd9499fc7098a81a95c0f11}\label{font_8h_ae1a4b0900cd9499fc7098a81a95c0f11} 
+\index{font.h@{font.h}!draw\_char@{draw\_char}}
+\index{draw\_char@{draw\_char}!font.h@{font.h}}
+\doxysubsubsection{\texorpdfstring{draw\_char()}{draw\_char()}}
+{\footnotesize\ttfamily int draw\+\_\+char (\begin{DoxyParamCaption}\item[{sprite\+\_\+t}]{font\+\_\+sprite,  }\item[{char}]{c,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y }\end{DoxyParamCaption})}
+
+
+
+Draws a single character using the default color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em font\+\_\+sprite} & The sprite sheet containing the font. \\
+\hline
+{\em c} & The character to draw. \\
+\hline
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success. 
+\end{DoxyReturn}
+\Hypertarget{font_8h_a1fa7367581da0bf595298b84d4d2ea4b}\label{font_8h_a1fa7367581da0bf595298b84d4d2ea4b} 
+\index{font.h@{font.h}!draw\_char\_color@{draw\_char\_color}}
+\index{draw\_char\_color@{draw\_char\_color}!font.h@{font.h}}
+\doxysubsubsection{\texorpdfstring{draw\_char\_color()}{draw\_char\_color()}}
+{\footnotesize\ttfamily int draw\+\_\+char\+\_\+color (\begin{DoxyParamCaption}\item[{sprite\+\_\+t}]{font\+\_\+sprite,  }\item[{char}]{c,  }\item[{uint16\+\_\+t}]{x,  }\item[{uint16\+\_\+t}]{y,  }\item[{uint16\+\_\+t}]{draw\+\_\+color }\end{DoxyParamCaption})}
+
+
+
+Draws a single character with a specific color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em font\+\_\+sprite} & The sprite sheet containing the font. \\
+\hline
+{\em c} & The character to draw. \\
+\hline
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em draw\+\_\+color} & The color in RGB 5\+:6\+:5 format. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success. 
+\end{DoxyReturn}
+\Hypertarget{font_8h_aef1aa1f3560c6cbe97607ed6f00605a9}\label{font_8h_aef1aa1f3560c6cbe97607ed6f00605a9} 
+\index{font.h@{font.h}!draw\_string@{draw\_string}}
+\index{draw\_string@{draw\_string}!font.h@{font.h}}
+\doxysubsubsection{\texorpdfstring{draw\_string()}{draw\_string()}}
+{\footnotesize\ttfamily int draw\+\_\+string (\begin{DoxyParamCaption}\item[{sprite\+\_\+t}]{font\+\_\+sprite,  }\item[{const char \texorpdfstring{$\ast$}{*}}]{text,  }\item[{uint16\+\_\+t}]{start\+\_\+x,  }\item[{uint16\+\_\+t}]{start\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Draws a full string on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em font\+\_\+sprite} & The sprite sheet containing the font. \\
+\hline
+{\em text} & The string to draw. \\
+\hline
+{\em start\+\_\+x} & Starting X coordinate. \\
+\hline
+{\em start\+\_\+y} & Starting Y coordinate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success. 
+\end{DoxyReturn}

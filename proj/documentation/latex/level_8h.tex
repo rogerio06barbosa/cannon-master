@@ -1,0 +1,100 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/level.h File Reference}
+\hypertarget{level_8h}{}\label{level_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/level.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/level.h}}
+
+
+Level state and drawing representation.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+Include dependency graph for level.\+h\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLevelState}{Level\+State}}
+\begin{DoxyCompactList}\small\item\em Struct representing the current level state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{level_8h_ab381c6f272e8491dd4484106aa48cee7}\label{level_8h_ab381c6f272e8491dd4484106aa48cee7} 
+enum \mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{Level\+Option}} \{ {\bfseries LEVEL\+\_\+\+HOME} = 0
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerates the level options. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structLevelState}{Level\+State}} \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{level_8h_ab6a443b9e92c41ff6061601195e59d45}{get\+\_\+level\+\_\+state}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current level state. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{Level\+Option}}() \mbox{\hyperlink{level_8h_ac0b06a37a14c691397765eadb1757927}{level\+\_\+get\+\_\+selected}} ()
+\begin{DoxyCompactList}\small\item\em Gets the currently selected level option. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{level_8h_a4294ec67a30886e16c6c49d773ff8f1a}{get\+\_\+level\+\_\+time}} ()
+\begin{DoxyCompactList}\small\item\em Gets the time remaining in the level. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{level_8h_a0c3e212450db20abeb381546dde02348}{draw\+\_\+level}} (\mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{Level\+Option}} selected, int mouse\+\_\+x, int mouse\+\_\+y)
+\begin{DoxyCompactList}\small\item\em Draws the entire level scene (background, targets, cannons, UI). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Level state and drawing representation. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{level_8h_a0c3e212450db20abeb381546dde02348}\label{level_8h_a0c3e212450db20abeb381546dde02348} 
+\index{level.h@{level.h}!draw\_level@{draw\_level}}
+\index{draw\_level@{draw\_level}!level.h@{level.h}}
+\doxysubsubsection{\texorpdfstring{draw\_level()}{draw\_level()}}
+{\footnotesize\ttfamily void() draw\+\_\+level (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{Level\+Option}}}]{selected,  }\item[{int}]{mouse\+\_\+x,  }\item[{int}]{mouse\+\_\+y }\end{DoxyParamCaption})}
+
+
+
+Draws the entire level scene (background, targets, cannons, UI). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em selected} & The currently selected level UI option. \\
+\hline
+{\em mouse\+\_\+x} & The current mouse X coordinate. \\
+\hline
+{\em mouse\+\_\+y} & The current mouse Y coordinate. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{level_8h_ab6a443b9e92c41ff6061601195e59d45}\label{level_8h_ab6a443b9e92c41ff6061601195e59d45} 
+\index{level.h@{level.h}!get\_level\_state@{get\_level\_state}}
+\index{get\_level\_state@{get\_level\_state}!level.h@{level.h}}
+\doxysubsubsection{\texorpdfstring{get\_level\_state()}{get\_level\_state()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structLevelState}{Level\+State}} \texorpdfstring{$\ast$}{*}() get\+\_\+level\+\_\+state (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the current level state. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structLevelState}{Level\+State} structure. 
+\end{DoxyReturn}
+\Hypertarget{level_8h_a4294ec67a30886e16c6c49d773ff8f1a}\label{level_8h_a4294ec67a30886e16c6c49d773ff8f1a} 
+\index{level.h@{level.h}!get\_level\_time@{get\_level\_time}}
+\index{get\_level\_time@{get\_level\_time}!level.h@{level.h}}
+\doxysubsubsection{\texorpdfstring{get\_level\_time()}{get\_level\_time()}}
+{\footnotesize\ttfamily int() get\+\_\+level\+\_\+time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the time remaining in the level. 
+
+\begin{DoxyReturn}{Returns}
+Time left in seconds. 
+\end{DoxyReturn}
+\Hypertarget{level_8h_ac0b06a37a14c691397765eadb1757927}\label{level_8h_ac0b06a37a14c691397765eadb1757927} 
+\index{level.h@{level.h}!level\_get\_selected@{level\_get\_selected}}
+\index{level\_get\_selected@{level\_get\_selected}!level.h@{level.h}}
+\doxysubsubsection{\texorpdfstring{level\_get\_selected()}{level\_get\_selected()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{Level\+Option}}() level\+\_\+get\+\_\+selected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the currently selected level option. 
+
+\begin{DoxyReturn}{Returns}
+The selected Level\+Option. 
+\end{DoxyReturn}

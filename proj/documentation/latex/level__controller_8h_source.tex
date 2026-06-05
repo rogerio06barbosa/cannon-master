@@ -1,0 +1,42 @@
+\doxysection{level\+\_\+controller.\+h}
+\hypertarget{level__controller_8h_source}{}\label{level__controller_8h_source}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/controller/level\_controller.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/controller/level\_controller.h}}
+\mbox{\hyperlink{level__controller_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_LEVEL\_CONTROLLER\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ \_LCOM\_LEVEL\_CONTROLLER\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}graphics.h"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}utils.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{target_8h}{model/target.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{bullet_8h}{model/bullet.h}}"{}}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00018\ void\ (\mbox{\hyperlink{level__controller_8h_af108660276ffbd5c50aae077c92686a3}{reset\_level\_time}})();}
+\DoxyCodeLine{00020\ void\ (\mbox{\hyperlink{level__controller_8h_a9e383715ed31148a18350803e1c6b4e5}{decrement\_level\_time}})();}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00023\ void\ (\mbox{\hyperlink{level__controller_8h_a3ca5451a93f442c2c306e0788c1a98ff}{reset\_level\_score}})();}
+\DoxyCodeLine{00027\ void\ (\mbox{\hyperlink{level__controller_8h_ae64f4f5b429139ecb412b6549b6f437e}{increment\_level\_score}})(\textcolor{keywordtype}{int}\ points);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00030\ void\ (\mbox{\hyperlink{level__controller_8h_a2abb76f21035b2586dc6481a48690c58}{spawn\_target}})();}
+\DoxyCodeLine{00032\ void\ (\mbox{\hyperlink{level__controller_8h_acfbbc5f5076610b57346d9040c5ca30a}{reset\_targets}})();}
+\DoxyCodeLine{00034\ void\ (\mbox{\hyperlink{level__controller_8h_a88dd737c4638fd4046bdb3a4b74687f9}{update\_targets}})();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00037\ void\ (\mbox{\hyperlink{level__controller_8h_a7ba32728906e28f0d20a5a29fad8ad8f}{reset\_bullets}})();}
+\DoxyCodeLine{00039\ void\ (\mbox{\hyperlink{level__controller_8h_a6333049a9387c7c39002a8200b3eac0a}{update\_bullets}})();}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00042\ void\ (\mbox{\hyperlink{level__controller_8h_a640d01a9e9571f39458aef85835f17ff}{fire\_cannon}})();}
+\DoxyCodeLine{00047\ void\ (\mbox{\hyperlink{level__controller_8h_acc8c124995a1a7edd26af12857b85d1a}{fire\_cannon\_opp}})(uint16\_t\ target\_x,\ uint16\_t\ target\_y);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00053\ int\ (\mbox{\hyperlink{level__controller_8h_ad2b41bcdd26086f95bdfc1c53237c7eb}{check\_collision}})(\textcolor{keywordtype}{double}\ x1,\ \textcolor{keywordtype}{double}\ y1,\ \textcolor{keywordtype}{int}\ w1,\ \textcolor{keywordtype}{int}\ h1,\ \textcolor{keywordtype}{double}\ x2,\ \textcolor{keywordtype}{double}\ y2,\ \textcolor{keywordtype}{int}\ w2,\ \textcolor{keywordtype}{int}\ h2);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00059\ int\ (\mbox{\hyperlink{level__controller_8h_aecbc27087ae914884813bde2a0bde5b6}{check\_target\_target\_collision}})(\mbox{\hyperlink{structTarget}{Target}}\ *t1,\ \mbox{\hyperlink{structTarget}{Target}}\ *t2);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00065\ int\ (\mbox{\hyperlink{level__controller_8h_a08c9ba287795cad681637379b01e64c7}{check\_bullet\_target\_collision}})(\mbox{\hyperlink{structBullet}{Bullet}}\ *b,\ \mbox{\hyperlink{structTarget}{Target}}\ *t);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00068\ void\ (\mbox{\hyperlink{level__controller_8h_a6688b5c6dc5d628c7407b8363430d18e}{check\_all\_collisions}})();}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_LEVEL\_CONTROLLER\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

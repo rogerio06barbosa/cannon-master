@@ -1,0 +1,95 @@
+\doxysection{serial\+\_\+port.\+h}
+\hypertarget{serial__port_8h_source}{}\label{serial__port_8h_source}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/serial\_port/serial\_port.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/serial\_port/serial\_port.h}}
+\mbox{\hyperlink{serial__port_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ \_SERIAL\_PORT\_H\_}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ \_SERIAL\_PORT\_H\_}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ COM1\_IRQ\ 4\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ COM1\_ADDR\ 0x3F8\ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ FIXED\_FREQ\ 115200\ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ SP\_DEFAULT\_WORD\_LEN\ \ 8\ \ \ \ \ }}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SP\_DEFAULT\_STOP\_BITS\ 1\ \ \ \ \ }}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ SP\_DEFAULT\_BIT\_RATE\ 115200\ }}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ SP\_RBR\ 0\ }}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ SP\_THR\ 0\ }}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ SP\_DLL\ 0\ }}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ SP\_DLM\ 1\ }}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ SP\_IER\ 1\ }}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ SP\_IIR\ 2\ }}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ SP\_FCR\ 2\ }}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ SP\_LCR\ 3\ }}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ SP\_LSR\ 5\ }}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ LCR\_WORD\_LEN\_5\ 0x00\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ LCR\_WORD\_LEN\_6\ BIT(0)\ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ LCR\_WORD\_LEN\_7\ BIT(1)\ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ LCR\_WORD\_LEN\_8\ (BIT(0)\ |\ BIT(1))\ \ }}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ LCR\_STOP\_2\ BIT(2)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ LCR\_PARITY\_EVEN\ (BIT(3)\ |\ BIT(4))\ }}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ LCR\_DLAB\ BIT(7)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ IER\_ENREC\_INT\ BIT(0)\ \ \ \ \ \ \ }}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ IER\_ENTX\_INT\ BIT(1)\ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ IER\_CLEAR\_INT\_MASK\ 0xF8\ \ \ \ }}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#define\ FCR\_EN\_1\ BIT(0)\ }}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ LSR\_DATA\_READY\ BIT(0)\ }}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ LSR\_THR\ BIT(5)\ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ IIR\_INT\_NOT\_PENDING\ BIT(0)\ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ IIR\_INT\_ID\_MASK\ (BIT(1)\ |\ BIT(2)\ |\ BIT(3))\ }}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ IIR\_INT\_THR\_EMPTY\ BIT(1)\ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ IIR\_INT\_RECEIVED\_DATA\ BIT(2)\ \ \ \ \ \ }}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ SP\_SYNC\_BYTE\ 0xFA\ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ SP\_OP\_MOUSE\_MOVE\ 0x01\ \ \ \ \ }}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ SP\_OP\_FIRE\ 0x02\ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ SP\_OP\_SEED\ 0x03\ \ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ SP\_OP\_READY\ 0x04\ \ \ \ \ \ \ \ \ \ }}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ SP\_OP\_DISCONNECT\ 0x05\ \ \ \ \ }}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ SP\_BUF\_SIZE\ 256\ }}
+\DoxyCodeLine{00086\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSerialPortData_aca945dd047871708e54e078b2ecf8eee}{hook\_id}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00088\ \ \ \ \ uint8\_t\ buffer[\mbox{\hyperlink{serial__port_8h_a81a65bafa98061425f3cf0b9313ae867}{SP\_BUF\_SIZE}}];\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSerialPortData_a78dcaf51f5b73cc899e1e828b0de22ab}{head}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structSerialPortData_af1937eff4dedc50cc90b8ae30fd13914}{tail}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00091\ \}\ \mbox{\hyperlink{structSerialPortData}{SerialPortData}};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00097\ \mbox{\hyperlink{structSerialPortData}{SerialPortData}}*\ (\mbox{\hyperlink{serial__port_8h_a3e62c77b467fb72ed8d46572df94e405}{get\_sp\_data}})();}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00103\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{serial__port_8h_a6a0a31f255c8928aebfbc2784bc9f308}{sp\_push\_byte}}(uint8\_t\ \textcolor{keywordtype}{byte});}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00110\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{serial__port_8h_a7197d2f54efe2725db6b56fd747b558a}{sp\_pop\_byte}}(uint8\_t\ *\textcolor{keywordtype}{byte});}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00117\ int\ (\mbox{\hyperlink{serial__port_8h_ac0318db7d9e722a81e6e634eef3e5d3c}{get\_lcr}})(uint8\_t\ *lcr);}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00124\ int\ (\mbox{\hyperlink{serial__port_8h_a0823a3923254b1fe9a9fd79de61091fe}{set\_bit\_rate}})(\textcolor{keywordtype}{int}\ bit\_rate);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00132\ int\ (\mbox{\hyperlink{serial__port_8h_ad5c0dfea9bea4a8b738104593356dfde}{setup\_lcr}})(\textcolor{keywordtype}{int}\ len,\ \textcolor{keywordtype}{int}\ stop);}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00139\ int\ (\mbox{\hyperlink{serial__port_8h_a42361ffcc3d98271ab49235dc7ec0d09}{get\_ier}})(uint8\_t\ *p);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00145\ int\ (\mbox{\hyperlink{serial__port_8h_a63ea30cb5875fd734b49aee68868f2c2}{ier\_enable\_receive}})();}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00152\ int\ (\mbox{\hyperlink{serial__port_8h_a9a12920f3599af907d786ddda7c42ab3}{sp\_subscribe\_int}})(uint8\_t\ *bit\_no);}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00159\ int\ (\mbox{\hyperlink{serial__port_8h_a9cd8162c57bda449d4d4953a2cc611ac}{set\_fcr}})(uint8\_t\ fcr);}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00165\ int\ (\mbox{\hyperlink{serial__port_8h_ae3f822c22beff0abb9e5ca89fa44d79c}{fifo\_en}})();}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00172\ int\ (\mbox{\hyperlink{serial__port_8h_adbcb3636431998b0ebeee6f9e777bb14}{get\_lsr}})(uint8\_t\ *lsr);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00179\ int\ (\mbox{\hyperlink{serial__port_8h_aec640316aa86da55584233a4a51c74a3}{send\_char}})(uint8\_t\ char\_send);}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00186\ int\ (\mbox{\hyperlink{serial__port_8h_af6d63693b61b096d8a2efb5aefd8286d}{read\_char}})(uint8\_t\ *char\_rec);}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00192\ int\ (\mbox{\hyperlink{serial__port_8h_afa8147a99cb0c6dd96b3672a85fa5580}{sp\_unsubscribe\_int}})();}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00198\ int\ (\mbox{\hyperlink{serial__port_8h_a7c66ea79bde8bc322a819f287b8e70cf}{ier\_enable\_transmit}})();}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00204\ void\ (\mbox{\hyperlink{serial__port_8h_af36885f3a76f83885f4562feb8d4bd74}{sp\_ih}})();}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00210\ int\ (\mbox{\hyperlink{serial__port_8h_a807f8005a6cbad78d46c6f5fba9667ad}{setup\_sp}})();}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_SERIAL\_PORT\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,95 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/assets/assets.h File Reference}
+\hypertarget{assets_8h}{}\label{assets_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/assets/assets.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/assets/assets.h}}
+
+
+Asset management and loading.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+Include dependency graph for assets.\+h\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{assets_8h_a6f4a88a59e9221ac4d0cfb1e5be8438d}\label{assets_8h_a6f4a88a59e9221ac4d0cfb1e5be8438d} 
+void {\bfseries load\+\_\+all\+\_\+assets} ()
+\begin{DoxyCompactList}\small\item\em Loads all game assets (XPMs) into memory. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a811be12249318daafa3db61ec6e3e020}\label{assets_8h_a811be12249318daafa3db61ec6e3e020} 
+sprite\+\_\+t {\bfseries get\+\_\+font\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the normal font sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a4dfe8286b7afe693c3dd99ed03a62ba2}\label{assets_8h_a4dfe8286b7afe693c3dd99ed03a62ba2} 
+sprite\+\_\+t {\bfseries get\+\_\+font\+\_\+small\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the small font sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_aa7d6a54b9dcce69bcd3b7b78354b8595}\label{assets_8h_aa7d6a54b9dcce69bcd3b7b78354b8595} 
+sprite\+\_\+t {\bfseries get\+\_\+bg\+\_\+menu\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the menu background sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_abe534a80b7f378cff55b6ce12c34d03c}\label{assets_8h_abe534a80b7f378cff55b6ce12c34d03c} 
+sprite\+\_\+t {\bfseries get\+\_\+start\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the start button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a6b0d08fa1b0ffcc4138517af9cd92b9c}\label{assets_8h_a6b0d08fa1b0ffcc4138517af9cd92b9c} 
+sprite\+\_\+t {\bfseries get\+\_\+controls\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the controls button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_af0e739b9c3103ab1cf5ebed86ef29a4b}\label{assets_8h_af0e739b9c3103ab1cf5ebed86ef29a4b} 
+sprite\+\_\+t {\bfseries get\+\_\+exit\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the exit button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a1fd149e578672afd7cf0458c33fcb93e}\label{assets_8h_a1fd149e578672afd7cf0458c33fcb93e} 
+sprite\+\_\+t {\bfseries get\+\_\+start\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the start button sprite (highlighted/on). \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_ac92b24a088d63467869537f74f71b29f}\label{assets_8h_ac92b24a088d63467869537f74f71b29f} 
+sprite\+\_\+t {\bfseries get\+\_\+controls\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the controls button sprite (highlighted/on). \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a9e29bdd9ab7fecfd2765f7f744edb032}\label{assets_8h_a9e29bdd9ab7fecfd2765f7f744edb032} 
+sprite\+\_\+t {\bfseries get\+\_\+exit\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the exit button sprite (highlighted/on). \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a5709ecb4a1e7f3ee8eff027ec1c47337}\label{assets_8h_a5709ecb4a1e7f3ee8eff027ec1c47337} 
+sprite\+\_\+t {\bfseries get\+\_\+home\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the home button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_aa040d753cacc77fb3fab1742acdc3429}\label{assets_8h_aa040d753cacc77fb3fab1742acdc3429} 
+sprite\+\_\+t {\bfseries get\+\_\+crosshair\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the crosshair sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_adcfc9acb29b05703ea048e91ae17b503}\label{assets_8h_adcfc9acb29b05703ea048e91ae17b503} 
+sprite\+\_\+t {\bfseries get\+\_\+cannon1\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the player\textquotesingle{}s cannon sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a38de63988b0f87875ccf549dc0984537}\label{assets_8h_a38de63988b0f87875ccf549dc0984537} 
+sprite\+\_\+t {\bfseries get\+\_\+cannon2\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the opponent\textquotesingle{}s cannon sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a5d89414f3a2296ebf1c6ec6a3b98f9de}\label{assets_8h_a5d89414f3a2296ebf1c6ec6a3b98f9de} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+bullet\+\_\+blue\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the blue bullet animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_aaa6ba486261008a29600b5d2e8e8fc84}\label{assets_8h_aaa6ba486261008a29600b5d2e8e8fc84} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+bullet\+\_\+red\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the red bullet animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_ae92bfa2253a1a4fdb6a85de0d57d92af}\label{assets_8h_ae92bfa2253a1a4fdb6a85de0d57d92af} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+asteroid\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the asteroid animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_ac62e3e7f7572fe8081273280750129fb}\label{assets_8h_ac62e3e7f7572fe8081273280750129fb} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+moon\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the moon animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a9cae0af0b76fd5104e0ae82a401013bf}\label{assets_8h_a9cae0af0b76fd5104e0ae82a401013bf} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+explosion\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the explosion animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a8d8a857173a531b01f46343d97b24e9e}\label{assets_8h_a8d8a857173a531b01f46343d97b24e9e} 
+animated\+\_\+sprite\+\_\+t {\bfseries get\+\_\+laser\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the laser/walker animated sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_abecbdf42eeff61f68f6b9ba23d45f818}\label{assets_8h_abecbdf42eeff61f68f6b9ba23d45f818} 
+sprite\+\_\+t {\bfseries get\+\_\+continue\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the continue button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a1773a933775a03d0d58fb5a7a2624728}\label{assets_8h_a1773a933775a03d0d58fb5a7a2624728} 
+sprite\+\_\+t {\bfseries get\+\_\+continue\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the continue button sprite (highlighted/on). \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a9407a3bca7d15dbd0a33941a888e8eb0}\label{assets_8h_a9407a3bca7d15dbd0a33941a888e8eb0} 
+sprite\+\_\+t {\bfseries get\+\_\+menu\+\_\+btn\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the menu button sprite. \end{DoxyCompactList}\item 
+\Hypertarget{assets_8h_a5c3654c6ba26bebcf82d08fc4eff515b}\label{assets_8h_a5c3654c6ba26bebcf82d08fc4eff515b} 
+sprite\+\_\+t {\bfseries get\+\_\+menu\+\_\+btn\+\_\+on\+\_\+sprite} ()
+\begin{DoxyCompactList}\small\item\em Gets the menu button sprite (highlighted/on). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Asset management and loading. 
+
+
+\begin{DoxyItemize}
+\item Contains functions to load all game assets (sprites, fonts, backgrounds) into memory and retrieve them for drawing. 
+\end{DoxyItemize}
