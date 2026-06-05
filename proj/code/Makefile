@@ -2,10 +2,10 @@
 PROG=proj
 
 # 1. Indica ao compilador onde procurar os ficheiros .c 
-.PATH.c: . ./source ./source/model ./source/controller
+.PATH.c: . ./source ./source/model ./source/controller ./serial_port
 
 # 2. Ficheiros de código-fonte a compilar
-SRCS = main.c state.c menu.c assets.c font.c level.c level_controller.c
+SRCS = main.c state.c menu.c assets.c font.c level.c level_controller.c serial_port.c
 
 # 3. Flags de compilação
 # ADICIONADO: O -I../shared diz ao compilador para procurar os .h dos drivers lá!
