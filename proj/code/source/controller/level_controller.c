@@ -50,6 +50,11 @@ int (check_bullet_target_collision)(Bullet *b, Target *t) {
     double target_center_x = t->x + (t->width / 2.0);
     double target_center_y = t->y + (t->height / 2.0);
     double hit_radius = 70.0;
+    if (t->type == TARGET_WALKER) {
+        hit_radius = 35.0;
+    } else if (t->type == TARGET_HEAVY) {
+        hit_radius = 110.0;
+    }
 
     double dx = tip_x - target_center_x;
     double dy = tip_y - target_center_y;
@@ -66,12 +71,17 @@ void (check_all_collisions)() {
         if (!bullets[i].active) continue;
 
         for (int j = 0; j < MAX_TARGETS; j++) {
-            if (!targets[j].active) continue;
+            if (!targets[j].active || targets[j].hit) continue;
 
             if (check_bullet_target_collision(&bullets[i], &targets[j])) {
                 bullets[i].active = false;  
-                targets[j].hit = true;  
-                increment_level_score();
+                targets[j].hp--;
+                if (targets[j].hp <= 0) {
+                    targets[j].hit = true;  
+                    increment_level_score();
+                } else {
+                    targets[j].flash_ticks = 10;
+                }
                 break; 
             }
         }
@@ -86,7 +96,7 @@ void (spawn_target)() {
     if (screen_height == 0) screen_height = 1024;
 
     int min_x = 50;
-    int max_x = screen_width - 100;
+    int max_x = screen_width - 50;
     int min_y = 150;
     int max_y = screen_height - 300;
 
@@ -100,18 +110,78 @@ void (spawn_target)() {
 
             targets[i].active = true;
             targets[i].hit = false;
-            targets[i].spawn_time = get_target_spawn_time();
-            targets[i].dispawn_time = get_target_dispawn_time();
-            targets[i].time_left = targets[i].dispawn_time;
-            targets[i].width = targets[i].anim.pixmaps[0].img.width;
-            targets[i].height = targets[i].anim.pixmaps[0].img.height;
-            targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
-            targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+            targets[i].flash_ticks = 0;
 
-            double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
-            targets[i].vx = cos(angle);
-            targets[i].vy = sin(angle);
-            targets[i].speed = get_target_speed();
+            // Determine type of target based on current level
+            int level = get_level_state()->level;
+            TargetType type = TARGET_NORMAL;
+            if (level == 2) {
+                int rng = rand() % 100;
+                if (rng < 30) {
+                    type = TARGET_WALKER;
+                }
+            } else if (level == 3) {
+                int rng = rand() % 100;
+                if (rng < 25) {
+                    type = TARGET_WALKER;
+                } else if (rng < 50) {
+                    type = TARGET_HEAVY;
+                }
+            }
+            targets[i].type = type;
+
+            double speed = 2.0;
+            double dispawn_time = 8.0;
+
+            if (type == TARGET_WALKER) {
+                targets[i].width = 45;
+                targets[i].height = 45;
+                targets[i].hp = 1;
+                speed = 5.5;
+                dispawn_time = 6.0;
+
+                int side = rand() % 2;
+                if (side == 0) { // Spawn on left side (outside screen)
+                    targets[i].x = -(double)targets[i].width;
+                    targets[i].vx = 1.0;
+                } else { // Spawn on right side (outside screen)
+                    targets[i].x = (double)screen_width;
+                    targets[i].vx = -1.0;
+                }
+                targets[i].y = (double)(rand() % ((max_y - 150) - min_y + 1) + min_y);
+                targets[i].vy = 0.0;
+            } else if (type == TARGET_HEAVY) {
+                targets[i].width = 90;
+                targets[i].height = 90;
+                targets[i].hp = 3;
+                speed = 2.0;
+                dispawn_time = 12.0;
+
+                targets[i].x = (double)(rand() % (max_x - min_x - targets[i].width + 1) + min_x);
+                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+
+                double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
+                targets[i].vx = cos(angle);
+                targets[i].vy = sin(angle);
+            } else { // TARGET_NORMAL
+                targets[i].width = targets[i].anim.pixmaps[0].img.width;
+                targets[i].height = targets[i].anim.pixmaps[0].img.height;
+                targets[i].hp = 1;
+                speed = 2.0;
+                dispawn_time = 8.0;
+
+                targets[i].x = (double)(rand() % (max_x - min_x - targets[i].width + 1) + min_x);
+                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+
+                double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
+                targets[i].vx = cos(angle);
+                targets[i].vy = sin(angle);
+            }
+
+            targets[i].speed = speed;
+            targets[i].spawn_time = get_target_spawn_time();
+            targets[i].dispawn_time = dispawn_time;
+            targets[i].time_left = dispawn_time;
             break;
         }
     }
@@ -134,8 +204,8 @@ void (update_targets)() {
     if (screen_width == 0) screen_width = 1280;
     if (screen_height == 0) screen_height = 1024;
 
-    int left_bound = 50;
-    int right_bound = screen_width - 50;
+    int min_x = 50;
+    int max_x = screen_width - 50;
     int top_bound = 150;
     int bottom_bound = screen_height - 300;
 
@@ -146,6 +216,10 @@ void (update_targets)() {
         if (targets[i].active) {
             targets[i].x += targets[i].vx * targets[i].speed;
             targets[i].y += targets[i].vy * targets[i].speed;
+
+            if (targets[i].flash_ticks > 0) {
+                targets[i].flash_ticks--;
+            }
         }
     }
 
@@ -175,22 +249,31 @@ void (update_targets)() {
     // 3. Resolve wall collisions (60Hz)
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (targets[i].active) {
-            if (targets[i].x < left_bound) {
-                targets[i].x = left_bound;
-                targets[i].vx = -targets[i].vx;
-            }
-            else if (targets[i].x + targets[i].width > right_bound) {
-                targets[i].x = right_bound - targets[i].width;
-                targets[i].vx = -targets[i].vx;
-            }
+            if (targets[i].type == TARGET_WALKER) {
+                if (targets[i].vx > 0 && targets[i].x >= screen_width) {
+                    targets[i].active = false;
+                }
+                else if (targets[i].vx < 0 && targets[i].x + targets[i].width <= 0) {
+                    targets[i].active = false;
+                }
+            } else {
+                if (targets[i].x < min_x) {
+                    targets[i].x = min_x;
+                    targets[i].vx = -targets[i].vx;
+                }
+                else if (targets[i].x + targets[i].width > max_x) {
+                    targets[i].x = max_x - targets[i].width;
+                    targets[i].vx = -targets[i].vx;
+                }
 
-            if (targets[i].y < top_bound) {
-                targets[i].y = top_bound;
-                targets[i].vy = -targets[i].vy;
-            }
-            else if (targets[i].y + targets[i].height > bottom_bound) {
-                targets[i].y = bottom_bound - targets[i].height;
-                targets[i].vy = -targets[i].vy;
+                if (targets[i].y < top_bound) {
+                    targets[i].y = top_bound;
+                    targets[i].vy = -targets[i].vy;
+                }
+                else if (targets[i].y + targets[i].height > bottom_bound) {
+                    targets[i].y = bottom_bound - targets[i].height;
+                    targets[i].vy = -targets[i].vy;
+                }
             }
         }
     }
