@@ -1,5 +1,4 @@
 #include "controller/state.h"
-
 #include "serial_port.h"
 #include "timer.h"
 #include "keyboard.h"
@@ -8,7 +7,9 @@
 #include "controller/level_controller.h"
 #include "assets/assets.h"
 #include "model/pause.h"
-
+#include "controller/pause_controller.h"
+#include "model/menu.h"
+#include "controller/menu_controller.h"
 #include <math.h>
 
 static GameState gs = { .local_ready = false, .opp_ready = false };

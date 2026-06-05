@@ -5,6 +5,8 @@
 
 #include "graphics.h"
 #include "utils.h"
+#include "model/target.h"
+#include "model/bullet.h"
 
 void (reset_level_time)();
 void (decrement_level_time)();

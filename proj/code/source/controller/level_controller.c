@@ -1,3 +1,4 @@
+#include "controller/level_controller.h"
 #include "model/level.h"
 #include "assets/assets.h"
 #include "model/font.h"

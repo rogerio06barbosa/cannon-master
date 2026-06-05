@@ -109,15 +109,6 @@ void load_all_assets() {
     asteroid.pixmaps[5].pixmap = xpm_load((xpm_map_t) asteroid6_xpm, XPM_5_6_5, &asteroid.pixmaps[5].img);
     asteroid.pixmaps[6].pixmap = xpm_load((xpm_map_t) asteroid7_xpm, XPM_5_6_5, &asteroid.pixmaps[6].img);
     
-    bullet.no_pixamps = 4; 
-    bullet.cur_pixamp = 0;
-    bullet.x = 0;
-    bullet.y = 0;
-    bullet.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet.pixmaps[0].img);
-    bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
-    bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
-    bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
-
     continue_btn.pixmap = xpm_load((xpm_map_t) continue_button_xpm, XPM_5_6_5, &continue_btn.img);
     continue_btn_on.pixmap = xpm_load((xpm_map_t) continue_button_on_xpm, XPM_5_6_5, &continue_btn_on.img);
     menu_btn.pixmap = xpm_load((xpm_map_t) menu_button_xpm, XPM_5_6_5, &menu_btn.img);

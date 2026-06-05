@@ -27,9 +27,6 @@ typedef struct {
 } MenuState;
 
 MenuState* (get_menu_state)();
-void (menu_move_up)();
-void (menu_move_down)();
-void (menu_select_option)(void *gs);
 
 void draw_menu();
 void draw_menu_option(const char* text, uint16_t y, bool selected);
