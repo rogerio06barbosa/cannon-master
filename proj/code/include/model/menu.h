@@ -31,6 +31,7 @@ void (menu_move_down)();
 void (menu_select_option)(void *gs);
 
 void draw_menu();
-void draw_menu_option(const char* text, uint16_t y, bool selected);
+void draw_menu_option(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color);
+void draw_menu_option_small(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color);
 
 #endif /* _LCOM_MENU_H */

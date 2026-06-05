@@ -4,6 +4,7 @@
 #include "model/font.h"
 #include "model/level.h"
 #include "controller/level_controller.h"
+#include "model/leaderboard.h"
 
 static MenuState ms = { .current_submenu = SUBMENU_MAIN, .selected = 0 };
    
@@ -12,8 +13,10 @@ MenuState* (get_menu_state)() {
 }
 
 void (menu_move_up)() {
-    int max_opt = 3;
-    if (ms.current_submenu == SUBMENU_SOLO) {
+    int max_opt = 4;
+    if (ms.current_submenu == SUBMENU_MAIN) {
+        max_opt = 4;
+    } else if (ms.current_submenu == SUBMENU_SOLO) {
         max_opt = 4;
     }
     if (ms.selected == 0) {
@@ -24,7 +27,7 @@ void (menu_move_up)() {
 }
 
 void (menu_move_down)() {
-    int max_opt = 3;
+    int max_opt = 4;
     if (ms.current_submenu == SUBMENU_SOLO) {
         max_opt = 4;
     }
@@ -43,6 +46,8 @@ void (menu_select_option)(void *gs_void) {
                 ms.selected = 0;
             } else if (ms.selected == 2) { // Exit
                 gs->current_state = EXIT;
+            } else if (ms.selected == 3) { // Leaderboard
+                gs->current_state = LEADERBOARD;
             }
             break;
         case SUBMENU_CONTROLS:
@@ -66,6 +71,7 @@ void (menu_select_option)(void *gs_void) {
                 set_target_dispawn_time(8.0);
                 set_target_speed(2.0);
                 gs->current_state = LEVEL;
+                reset_level_score();
                 reset_level_time();
                 reset_targets();
             } else if (ms.selected == 1) { // Level 2
@@ -73,6 +79,7 @@ void (menu_select_option)(void *gs_void) {
                 set_target_dispawn_time(5.0);
                 set_target_speed(3.5);
                 gs->current_state = LEVEL;
+                reset_level_score();
                 reset_level_time();
                 reset_targets();
             } else if (ms.selected == 2) { // Level 3
@@ -80,6 +87,7 @@ void (menu_select_option)(void *gs_void) {
                 set_target_dispawn_time(1.5);
                 set_target_speed(5.5);
                 gs->current_state = LEVEL;
+                reset_level_score();
                 reset_level_time();
                 reset_targets();
             } else if (ms.selected == 3) { // Back
@@ -90,27 +98,40 @@ void (menu_select_option)(void *gs_void) {
     }
 }
 
-void draw_menu_option(const char* text, uint16_t y, bool selected) {
+void draw_menu_option(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color) {
     char formatted_text[64];
+
     if (selected) {
         sprintf(formatted_text, "> %s <", text);
-        draw_centered_string(formatted_text, y, 0x07FF); // Cyan highlight
-
-        sprite_t font_sprite = get_font_sprite();
-        int col = 16;
-        int char_width = font_sprite.img.width / col;
-        int rows = 84;
-        int char_height = font_sprite.img.height / rows;
-
-        int len = strlen(formatted_text);
-        int text_w = len * char_width;
-        int start_x = 640 - (text_w / 2);
-        
-        // Draw an underline 6 pixels below the text
-        vg_draw_hline(start_x, y + char_height + 6, text_w, 0x07FF);
+        draw_centered_string(formatted_text, y, selected_color);
     } else {
         sprintf(formatted_text, "%s", text);
-        draw_centered_string(formatted_text, y, 0xB5B6); // Muted silver
+        draw_centered_string(formatted_text, y, unselected_color);
+    }
+}
+
+void draw_menu_option_small(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color) {
+    sprite_t font_sprite = get_font_small_sprite();
+    int col = 16;
+    int char_width = font_sprite.img.width / col;
+    char formatted_text[64];
+    uint16_t color;
+
+    if (selected) {
+        sprintf(formatted_text, "> %s <", text);
+        color = selected_color;
+    } else {
+        sprintf(formatted_text, "%s", text);
+        color = unselected_color;
+    }
+
+    int len = strlen(formatted_text);
+    int text_w = len * char_width;
+    int start_x = 640 - (text_w / 2);
+    int x_curr = start_x;
+    for (int i = 0; formatted_text[i] != '\0'; i++) {
+        draw_char_color(font_sprite, formatted_text[i], x_curr, y, color);
+        x_curr += char_width;
     }
 }
 
@@ -123,26 +144,27 @@ void draw_menu() {
             draw_xpm(ms.selected == 0 ? get_start_btn_on_sprite()    : get_start_btn_sprite(),    500, 350);
             draw_xpm(ms.selected == 1 ? get_controls_btn_on_sprite() : get_controls_btn_sprite(), 500, 500);
             draw_xpm(ms.selected == 2 ? get_exit_btn_on_sprite()     : get_exit_btn_sprite(),     500, 650);
+            draw_menu_option_small("LEADERBOARD", 800, ms.selected == 3, 0xFFFF, 0xF800); // White selected, Red unselected
             break;
         case SUBMENU_PLAY:
             draw_centered_string("SELECT GAME MODE", 200, 0xD6BA);
-            draw_menu_option("SOLO", 360, ms.selected == 0);
-            draw_menu_option("1VS1", 460, ms.selected == 1);
-            draw_menu_option("BACK", 560, ms.selected == 2);
+            draw_menu_option("SOLO", 360, ms.selected == 0, 0x07FF, 0xB5B6);
+            draw_menu_option("1VS1", 460, ms.selected == 1, 0x07FF, 0xB5B6);
+            draw_menu_option("BACK", 560, ms.selected == 2, 0x07FF, 0xB5B6);
             break;
         case SUBMENU_CONTROLS:
             draw_centered_string("CONTROLS", 200, 0xFFFF);
             draw_string(get_font_small_sprite(), "WASD or Arrow Keys -> Navigate on Menu", 50, 350);
             draw_string(get_font_small_sprite(), "Mouse Movement -> Control Crosshair", 50, 450);
             draw_string(get_font_small_sprite(), "Mouse Left Button -> Fire Cannon", 50, 550);
-            draw_menu_option("BACK", 650, true);
+            draw_menu_option("BACK", 650, true, 0x07FF, 0xB5B6);
             break;    
         case SUBMENU_SOLO:
             draw_centered_string("SELECT LEVEL", 200, 0xD6BA);
-            draw_menu_option("LEVEL 1", 360, ms.selected == 0);
-            draw_menu_option("LEVEL 2", 440, ms.selected == 1);
-            draw_menu_option("LEVEL 3", 520, ms.selected == 2);
-            draw_menu_option("BACK",    600, ms.selected == 3);
+            draw_menu_option("LEVEL 1", 360, ms.selected == 0, 0x07FF, 0xB5B6);
+            draw_menu_option("LEVEL 2", 440, ms.selected == 1, 0x07FF, 0xB5B6);
+            draw_menu_option("LEVEL 3", 520, ms.selected == 2, 0x07FF, 0xB5B6);
+            draw_menu_option("BACK",    600, ms.selected == 3, 0x07FF, 0xB5B6);
             break;
     }
 }

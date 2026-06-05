@@ -6,6 +6,8 @@
 #include "model/level.h"
 #include "controller/level_controller.h"
 #include "assets/assets.h"
+#include "model/name_input.h"
+#include "model/leaderboard.h"
 
 #include <math.h>
 
@@ -34,9 +36,8 @@ int timer_cb(DriverData driver_data, UserData user_data) {
         if (td->ticks % sys_hz() == 0) {
             decrement_level_time();
             if (get_level_time() == 0) {
-                gs->current_state = MENU;
-                get_menu_state()->current_submenu = SUBMENU_MAIN;
-                get_menu_state()->selected = 0;
+                gs->current_state = NAME_INPUT;
+                name_input_reset();
             }
         }
     }
@@ -100,7 +101,26 @@ int kbd_cb(DriverData driver_data, UserData user_data) {
     // processa apenas make codes
     if (!kd->make)
         return 0;
+    
+    if (gs->current_state == NAME_INPUT) {
+        /* raw scancode — passa bytes[0] directamente */
+        if (name_input_handle_key(kd->bytes[0])) {
+            /* Nome confirmado: insere, guarda e mostra leaderboard */
+            leaderboard_insert(name_input_get(), get_level_state()->score);
+            leaderboard_save();
+            gs->current_state = LEADERBOARD;
+        }
+        return 0;
+    }
  
+    if (gs->current_state == LEADERBOARD) {
+        if (kd->bytes[0] == ENTER_KEY_MAKE || kd->bytes[0] == SPACE_KEY_MAKE) {
+            gs->current_state = MENU;
+            get_menu_state()->current_submenu = SUBMENU_MAIN;
+            get_menu_state()->selected = 0;
+        }
+        return 0;
+    }
     // menu nav + confirmação
     if (gs->current_state == MENU) {
         if (is_nav_up(kd)) {

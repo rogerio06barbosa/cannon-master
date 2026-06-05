@@ -14,6 +14,8 @@
 #include "assets/assets.h"
 #include "model/menu.h"
 #include "model/level.h"
+#include "model/leaderboard.h"
+#include "model/name_input.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
@@ -53,6 +55,7 @@ int(proj_main_loop)(int argc, char* argv[]) {
     set_graphics_mode(graphics_data->mode);
 
     load_all_assets();
+    leaderboard_load();
 
     while (gs->running != 0) {
         switch (int_data->r = get_irq_set(&int_data->irq_set)) {
@@ -75,6 +78,16 @@ int(proj_main_loop)(int argc, char* argv[]) {
                         case LEVEL:
                             clear_double_buffer();
                             draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
+                            copy_buffer_to_vram();
+                            break;
+                        case NAME_INPUT:
+                            clear_double_buffer();
+                            draw_name_input(get_level_state()->score);
+                            copy_buffer_to_vram();
+                            break;
+                        case LEADERBOARD:
+                            clear_double_buffer();
+                            draw_leaderboard();
                             copy_buffer_to_vram();
                             break;
                         default:
