@@ -19,6 +19,12 @@
 #include "assets/bullets/bullet_red3.xpm"
 #include "assets/bullets/bullet_red4.xpm"
 
+#include "assets/buttons/continue_button.xpm"
+#include "assets/buttons/continue_button_on.xpm"
+
+#include "assets/buttons/menu_button.xpm"
+#include "assets/buttons/menu_button_on.xpm"
+
 static sprite_t font;
 static sprite_t font_small;
 
@@ -34,6 +40,12 @@ static sprite_t home_btn;
 static sprite_t crosshair;
 static sprite_t cannon1;
 static animated_sprite_t bullet;
+
+static sprite_t continue_btn;
+static sprite_t continue_btn_on;
+
+static sprite_t menu_btn;
+static sprite_t menu_btn_on;
 
 void load_all_assets() {
     font.pixmap = xpm_load((xpm_map_t) font_xpm, XPM_5_6_5, &font.img);
@@ -59,6 +71,11 @@ void load_all_assets() {
     bullet.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet.pixmaps[1].img);
     bullet.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet.pixmaps[2].img);
     bullet.pixmaps[3].pixmap = xpm_load((xpm_map_t) bullet_red1_xpm, XPM_5_6_5, &bullet.pixmaps[3].img);
+
+    continue_btn.pixmap = xpm_load((xpm_map_t) continue_button_xpm, XPM_5_6_5, &continue_btn.img);
+    continue_btn_on.pixmap = xpm_load((xpm_map_t) continue_button_on_xpm, XPM_5_6_5, &continue_btn_on.img);
+    menu_btn.pixmap = xpm_load((xpm_map_t) menu_button_xpm, XPM_5_6_5, &menu_btn.img);
+    menu_btn_on.pixmap = xpm_load((xpm_map_t) menu_button_on_xpm, XPM_5_6_5, &menu_btn_on.img);
 }
 
 sprite_t get_font_sprite() { return font; }
@@ -76,3 +93,8 @@ sprite_t get_home_btn_sprite() { return home_btn; }
 sprite_t get_crosshair_sprite() { return crosshair; }
 sprite_t get_cannon1_sprite() { return cannon1; }
 animated_sprite_t get_bullet_sprite() { return bullet; }
+
+sprite_t get_continue_btn_sprite() { return continue_btn;}
+sprite_t get_continue_btn_on_sprite() { return continue_btn_on; }
+sprite_t get_menu_btn_sprite() { return menu_btn;}
+sprite_t get_menu_btn_on_sprite() { return menu_btn_on; }

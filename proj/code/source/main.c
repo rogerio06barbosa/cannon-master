@@ -13,6 +13,7 @@
 #include "assets/assets.h"
 #include "model/menu.h"
 #include "model/level_view.h"
+#include "model/pause.h"
 
 int(proj_main_loop)(int argc, char* argv[]) {
     IntData *int_data = get_int_data();
@@ -75,6 +76,11 @@ int(proj_main_loop)(int argc, char* argv[]) {
                             clear_double_buffer();
                             // update_level_physics();
                             draw_level(level_get_selected(), gs->mouse_x, gs->mouse_y);
+                            copy_buffer_to_vram();
+                            break;
+                        case PAUSE:
+                            clear_double_buffer();
+                            draw_pause(pause_get_selected());
                             copy_buffer_to_vram();
                             break;
                         default:

@@ -24,4 +24,10 @@ sprite_t get_crosshair_sprite();
 sprite_t get_cannon1_sprite();
 animated_sprite_t get_bullet_sprite();
 
+
+sprite_t get_continue_btn_sprite();
+sprite_t get_continue_btn_on_sprite();
+
+sprite_t get_menu_btn_sprite();
+sprite_t get_menu_btn_on_sprite();
 #endif
