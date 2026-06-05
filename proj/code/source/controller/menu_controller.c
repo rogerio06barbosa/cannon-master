@@ -13,6 +13,8 @@ void (menu_move_up)() {
     int max_opt = 3;
     if (ms->current_submenu == SUBMENU_SOLO) {
         max_opt = 4;
+    } else if (ms->current_submenu == SUBMENU_MAIN) {
+        max_opt = 4;
     }
     if (ms->selected == 0) {
         ms->selected = max_opt - 1;
@@ -28,6 +30,8 @@ void (menu_move_down)() {
 
     int max_opt = 3;
     if (ms->current_submenu == SUBMENU_SOLO) {
+        max_opt = 4;
+    } else if (ms->current_submenu == SUBMENU_MAIN) {
         max_opt = 4;
     }
     ms->selected = (ms->selected + 1) % max_opt;
@@ -47,6 +51,8 @@ void (menu_select_option)(void *gs_void) {
                 ms->selected = 0;
             } else if (ms->selected == 2) { // Exit
                 gs->current_state = EXIT;
+            } else if (ms->selected == 3) { // Leaderboard
+                gs->current_state = LEADERBOARD;
             }
             break;
         case SUBMENU_CONTROLS:

@@ -14,91 +14,8 @@ MenuState* (get_menu_state)() {
     return &ms;
 }
 
-void (menu_move_up)() {
-    int max_opt = 4;
-    if (ms.current_submenu == SUBMENU_MAIN) {
-        max_opt = 4;
-    } else if (ms.current_submenu == SUBMENU_SOLO) {
-        max_opt = 4;
-    }
-    if (ms.selected == 0) {
-        ms.selected = max_opt - 1;
-    } else {
-        ms.selected--;
-    }
-}
 
-void (menu_move_down)() {
-    int max_opt = 4;
-    if (ms.current_submenu == SUBMENU_SOLO) {
-        max_opt = 4;
-    }
-    ms.selected = (ms.selected + 1) % max_opt;
-}
 
-void (menu_select_option)(void *gs_void) {
-    GameState *gs = (GameState *) gs_void;
-    switch (ms.current_submenu) {
-        case SUBMENU_MAIN:
-            if (ms.selected == 0) { // Start
-                ms.current_submenu = SUBMENU_PLAY;
-                ms.selected = 0;
-            } else if (ms.selected == 1) { // Controls
-                ms.current_submenu = SUBMENU_CONTROLS;
-                ms.selected = 0;
-            } else if (ms.selected == 2) { // Exit
-                gs->current_state = EXIT;
-            } else if (ms.selected == 3) { // Leaderboard
-                gs->current_state = LEADERBOARD;
-            }
-            break;
-        case SUBMENU_CONTROLS:
-            // Back
-            ms.current_submenu = SUBMENU_MAIN;    
-            break;
-        case SUBMENU_PLAY:
-            if (ms.selected == 0) { // Solo
-                ms.current_submenu = SUBMENU_SOLO;
-                ms.selected = 0;
-            } else if (ms.selected == 1) { // 1vs1
-                // Do nothing
-            } else if (ms.selected == 2) { // Back
-                ms.current_submenu = SUBMENU_MAIN;
-                ms.selected = 0;
-            }
-            break;
-        case SUBMENU_SOLO:
-            if (ms.selected == 0) { // Level 1
-                set_target_spawn_time(1.5);
-                set_target_dispawn_time(8.0);
-                set_target_speed(2.0);
-                gs->current_state = LEVEL;
-                reset_level_score();
-                reset_level_time();
-                reset_targets();
-            } else if (ms.selected == 1) { // Level 2
-                set_target_spawn_time(1.0);
-                set_target_dispawn_time(5.0);
-                set_target_speed(3.5);
-                gs->current_state = LEVEL;
-                reset_level_score();
-                reset_level_time();
-                reset_targets();
-            } else if (ms.selected == 2) { // Level 3
-                set_target_spawn_time(0.6);
-                set_target_dispawn_time(1.5);
-                set_target_speed(5.5);
-                gs->current_state = LEVEL;
-                reset_level_score();
-                reset_level_time();
-                reset_targets();
-            } else if (ms.selected == 3) { // Back
-                ms.current_submenu = SUBMENU_PLAY;
-                ms.selected = 0;
-            }
-            break;
-    }
-}
 
 void draw_menu_option(const char* text, uint16_t y, bool selected, uint16_t selected_color, uint16_t unselected_color) {
     char formatted_text[64];
@@ -171,7 +88,7 @@ void draw_menu() {
         case SUBMENU_WAIT_OPPONENT:
             draw_centered_string("MULTIPLAYER LOBBY", 150, 0xFFFF);        
             draw_centered_string("YOU: READY (WAITING)", 350, 0x07E0);
-            draw_menu_option("BACK", 650, true);
+            draw_menu_option("BACK", 650, true, 0x07FF, 0xB5B6);
 
             if (get_game_state()->opp_ready) {
                 draw_centered_string("OPPONENT: READY!", 480, 0x07E0); 
