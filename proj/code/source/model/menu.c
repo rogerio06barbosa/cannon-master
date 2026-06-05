@@ -58,14 +58,14 @@ void (menu_select_option)(void *gs_void) {
         case SUBMENU_SOLO:
             if (ms.selected == 0) { // Level 1
                 set_target_spawn_time(1.5);
-                set_target_dispawn_time(5.0);
+                set_target_dispawn_time(8.0);
                 set_target_speed(2.0);
                 gs->current_state = LEVEL;
                 reset_level_time();
                 reset_targets();
             } else if (ms.selected == 1) { // Level 2
                 set_target_spawn_time(1.0);
-                set_target_dispawn_time(3.0);
+                set_target_dispawn_time(5.0);
                 set_target_speed(3.5);
                 gs->current_state = LEVEL;
                 reset_level_time();
