@@ -55,9 +55,10 @@ void draw_menu() {
             break;
         case SUBMENU_CONTROLS:
             draw_centered_string("CONTROLS", 200, 0xFFFF);
-            draw_string(get_font_small_sprite(), "WASD or Arrow Keys -> Navigate on Menu", 50, 350);
-            draw_string(get_font_small_sprite(), "Mouse Movement -> Control Crosshair", 50, 450);
-            draw_string(get_font_small_sprite(), "Mouse Left Button -> Fire Cannon", 50, 550);
+            draw_string(get_font_small_sprite(), "WASD or Arrow Keys -> Navigate on Menu", 50, 330);
+            draw_string(get_font_small_sprite(), "Enter or Space -> Select Option", 50, 410);
+            draw_string(get_font_small_sprite(), "Mouse Movement -> Control Crosshair", 50, 490);
+            draw_string(get_font_small_sprite(), "Mouse Left Button -> Fire Cannon", 50, 570);
             draw_menu_option("BACK", 650, true);
             break;    
         case SUBMENU_SOLO:
