@@ -1,0 +1,502 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/serial\+\_\+port/serial\+\_\+port.h File Reference}
+\hypertarget{serial__port_8h}{}\label{serial__port_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/serial\_port/serial\_port.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/serial\_port/serial\_port.h}}
+
+
+Serial port hardware configuration, interrupts, and protocol definitions.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+Include dependency graph for serial\+\_\+port.\+h\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSerialPortData}{Serial\+Port\+Data}}
+\begin{DoxyCompactList}\small\item\em Struct representing the circular buffer and hook ID for the serial port. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_a81a65bafa98061425f3cf0b9313ae867}\label{serial__port_8h_a81a65bafa98061425f3cf0b9313ae867} 
+\#define {\bfseries SP\+\_\+\+BUF\+\_\+\+SIZE}~256
+\begin{DoxyCompactList}\small\item\em Size of the circular buffer for incoming serial data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{Indent}\textbf{ Serial Port Hardware Constants}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_a3685c78b9bd6dd0fa3861807e24a4e1b}\label{serial__port_8h_a3685c78b9bd6dd0fa3861807e24a4e1b} 
+\#define {\bfseries COM1\+\_\+\+IRQ}~4
+\begin{DoxyCompactList}\small\item\em COM1 IRQ line. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a172cc25a1eb81170b62f27f9cae96d3e}\label{serial__port_8h_a172cc25a1eb81170b62f27f9cae96d3e} 
+\#define {\bfseries COM1\+\_\+\+ADDR}~0x3\+F8
+\begin{DoxyCompactList}\small\item\em COM1 base I/O address. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_adf25b9b8e412f60cbdf1f390db222fbb}\label{serial__port_8h_adf25b9b8e412f60cbdf1f390db222fbb} 
+\#define {\bfseries FIXED\+\_\+\+FREQ}~115200
+\begin{DoxyCompactList}\small\item\em UART internal base frequency. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_aa7c80c89442c23eac52d3e45f2bf77c3}\label{serial__port_8h_aa7c80c89442c23eac52d3e45f2bf77c3} 
+\#define {\bfseries SP\+\_\+\+DEFAULT\+\_\+\+WORD\+\_\+\+LEN}~8
+\begin{DoxyCompactList}\small\item\em Default configuration\+: 8 bits per word. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a9d39dad67c83b878ad81e1bb6d564b69}\label{serial__port_8h_a9d39dad67c83b878ad81e1bb6d564b69} 
+\#define {\bfseries SP\+\_\+\+DEFAULT\+\_\+\+STOP\+\_\+\+BITS}~1
+\begin{DoxyCompactList}\small\item\em Default configuration\+: 1 stop bit. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a9ee675c2d8dfca6bc548098e1086276b}\label{serial__port_8h_a9ee675c2d8dfca6bc548098e1086276b} 
+\#define {\bfseries SP\+\_\+\+DEFAULT\+\_\+\+BIT\+\_\+\+RATE}~115200
+\begin{DoxyCompactList}\small\item\em Default configuration\+: 115200 bps. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Serial Port Register Offsets}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_a4f58719cc7f083fe709ffbbacf835bd7}\label{serial__port_8h_a4f58719cc7f083fe709ffbbacf835bd7} 
+\#define {\bfseries SP\+\_\+\+RBR}~0
+\begin{DoxyCompactList}\small\item\em Receiver Buffer Register (Read) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a385cfad55546917521c2e90bccdb651b}\label{serial__port_8h_a385cfad55546917521c2e90bccdb651b} 
+\#define {\bfseries SP\+\_\+\+THR}~0
+\begin{DoxyCompactList}\small\item\em Transmitter Holding Register (Write) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a95c5f3f730ea56782e4ea029f68a13fc}\label{serial__port_8h_a95c5f3f730ea56782e4ea029f68a13fc} 
+\#define {\bfseries SP\+\_\+\+DLL}~0
+\begin{DoxyCompactList}\small\item\em Divisor Latch LSB (DLAB=1) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_abe04df33425cb87d4b736634a2ce7ed1}\label{serial__port_8h_abe04df33425cb87d4b736634a2ce7ed1} 
+\#define {\bfseries SP\+\_\+\+DLM}~1
+\begin{DoxyCompactList}\small\item\em Divisor Latch MSB (DLAB=1) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a623d8162b2e23ef6797a41c2d8a129d1}\label{serial__port_8h_a623d8162b2e23ef6797a41c2d8a129d1} 
+\#define {\bfseries SP\+\_\+\+IER}~1
+\begin{DoxyCompactList}\small\item\em Interrupt Enable Register (DLAB=0) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_ad3ea134e935f777fdd14568b339fe2bc}\label{serial__port_8h_ad3ea134e935f777fdd14568b339fe2bc} 
+\#define {\bfseries SP\+\_\+\+IIR}~2
+\begin{DoxyCompactList}\small\item\em Interrupt Identification Register (Read) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a31bbdcb4577d5e6dde9e54c53d2666da}\label{serial__port_8h_a31bbdcb4577d5e6dde9e54c53d2666da} 
+\#define {\bfseries SP\+\_\+\+FCR}~2
+\begin{DoxyCompactList}\small\item\em FIFO Control Register (Write) \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_ab707060e7691d676d89734ed6a4fd43e}\label{serial__port_8h_ab707060e7691d676d89734ed6a4fd43e} 
+\#define {\bfseries SP\+\_\+\+LCR}~3
+\begin{DoxyCompactList}\small\item\em Line Control Register. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a7e9cf374093346964c1bb69bcca618c4}\label{serial__port_8h_a7e9cf374093346964c1bb69bcca618c4} 
+\#define {\bfseries SP\+\_\+\+LSR}~5
+\begin{DoxyCompactList}\small\item\em Line Status Register. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ LCR (Line Control Register) Bits}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_a1de1d2d498259e326803cc13dbee1f40}\label{serial__port_8h_a1de1d2d498259e326803cc13dbee1f40} 
+\#define {\bfseries LCR\+\_\+\+WORD\+\_\+\+LEN\+\_\+5}~0x00
+\begin{DoxyCompactList}\small\item\em 5 bits per word \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_ad85b9402796d48cf21be5864283242b2}\label{serial__port_8h_ad85b9402796d48cf21be5864283242b2} 
+\#define {\bfseries LCR\+\_\+\+WORD\+\_\+\+LEN\+\_\+6}~BIT(0)
+\begin{DoxyCompactList}\small\item\em 6 bits per word \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a6ab39df556992553362199d91be774f9}\label{serial__port_8h_a6ab39df556992553362199d91be774f9} 
+\#define {\bfseries LCR\+\_\+\+WORD\+\_\+\+LEN\+\_\+7}~BIT(1)
+\begin{DoxyCompactList}\small\item\em 7 bits per word \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_ac0896532e08bb4bf3a337ce9610cf01f}\label{serial__port_8h_ac0896532e08bb4bf3a337ce9610cf01f} 
+\#define {\bfseries LCR\+\_\+\+WORD\+\_\+\+LEN\+\_\+8}~(BIT(0) \texorpdfstring{$\vert$}{|} BIT(1))
+\begin{DoxyCompactList}\small\item\em 8 bits per word \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a8e2462227e8b601fb766463a1d1235f0}\label{serial__port_8h_a8e2462227e8b601fb766463a1d1235f0} 
+\#define {\bfseries LCR\+\_\+\+STOP\+\_\+2}~BIT(2)
+\begin{DoxyCompactList}\small\item\em 2 stop bits \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_acda2ab112fb4dbffec4246609d3c1345}\label{serial__port_8h_acda2ab112fb4dbffec4246609d3c1345} 
+\#define {\bfseries LCR\+\_\+\+PARITY\+\_\+\+EVEN}~(BIT(3) \texorpdfstring{$\vert$}{|} BIT(4))
+\begin{DoxyCompactList}\small\item\em Even parity. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a1cf80a668c79b3081803063178f40920}\label{serial__port_8h_a1cf80a668c79b3081803063178f40920} 
+\#define {\bfseries LCR\+\_\+\+DLAB}~BIT(7)
+\begin{DoxyCompactList}\small\item\em Divisor Latch Access Bit. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ IER (Interrupt Enable Register) Bits}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_af4c434e93098b28463e0ddea1a3cd3da}\label{serial__port_8h_af4c434e93098b28463e0ddea1a3cd3da} 
+\#define {\bfseries IER\+\_\+\+ENREC\+\_\+\+INT}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Enable Received Data Available Interrupt. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a085adda84cb7c31acc160ae98d506cfd}\label{serial__port_8h_a085adda84cb7c31acc160ae98d506cfd} 
+\#define {\bfseries IER\+\_\+\+ENTX\+\_\+\+INT}~BIT(1)
+\begin{DoxyCompactList}\small\item\em Enable Transmitter Holding Register Empty Interrupt. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a380a619f4d56fd2021c2d219feab0886}\label{serial__port_8h_a380a619f4d56fd2021c2d219feab0886} 
+\#define {\bfseries IER\+\_\+\+CLEAR\+\_\+\+INT\+\_\+\+MASK}~0x\+F8
+\begin{DoxyCompactList}\small\item\em Mask to clear basic interrupts. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ FCR (FIFO Control Register) Bit}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_af933c17e661d3e696f96887cfc44d266}\label{serial__port_8h_af933c17e661d3e696f96887cfc44d266} 
+\#define {\bfseries FCR\+\_\+\+EN\+\_\+1}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Enable both FIFOs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ LSR (Line Status Register) Bits}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_ae6e9a941061832e3150804bf169a2e97}\label{serial__port_8h_ae6e9a941061832e3150804bf169a2e97} 
+\#define {\bfseries LSR\+\_\+\+DATA\+\_\+\+READY}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Receiver Data Ready. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a61cd930c5ca30f3699a337c3499dd7c3}\label{serial__port_8h_a61cd930c5ca30f3699a337c3499dd7c3} 
+\#define {\bfseries LSR\+\_\+\+THR}~BIT(5)
+\begin{DoxyCompactList}\small\item\em Transmitter Holding Register Empty. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ IIR (Interrupt Identification Register) Bits}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_ae533f552f75a39ccc5c5fef2ad29b812}\label{serial__port_8h_ae533f552f75a39ccc5c5fef2ad29b812} 
+\#define {\bfseries IIR\+\_\+\+INT\+\_\+\+NOT\+\_\+\+PENDING}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Interrupt Not Pending Flag. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a51954383a3f34474f971298b3910df3a}\label{serial__port_8h_a51954383a3f34474f971298b3910df3a} 
+\#define {\bfseries IIR\+\_\+\+INT\+\_\+\+ID\+\_\+\+MASK}~(BIT(1) \texorpdfstring{$\vert$}{|} BIT(2) \texorpdfstring{$\vert$}{|} BIT(3))
+\begin{DoxyCompactList}\small\item\em Mask to identify interrupt origin. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_abcfe97012a0494ba6a4615f9ad73e7e0}\label{serial__port_8h_abcfe97012a0494ba6a4615f9ad73e7e0} 
+\#define {\bfseries IIR\+\_\+\+INT\+\_\+\+THR\+\_\+\+EMPTY}~BIT(1)
+\begin{DoxyCompactList}\small\item\em THR Empty Interrupt. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a0ba16474e38cc20cd48afc6d025f3328}\label{serial__port_8h_a0ba16474e38cc20cd48afc6d025f3328} 
+\#define {\bfseries IIR\+\_\+\+INT\+\_\+\+RECEIVED\+\_\+\+DATA}~BIT(2)
+\begin{DoxyCompactList}\small\item\em Received Data Available Interrupt. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\begin{Indent}\textbf{ Application Communication Protocol Opcodes}\par
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{serial__port_8h_aae61ee10df295b9541d243e1da570ddb}\label{serial__port_8h_aae61ee10df295b9541d243e1da570ddb} 
+\#define {\bfseries SP\+\_\+\+SYNC\+\_\+\+BYTE}~0x\+FA
+\begin{DoxyCompactList}\small\item\em Synchronization byte to start a packet. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_ad796edc5d12d485b379899080957382e}\label{serial__port_8h_ad796edc5d12d485b379899080957382e} 
+\#define {\bfseries SP\+\_\+\+OP\+\_\+\+MOUSE\+\_\+\+MOVE}~0x01
+\begin{DoxyCompactList}\small\item\em Opcode\+: Opponent mouse moved. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a474f8b5c071530a7ba9d8b0712d88a58}\label{serial__port_8h_a474f8b5c071530a7ba9d8b0712d88a58} 
+\#define {\bfseries SP\+\_\+\+OP\+\_\+\+FIRE}~0x02
+\begin{DoxyCompactList}\small\item\em Opcode\+: Opponent fired cannon. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_af9cf007281003d08948e8b16b5372b3f}\label{serial__port_8h_af9cf007281003d08948e8b16b5372b3f} 
+\#define {\bfseries SP\+\_\+\+OP\+\_\+\+SEED}~0x03
+\begin{DoxyCompactList}\small\item\em Opcode\+: Share random seed. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_abc154f72f89cff08b6c83349bdca0f54}\label{serial__port_8h_abc154f72f89cff08b6c83349bdca0f54} 
+\#define {\bfseries SP\+\_\+\+OP\+\_\+\+READY}~0x04
+\begin{DoxyCompactList}\small\item\em Opcode\+: Opponent is ready in lobby. \end{DoxyCompactList}\item 
+\Hypertarget{serial__port_8h_a33ede9d30e4fd2d2fcbf46e919c63ead}\label{serial__port_8h_a33ede9d30e4fd2d2fcbf46e919c63ead} 
+\#define {\bfseries SP\+\_\+\+OP\+\_\+\+DISCONNECT}~0x05
+\begin{DoxyCompactList}\small\item\em Opcode\+: Opponent left the lobby/game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\end{Indent}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structSerialPortData}{Serial\+Port\+Data}} \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{serial__port_8h_a3e62c77b467fb72ed8d46572df94e405}{get\+\_\+sp\+\_\+data}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the serial port data structure (circular buffer). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{serial__port_8h_a6a0a31f255c8928aebfbc2784bc9f308}{sp\+\_\+push\+\_\+byte}} (uint8\+\_\+t byte)
+\begin{DoxyCompactList}\small\item\em Pushes a received byte into the circular buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{serial__port_8h_a7197d2f54efe2725db6b56fd747b558a}{sp\+\_\+pop\+\_\+byte}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}byte)
+\begin{DoxyCompactList}\small\item\em Pops a byte from the circular buffer. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_ac0318db7d9e722a81e6e634eef3e5d3c}{get\+\_\+lcr}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}lcr)
+\begin{DoxyCompactList}\small\item\em Reads the Line Control Register (LCR). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a0823a3923254b1fe9a9fd79de61091fe}{set\+\_\+bit\+\_\+rate}} (int bit\+\_\+rate)
+\begin{DoxyCompactList}\small\item\em Sets the bit rate (baud rate) for serial communication. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_ad5c0dfea9bea4a8b738104593356dfde}{setup\+\_\+lcr}} (int len, int stop)
+\begin{DoxyCompactList}\small\item\em Configures the Line Control Register (word length and stop bits). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a42361ffcc3d98271ab49235dc7ec0d09}{get\+\_\+ier}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}p)
+\begin{DoxyCompactList}\small\item\em Reads the Interrupt Enable Register (IER). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a63ea30cb5875fd734b49aee68868f2c2}{ier\+\_\+enable\+\_\+receive}} ()
+\begin{DoxyCompactList}\small\item\em Enables interrupts for received data available. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a9a12920f3599af907d786ddda7c42ab3}{sp\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes to serial port interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a9cd8162c57bda449d4d4953a2cc611ac}{set\+\_\+fcr}} (uint8\+\_\+t fcr)
+\begin{DoxyCompactList}\small\item\em Configures the FIFO Control Register (FCR). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_ae3f822c22beff0abb9e5ca89fa44d79c}{fifo\+\_\+en}} ()
+\begin{DoxyCompactList}\small\item\em Enables the UART FIFOs. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_adbcb3636431998b0ebeee6f9e777bb14}{get\+\_\+lsr}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}lsr)
+\begin{DoxyCompactList}\small\item\em Reads the Line Status Register (LSR). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_aec640316aa86da55584233a4a51c74a3}{send\+\_\+char}} (uint8\+\_\+t char\+\_\+send)
+\begin{DoxyCompactList}\small\item\em Sends a single byte over the serial port (polling). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_af6d63693b61b096d8a2efb5aefd8286d}{read\+\_\+char}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}char\+\_\+rec)
+\begin{DoxyCompactList}\small\item\em Reads a single byte from the serial port (polling). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_afa8147a99cb0c6dd96b3672a85fa5580}{sp\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes from serial port interrupts and disables FIFOs/interrupts. \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a7c66ea79bde8bc322a819f287b8e70cf}{ier\+\_\+enable\+\_\+transmit}} ()
+\begin{DoxyCompactList}\small\item\em Enables interrupts for transmitter holding register empty. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{serial__port_8h_af36885f3a76f83885f4562feb8d4bd74}{sp\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Serial Port Interrupt Handler (IH). \end{DoxyCompactList}\item 
+int() \mbox{\hyperlink{serial__port_8h_a807f8005a6cbad78d46c6f5fba9667ad}{setup\+\_\+sp}} ()
+\begin{DoxyCompactList}\small\item\em Fully initializes the serial port (bit rate, LCR, IER, and subscriptions). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Serial port hardware configuration, interrupts, and protocol definitions. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{serial__port_8h_ae3f822c22beff0abb9e5ca89fa44d79c}\label{serial__port_8h_ae3f822c22beff0abb9e5ca89fa44d79c} 
+\index{serial\_port.h@{serial\_port.h}!fifo\_en@{fifo\_en}}
+\index{fifo\_en@{fifo\_en}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{fifo\_en()}{fifo\_en()}}
+{\footnotesize\ttfamily int() fifo\+\_\+en (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Enables the UART FIFOs. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a42361ffcc3d98271ab49235dc7ec0d09}\label{serial__port_8h_a42361ffcc3d98271ab49235dc7ec0d09} 
+\index{serial\_port.h@{serial\_port.h}!get\_ier@{get\_ier}}
+\index{get\_ier@{get\_ier}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{get\_ier()}{get\_ier()}}
+{\footnotesize\ttfamily int() get\+\_\+ier (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{p }\end{DoxyParamCaption})}
+
+
+
+Reads the Interrupt Enable Register (IER). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Address to store the IER value. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_ac0318db7d9e722a81e6e634eef3e5d3c}\label{serial__port_8h_ac0318db7d9e722a81e6e634eef3e5d3c} 
+\index{serial\_port.h@{serial\_port.h}!get\_lcr@{get\_lcr}}
+\index{get\_lcr@{get\_lcr}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{get\_lcr()}{get\_lcr()}}
+{\footnotesize\ttfamily int() get\+\_\+lcr (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{lcr }\end{DoxyParamCaption})}
+
+
+
+Reads the Line Control Register (LCR). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lcr} & Address to store the LCR value. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_adbcb3636431998b0ebeee6f9e777bb14}\label{serial__port_8h_adbcb3636431998b0ebeee6f9e777bb14} 
+\index{serial\_port.h@{serial\_port.h}!get\_lsr@{get\_lsr}}
+\index{get\_lsr@{get\_lsr}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{get\_lsr()}{get\_lsr()}}
+{\footnotesize\ttfamily int() get\+\_\+lsr (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{lsr }\end{DoxyParamCaption})}
+
+
+
+Reads the Line Status Register (LSR). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lsr} & Address to store the LSR value. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a3e62c77b467fb72ed8d46572df94e405}\label{serial__port_8h_a3e62c77b467fb72ed8d46572df94e405} 
+\index{serial\_port.h@{serial\_port.h}!get\_sp\_data@{get\_sp\_data}}
+\index{get\_sp\_data@{get\_sp\_data}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{get\_sp\_data()}{get\_sp\_data()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structSerialPortData}{Serial\+Port\+Data}} \texorpdfstring{$\ast$}{*}() get\+\_\+sp\+\_\+data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Retrieves the serial port data structure (circular buffer). 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structSerialPortData}{Serial\+Port\+Data} structure. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a63ea30cb5875fd734b49aee68868f2c2}\label{serial__port_8h_a63ea30cb5875fd734b49aee68868f2c2} 
+\index{serial\_port.h@{serial\_port.h}!ier\_enable\_receive@{ier\_enable\_receive}}
+\index{ier\_enable\_receive@{ier\_enable\_receive}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{ier\_enable\_receive()}{ier\_enable\_receive()}}
+{\footnotesize\ttfamily int() ier\+\_\+enable\+\_\+receive (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Enables interrupts for received data available. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a7c66ea79bde8bc322a819f287b8e70cf}\label{serial__port_8h_a7c66ea79bde8bc322a819f287b8e70cf} 
+\index{serial\_port.h@{serial\_port.h}!ier\_enable\_transmit@{ier\_enable\_transmit}}
+\index{ier\_enable\_transmit@{ier\_enable\_transmit}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{ier\_enable\_transmit()}{ier\_enable\_transmit()}}
+{\footnotesize\ttfamily int() ier\+\_\+enable\+\_\+transmit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Enables interrupts for transmitter holding register empty. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_af6d63693b61b096d8a2efb5aefd8286d}\label{serial__port_8h_af6d63693b61b096d8a2efb5aefd8286d} 
+\index{serial\_port.h@{serial\_port.h}!read\_char@{read\_char}}
+\index{read\_char@{read\_char}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{read\_char()}{read\_char()}}
+{\footnotesize\ttfamily int() read\+\_\+char (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{char\+\_\+rec }\end{DoxyParamCaption})}
+
+
+
+Reads a single byte from the serial port (polling). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em char\+\_\+rec} & Address to store the received byte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, 1 if no data is available. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_aec640316aa86da55584233a4a51c74a3}\label{serial__port_8h_aec640316aa86da55584233a4a51c74a3} 
+\index{serial\_port.h@{serial\_port.h}!send\_char@{send\_char}}
+\index{send\_char@{send\_char}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{send\_char()}{send\_char()}}
+{\footnotesize\ttfamily int() send\+\_\+char (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{char\+\_\+send }\end{DoxyParamCaption})}
+
+
+
+Sends a single byte over the serial port (polling). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em char\+\_\+send} & The byte to transmit. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a0823a3923254b1fe9a9fd79de61091fe}\label{serial__port_8h_a0823a3923254b1fe9a9fd79de61091fe} 
+\index{serial\_port.h@{serial\_port.h}!set\_bit\_rate@{set\_bit\_rate}}
+\index{set\_bit\_rate@{set\_bit\_rate}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{set\_bit\_rate()}{set\_bit\_rate()}}
+{\footnotesize\ttfamily int() set\+\_\+bit\+\_\+rate (\begin{DoxyParamCaption}\item[{int}]{bit\+\_\+rate }\end{DoxyParamCaption})}
+
+
+
+Sets the bit rate (baud rate) for serial communication. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+rate} & The target bit rate (e.\+g., 115200). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a9cd8162c57bda449d4d4953a2cc611ac}\label{serial__port_8h_a9cd8162c57bda449d4d4953a2cc611ac} 
+\index{serial\_port.h@{serial\_port.h}!set\_fcr@{set\_fcr}}
+\index{set\_fcr@{set\_fcr}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{set\_fcr()}{set\_fcr()}}
+{\footnotesize\ttfamily int() set\+\_\+fcr (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{fcr }\end{DoxyParamCaption})}
+
+
+
+Configures the FIFO Control Register (FCR). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fcr} & The configuration value to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_ad5c0dfea9bea4a8b738104593356dfde}\label{serial__port_8h_ad5c0dfea9bea4a8b738104593356dfde} 
+\index{serial\_port.h@{serial\_port.h}!setup\_lcr@{setup\_lcr}}
+\index{setup\_lcr@{setup\_lcr}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{setup\_lcr()}{setup\_lcr()}}
+{\footnotesize\ttfamily int() setup\+\_\+lcr (\begin{DoxyParamCaption}\item[{int}]{len,  }\item[{int}]{stop }\end{DoxyParamCaption})}
+
+
+
+Configures the Line Control Register (word length and stop bits). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em len} & Bits per word (5 to 8). \\
+\hline
+{\em stop} & Number of stop bits (1 or 2). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a807f8005a6cbad78d46c6f5fba9667ad}\label{serial__port_8h_a807f8005a6cbad78d46c6f5fba9667ad} 
+\index{serial\_port.h@{serial\_port.h}!setup\_sp@{setup\_sp}}
+\index{setup\_sp@{setup\_sp}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{setup\_sp()}{setup\_sp()}}
+{\footnotesize\ttfamily int() setup\+\_\+sp (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Fully initializes the serial port (bit rate, LCR, IER, and subscriptions). 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_af36885f3a76f83885f4562feb8d4bd74}\label{serial__port_8h_af36885f3a76f83885f4562feb8d4bd74} 
+\index{serial\_port.h@{serial\_port.h}!sp\_ih@{sp\_ih}}
+\index{sp\_ih@{sp\_ih}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{sp\_ih()}{sp\_ih()}}
+{\footnotesize\ttfamily void() sp\+\_\+ih (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Serial Port Interrupt Handler (IH). 
+
+
+\begin{DoxyItemize}
+\item Reads all available bytes from the Receiver Buffer and pushes them to the circular buffer. 
+\end{DoxyItemize}\Hypertarget{serial__port_8h_a7197d2f54efe2725db6b56fd747b558a}\label{serial__port_8h_a7197d2f54efe2725db6b56fd747b558a} 
+\index{serial\_port.h@{serial\_port.h}!sp\_pop\_byte@{sp\_pop\_byte}}
+\index{sp\_pop\_byte@{sp\_pop\_byte}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{sp\_pop\_byte()}{sp\_pop\_byte()}}
+{\footnotesize\ttfamily int sp\+\_\+pop\+\_\+byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{byte }\end{DoxyParamCaption})}
+
+
+
+Pops a byte from the circular buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em byte} & Address to store the popped byte. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, 1 if the buffer is empty. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_a6a0a31f255c8928aebfbc2784bc9f308}\label{serial__port_8h_a6a0a31f255c8928aebfbc2784bc9f308} 
+\index{serial\_port.h@{serial\_port.h}!sp\_push\_byte@{sp\_push\_byte}}
+\index{sp\_push\_byte@{sp\_push\_byte}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{sp\_push\_byte()}{sp\_push\_byte()}}
+{\footnotesize\ttfamily void sp\+\_\+push\+\_\+byte (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{byte }\end{DoxyParamCaption})}
+
+
+
+Pushes a received byte into the circular buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em byte} & The byte to be inserted. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{serial__port_8h_a9a12920f3599af907d786ddda7c42ab3}\label{serial__port_8h_a9a12920f3599af907d786ddda7c42ab3} 
+\index{serial\_port.h@{serial\_port.h}!sp\_subscribe\_int@{sp\_subscribe\_int}}
+\index{sp\_subscribe\_int@{sp\_subscribe\_int}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{sp\_subscribe\_int()}{sp\_subscribe\_int()}}
+{\footnotesize\ttfamily int() sp\+\_\+subscribe\+\_\+int (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no }\end{DoxyParamCaption})}
+
+
+
+Subscribes to serial port interrupts. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Address to store the assigned IRQ bit mask. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{serial__port_8h_afa8147a99cb0c6dd96b3672a85fa5580}\label{serial__port_8h_afa8147a99cb0c6dd96b3672a85fa5580} 
+\index{serial\_port.h@{serial\_port.h}!sp\_unsubscribe\_int@{sp\_unsubscribe\_int}}
+\index{sp\_unsubscribe\_int@{sp\_unsubscribe\_int}!serial\_port.h@{serial\_port.h}}
+\doxysubsubsection{\texorpdfstring{sp\_unsubscribe\_int()}{sp\_unsubscribe\_int()}}
+{\footnotesize\ttfamily int() sp\+\_\+unsubscribe\+\_\+int (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Unsubscribes from serial port interrupts and disables FIFOs/interrupts. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}

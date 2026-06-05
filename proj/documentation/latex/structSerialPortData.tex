@@ -1,0 +1,34 @@
+\doxysection{Serial\+Port\+Data Struct Reference}
+\hypertarget{structSerialPortData}{}\label{structSerialPortData}\index{SerialPortData@{SerialPortData}}
+
+
+Struct representing the circular buffer and hook ID for the serial port.  
+
+
+
+
+{\ttfamily \#include $<$serial\+\_\+port.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structSerialPortData_aca945dd047871708e54e078b2ecf8eee}\label{structSerialPortData_aca945dd047871708e54e078b2ecf8eee} 
+int {\bfseries hook\+\_\+id}
+\begin{DoxyCompactList}\small\item\em IRQ hook ID for sys\+\_\+irqsetpolicy. \end{DoxyCompactList}\item 
+\Hypertarget{structSerialPortData_a43f3e4bf06142aa6ffb1dc53d77b9886}\label{structSerialPortData_a43f3e4bf06142aa6ffb1dc53d77b9886} 
+uint8\+\_\+t {\bfseries buffer} \mbox{[}\mbox{\hyperlink{serial__port_8h_a81a65bafa98061425f3cf0b9313ae867}{SP\+\_\+\+BUF\+\_\+\+SIZE}}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Circular buffer for incoming bytes. \end{DoxyCompactList}\item 
+\Hypertarget{structSerialPortData_a78dcaf51f5b73cc899e1e828b0de22ab}\label{structSerialPortData_a78dcaf51f5b73cc899e1e828b0de22ab} 
+int {\bfseries head}
+\begin{DoxyCompactList}\small\item\em Index to read the next byte from. \end{DoxyCompactList}\item 
+\Hypertarget{structSerialPortData_af1937eff4dedc50cc90b8ae30fd13914}\label{structSerialPortData_af1937eff4dedc50cc90b8ae30fd13914} 
+int {\bfseries tail}
+\begin{DoxyCompactList}\small\item\em Index to write the next byte to. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Struct representing the circular buffer and hook ID for the serial port. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/serial\+\_\+port/\mbox{\hyperlink{serial__port_8h}{serial\+\_\+port.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,38 @@
+\doxysection{level.\+h}
+\hypertarget{level_8h_source}{}\label{level_8h_source}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/level.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/level.h}}
+\mbox{\hyperlink{level_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_LEVEL\_H\_}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ \_LCOM\_LEVEL\_H\_}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}graphics.h"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ LEVEL\_HOME\ =\ 0}
+\DoxyCodeLine{00017\ \}\ \mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{LevelOption}};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{LevelOption}}\ \mbox{\hyperlink{structLevelState_a4fab854da04f74af33eacc0db1be079a}{selected}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_ae9cafe8c53afbad09fd43193332c24ea}{time\_left}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_a940d183a1e4b92a9289e306428aecc3a}{score}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_a5920dc914ae9422587d120391150ca06}{score\_opp}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structLevelState_a942eeceb450ecba2ade7d2e704dd65e8}{cannon\_angle}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structLevelState_ab5e94810e5a784a7fb9f8e14a98f68de}{cannon\_angle\_opp}};\ \ \ \ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_aea1e42c5ed8f9ff597fbacd8aac1ed96}{is\_multiplayer}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_a1adfa9ccbc1f9395441ee7e37efe0da0}{player\_id}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structLevelState_a2a49f2d561858c2a5d1cc7c72e7ba629}{level}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00032\ \}\ \mbox{\hyperlink{structLevelState}{LevelState}};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \mbox{\hyperlink{structLevelState}{LevelState}}*\ (\mbox{\hyperlink{level_8h_ab6a443b9e92c41ff6061601195e59d45}{get\_level\_state}})();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00044\ \mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{LevelOption}}\ (\mbox{\hyperlink{level_8h_ac0b06a37a14c691397765eadb1757927}{level\_get\_selected}})();}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00050\ int\ (\mbox{\hyperlink{level_8h_a4294ec67a30886e16c6c49d773ff8f1a}{get\_level\_time}})();}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00058\ void\ (\mbox{\hyperlink{level_8h_a0c3e212450db20abeb381546dde02348}{draw\_level}})(\mbox{\hyperlink{level_8h_ab381c6f272e8491dd4484106aa48cee7}{LevelOption}}\ selected,\ \textcolor{keywordtype}{int}\ mouse\_x,\ \textcolor{keywordtype}{int}\ mouse\_y);}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_LEVEL\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

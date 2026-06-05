@@ -1,0 +1,49 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/controller/menu\+\_\+controller.h File Reference}
+\hypertarget{menu__controller_8h}{}\label{menu__controller_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/controller/menu\_controller.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/controller/menu\_controller.h}}
+
+
+Logic and controller for the main menu.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}model/menu.\+h"{}}\newline
+Include dependency graph for menu\+\_\+controller.\+h\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{menu__controller_8h_a322609c42a11eed0bb5bfb14e11999f3}\label{menu__controller_8h_a322609c42a11eed0bb5bfb14e11999f3} 
+void() {\bfseries menu\+\_\+move\+\_\+up} ()
+\begin{DoxyCompactList}\small\item\em Moves the menu selection upwards. \end{DoxyCompactList}\item 
+\Hypertarget{menu__controller_8h_a46739b9d0052cd259e3b02a82f53e045}\label{menu__controller_8h_a46739b9d0052cd259e3b02a82f53e045} 
+void() {\bfseries menu\+\_\+move\+\_\+down} ()
+\begin{DoxyCompactList}\small\item\em Moves the menu selection downwards. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{menu__controller_8h_ada2f82ca46d8181c4f5f3dee525609ae}{menu\+\_\+select\+\_\+option}} (void \texorpdfstring{$\ast$}{*}gs)
+\begin{DoxyCompactList}\small\item\em Executes the action corresponding to the currently selected menu option. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Logic and controller for the main menu. 
+
+
+\begin{DoxyItemize}
+\item Handles keyboard navigation and option selection in the menus. 
+\end{DoxyItemize}
+
+\doxysubsection{Function Documentation}
+\Hypertarget{menu__controller_8h_ada2f82ca46d8181c4f5f3dee525609ae}\label{menu__controller_8h_ada2f82ca46d8181c4f5f3dee525609ae} 
+\index{menu\_controller.h@{menu\_controller.h}!menu\_select\_option@{menu\_select\_option}}
+\index{menu\_select\_option@{menu\_select\_option}!menu\_controller.h@{menu\_controller.h}}
+\doxysubsubsection{\texorpdfstring{menu\_select\_option()}{menu\_select\_option()}}
+{\footnotesize\ttfamily void() menu\+\_\+select\+\_\+option (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{gs }\end{DoxyParamCaption})}
+
+
+
+Executes the action corresponding to the currently selected menu option. 
+
+\texorpdfstring{$\ast$}{*}
+\begin{DoxyParams}{Parameters}
+{\em gs} & Pointer to the main \doxylink{structGameState}{Game\+State}, allowing state transitions. \\
+\hline
+\end{DoxyParams}

@@ -1,0 +1,196 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/target.h File Reference}
+\hypertarget{target_8h}{}\label{target_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/target.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/target.h}}
+
+
+Definition and management of game targets (enemies/objects).  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+Include dependency graph for target.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTarget}{Target}}
+\begin{DoxyCompactList}\small\item\em Struct representing a game target entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{target_8h_aae7395f0c11ca29f2ccfa1579ae2bf06}\label{target_8h_aae7395f0c11ca29f2ccfa1579ae2bf06} 
+\#define {\bfseries MAX\+\_\+\+TARGETS}~10
+\begin{DoxyCompactList}\small\item\em Maximum number of targets allowed simultaneously on screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668f}{Target\+Type}} \{ \mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668faae2b8c72ff1fb144c5cdaea5793ef4a4}{TARGET\+\_\+\+NORMAL}}
+, \mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668fa9696b5da45bb939cfe5a9e18330d62fe}{TARGET\+\_\+\+WALKER}}
+, \mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668fa815fcb001f27e1b4c1e14bb35b38ed50}{TARGET\+\_\+\+HEAVY}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerates the different types of targets available in the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structTarget}{Target}} \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{target_8h_acb639ab24c92264f5df4067b30a04ea4}{get\+\_\+targets}} ()
+\begin{DoxyCompactList}\small\item\em Gets the global array of targets. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{target_8h_ae4b0aebed492636accb041d664ea2ff0}{set\+\_\+target\+\_\+spawn\+\_\+time}} (double seconds)
+\begin{DoxyCompactList}\small\item\em Sets the global spawn interval for targets. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{target_8h_a5c8f923f6817bcdfdfa23600b70fab85}{set\+\_\+target\+\_\+dispawn\+\_\+time}} (double seconds)
+\begin{DoxyCompactList}\small\item\em Sets the global despawn time (lifespan) for targets. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{target_8h_a767d9fcb62e90058760a2d021588fb98}{set\+\_\+target\+\_\+speed}} (double speed)
+\begin{DoxyCompactList}\small\item\em Sets the global baseline speed for targets. \end{DoxyCompactList}\item 
+double() \mbox{\hyperlink{target_8h_a872cbda72ee169bf11f5415602691cd0}{get\+\_\+target\+\_\+spawn\+\_\+time}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current spawn interval for targets. \end{DoxyCompactList}\item 
+double() \mbox{\hyperlink{target_8h_a6c9b35054e319f59609ac00ea3b60552}{get\+\_\+target\+\_\+dispawn\+\_\+time}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current despawn time (lifespan) for targets. \end{DoxyCompactList}\item 
+double() \mbox{\hyperlink{target_8h_a361f7fbea520b6deb8d19ba8e473b20b}{get\+\_\+target\+\_\+speed}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current baseline speed for targets. \end{DoxyCompactList}\item 
+void() \mbox{\hyperlink{target_8h_aec21a333de72fc7ce66a5a79041c0757}{draw\+\_\+targets}} ()
+\begin{DoxyCompactList}\small\item\em Draws all currently active targets on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definition and management of game targets (enemies/objects). 
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{target_8h_a0d59972970c855496cb4c877501e668f}\label{target_8h_a0d59972970c855496cb4c877501e668f} 
+\index{target.h@{target.h}!TargetType@{TargetType}}
+\index{TargetType@{TargetType}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{TargetType}{TargetType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668f}{Target\+Type}}}
+
+
+
+Enumerates the different types of targets available in the game. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TARGET\_NORMAL@{TARGET\_NORMAL}!target.h@{target.h}}\index{target.h@{target.h}!TARGET\_NORMAL@{TARGET\_NORMAL}}}\Hypertarget{target_8h_a0d59972970c855496cb4c877501e668faae2b8c72ff1fb144c5cdaea5793ef4a4}\label{target_8h_a0d59972970c855496cb4c877501e668faae2b8c72ff1fb144c5cdaea5793ef4a4} 
+TARGET\+\_\+\+NORMAL&A normal asteroid target (1 HP, normal speed) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TARGET\_WALKER@{TARGET\_WALKER}!target.h@{target.h}}\index{target.h@{target.h}!TARGET\_WALKER@{TARGET\_WALKER}}}\Hypertarget{target_8h_a0d59972970c855496cb4c877501e668fa9696b5da45bb939cfe5a9e18330d62fe}\label{target_8h_a0d59972970c855496cb4c877501e668fa9696b5da45bb939cfe5a9e18330d62fe} 
+TARGET\+\_\+\+WALKER&A fast laser/walker target (1 HP, fast horizontal movement) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TARGET\_HEAVY@{TARGET\_HEAVY}!target.h@{target.h}}\index{target.h@{target.h}!TARGET\_HEAVY@{TARGET\_HEAVY}}}\Hypertarget{target_8h_a0d59972970c855496cb4c877501e668fa815fcb001f27e1b4c1e14bb35b38ed50}\label{target_8h_a0d59972970c855496cb4c877501e668fa815fcb001f27e1b4c1e14bb35b38ed50} 
+TARGET\+\_\+\+HEAVY&A heavy moon target (3 HP, slow movement, yields more points) \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{target_8h_aec21a333de72fc7ce66a5a79041c0757}\label{target_8h_aec21a333de72fc7ce66a5a79041c0757} 
+\index{target.h@{target.h}!draw\_targets@{draw\_targets}}
+\index{draw\_targets@{draw\_targets}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{draw\_targets()}{draw\_targets()}}
+{\footnotesize\ttfamily void() draw\+\_\+targets (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Draws all currently active targets on the screen. 
+
+
+\begin{DoxyItemize}
+\item Handles drawing healthy states, damage flashes, and explosion animations. 
+\end{DoxyItemize}\Hypertarget{target_8h_a6c9b35054e319f59609ac00ea3b60552}\label{target_8h_a6c9b35054e319f59609ac00ea3b60552} 
+\index{target.h@{target.h}!get\_target\_dispawn\_time@{get\_target\_dispawn\_time}}
+\index{get\_target\_dispawn\_time@{get\_target\_dispawn\_time}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{get\_target\_dispawn\_time()}{get\_target\_dispawn\_time()}}
+{\footnotesize\ttfamily double() get\+\_\+target\+\_\+dispawn\+\_\+time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the current despawn time (lifespan) for targets. 
+
+\begin{DoxyReturn}{Returns}
+The despawn time in seconds. 
+\end{DoxyReturn}
+\Hypertarget{target_8h_a872cbda72ee169bf11f5415602691cd0}\label{target_8h_a872cbda72ee169bf11f5415602691cd0} 
+\index{target.h@{target.h}!get\_target\_spawn\_time@{get\_target\_spawn\_time}}
+\index{get\_target\_spawn\_time@{get\_target\_spawn\_time}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{get\_target\_spawn\_time()}{get\_target\_spawn\_time()}}
+{\footnotesize\ttfamily double() get\+\_\+target\+\_\+spawn\+\_\+time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the current spawn interval for targets. 
+
+\begin{DoxyReturn}{Returns}
+The spawn interval in seconds. 
+\end{DoxyReturn}
+\Hypertarget{target_8h_a361f7fbea520b6deb8d19ba8e473b20b}\label{target_8h_a361f7fbea520b6deb8d19ba8e473b20b} 
+\index{target.h@{target.h}!get\_target\_speed@{get\_target\_speed}}
+\index{get\_target\_speed@{get\_target\_speed}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{get\_target\_speed()}{get\_target\_speed()}}
+{\footnotesize\ttfamily double() get\+\_\+target\+\_\+speed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the current baseline speed for targets. 
+
+\begin{DoxyReturn}{Returns}
+The baseline speed multiplier. 
+\end{DoxyReturn}
+\Hypertarget{target_8h_acb639ab24c92264f5df4067b30a04ea4}\label{target_8h_acb639ab24c92264f5df4067b30a04ea4} 
+\index{target.h@{target.h}!get\_targets@{get\_targets}}
+\index{get\_targets@{get\_targets}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{get\_targets()}{get\_targets()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTarget}{Target}} \texorpdfstring{$\ast$}{*}() get\+\_\+targets (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the global array of targets. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the target array. 
+\end{DoxyReturn}
+\Hypertarget{target_8h_a5c8f923f6817bcdfdfa23600b70fab85}\label{target_8h_a5c8f923f6817bcdfdfa23600b70fab85} 
+\index{target.h@{target.h}!set\_target\_dispawn\_time@{set\_target\_dispawn\_time}}
+\index{set\_target\_dispawn\_time@{set\_target\_dispawn\_time}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{set\_target\_dispawn\_time()}{set\_target\_dispawn\_time()}}
+{\footnotesize\ttfamily void() set\+\_\+target\+\_\+dispawn\+\_\+time (\begin{DoxyParamCaption}\item[{double}]{seconds }\end{DoxyParamCaption})}
+
+
+
+Sets the global despawn time (lifespan) for targets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seconds} & The new despawn time in seconds. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{target_8h_ae4b0aebed492636accb041d664ea2ff0}\label{target_8h_ae4b0aebed492636accb041d664ea2ff0} 
+\index{target.h@{target.h}!set\_target\_spawn\_time@{set\_target\_spawn\_time}}
+\index{set\_target\_spawn\_time@{set\_target\_spawn\_time}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{set\_target\_spawn\_time()}{set\_target\_spawn\_time()}}
+{\footnotesize\ttfamily void() set\+\_\+target\+\_\+spawn\+\_\+time (\begin{DoxyParamCaption}\item[{double}]{seconds }\end{DoxyParamCaption})}
+
+
+
+Sets the global spawn interval for targets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seconds} & The new spawn interval in seconds. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{target_8h_a767d9fcb62e90058760a2d021588fb98}\label{target_8h_a767d9fcb62e90058760a2d021588fb98} 
+\index{target.h@{target.h}!set\_target\_speed@{set\_target\_speed}}
+\index{set\_target\_speed@{set\_target\_speed}!target.h@{target.h}}
+\doxysubsubsection{\texorpdfstring{set\_target\_speed()}{set\_target\_speed()}}
+{\footnotesize\ttfamily void() set\+\_\+target\+\_\+speed (\begin{DoxyParamCaption}\item[{double}]{speed }\end{DoxyParamCaption})}
+
+
+
+Sets the global baseline speed for targets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em speed} & The new speed multiplier. \\
+\hline
+\end{DoxyParams}

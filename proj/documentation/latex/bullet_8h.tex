@@ -1,0 +1,53 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/bullet.h File Reference}
+\hypertarget{bullet_8h}{}\label{bullet_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/bullet.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/bullet.h}}
+
+
+Definition and management of bullets.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+Include dependency graph for bullet.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structBullet}{Bullet}}
+\begin{DoxyCompactList}\small\item\em Struct representing a bullet entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{bullet_8h_a4331843c2698da5ccb18562eb1485681}\label{bullet_8h_a4331843c2698da5ccb18562eb1485681} 
+\#define {\bfseries MAX\+\_\+\+BULLETS}~5
+\begin{DoxyCompactList}\small\item\em Maximum number of bullets allowed simultaneously. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structBullet}{Bullet}} \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{bullet_8h_a92fa57406c1cb3859ab825d3b5b582ea}{get\+\_\+bullets}} ()
+\begin{DoxyCompactList}\small\item\em Gets the array of bullets. \end{DoxyCompactList}\item 
+\Hypertarget{bullet_8h_a284ddfc73c5ee0be160e0bb766d231e4}\label{bullet_8h_a284ddfc73c5ee0be160e0bb766d231e4} 
+void() {\bfseries draw\+\_\+bullets} ()
+\begin{DoxyCompactList}\small\item\em Draws all active bullets on the screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Definition and management of bullets. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{bullet_8h_a92fa57406c1cb3859ab825d3b5b582ea}\label{bullet_8h_a92fa57406c1cb3859ab825d3b5b582ea} 
+\index{bullet.h@{bullet.h}!get\_bullets@{get\_bullets}}
+\index{get\_bullets@{get\_bullets}!bullet.h@{bullet.h}}
+\doxysubsubsection{\texorpdfstring{get\_bullets()}{get\_bullets()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structBullet}{Bullet}} \texorpdfstring{$\ast$}{*}() get\+\_\+bullets (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the array of bullets. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the bullet array. 
+\end{DoxyReturn}

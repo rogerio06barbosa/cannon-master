@@ -1,0 +1,89 @@
+\doxysection{/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/menu.h File Reference}
+\hypertarget{menu_8h}{}\label{menu_8h}\index{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/menu.h@{/mnt/c/Users/roger/Desktop/FEUP/LCOM/MINIX-\/LCOM/shared/grupo\_2leic10\_4/proj/code/include/model/menu.h}}
+
+
+Menu state and drawing logic.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}graphics.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+Include dependency graph for menu.\+h\+:
+% FIG 0
+This graph shows which files directly or indirectly include this file\+:
+% FIG 1
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structMenuState}{Menu\+State}}
+\begin{DoxyCompactList}\small\item\em Struct representing the state of the menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{menu_8h_a5be5e47a3042bc91460d05e47f32120d}\label{menu_8h_a5be5e47a3042bc91460d05e47f32120d} 
+enum \mbox{\hyperlink{menu_8h_a5be5e47a3042bc91460d05e47f32120d}{Menu\+Option}} \{ {\bfseries MENU\+\_\+\+START} = 0
+, {\bfseries MENU\+\_\+\+CONTROLS}
+, {\bfseries MENU\+\_\+\+EXIT}
+ \}
+\begin{DoxyCompactList}\small\item\em Options for the main menu. \end{DoxyCompactList}\item 
+\Hypertarget{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5}\label{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5} 
+enum \mbox{\hyperlink{menu_8h_a6ce32f40f2d800e195e68efa7d88d1d5}{Sub\+Menu}} \{ \newline
+{\bfseries SUBMENU\+\_\+\+MAIN}
+, {\bfseries SUBMENU\+\_\+\+CONTROLS}
+, {\bfseries SUBMENU\+\_\+\+PLAY}
+, {\bfseries SUBMENU\+\_\+\+SOLO}
+, \newline
+{\bfseries SUBMENU\+\_\+\+WAIT\+\_\+\+OPPONENT}
+ \}
+\begin{DoxyCompactList}\small\item\em Identifiers for the various sub-\/menus. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structMenuState}{Menu\+State}} \texorpdfstring{$\ast$}{*}() \mbox{\hyperlink{menu_8h_afbb157f01be0445dc973aac14da14289}{get\+\_\+menu\+\_\+state}} ()
+\begin{DoxyCompactList}\small\item\em Gets the global menu state. \end{DoxyCompactList}\item 
+\Hypertarget{menu_8h_a8b6c981db3aad686de04545c1e87f33c}\label{menu_8h_a8b6c981db3aad686de04545c1e87f33c} 
+void {\bfseries draw\+\_\+menu} ()
+\begin{DoxyCompactList}\small\item\em Draws the current menu to the double buffer. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{menu_8h_af322f11beb6488315e957d5c9314a7dd}{draw\+\_\+menu\+\_\+option}} (const char \texorpdfstring{$\ast$}{*}text, uint16\+\_\+t y, bool selected)
+\begin{DoxyCompactList}\small\item\em Draws a specific menu option, handling highlighting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Menu state and drawing logic. 
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{menu_8h_af322f11beb6488315e957d5c9314a7dd}\label{menu_8h_af322f11beb6488315e957d5c9314a7dd} 
+\index{menu.h@{menu.h}!draw\_menu\_option@{draw\_menu\_option}}
+\index{draw\_menu\_option@{draw\_menu\_option}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{draw\_menu\_option()}{draw\_menu\_option()}}
+{\footnotesize\ttfamily void draw\+\_\+menu\+\_\+option (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{text,  }\item[{uint16\+\_\+t}]{y,  }\item[{bool}]{selected }\end{DoxyParamCaption})}
+
+
+
+Draws a specific menu option, handling highlighting. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The text of the option. \\
+\hline
+{\em y} & The Y coordinate. \\
+\hline
+{\em selected} & True if the option is currently highlighted. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{menu_8h_afbb157f01be0445dc973aac14da14289}\label{menu_8h_afbb157f01be0445dc973aac14da14289} 
+\index{menu.h@{menu.h}!get\_menu\_state@{get\_menu\_state}}
+\index{get\_menu\_state@{get\_menu\_state}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{get\_menu\_state()}{get\_menu\_state()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMenuState}{Menu\+State}} \texorpdfstring{$\ast$}{*}() get\+\_\+menu\+\_\+state (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the global menu state. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \doxylink{structMenuState}{Menu\+State} structure. 
+\end{DoxyReturn}

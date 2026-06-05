@@ -1,0 +1,76 @@
+\doxysection{Target Struct Reference}
+\hypertarget{structTarget}{}\label{structTarget}\index{Target@{Target}}
+
+
+Struct representing a game target entity.  
+
+
+
+
+{\ttfamily \#include $<$target.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structTarget_a354c2e4734717a528caaaaea09dc4a96}\label{structTarget_a354c2e4734717a528caaaaea09dc4a96} 
+double {\bfseries x}
+\begin{DoxyCompactList}\small\item\em Current X coordinate of the target. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_ae4511249f77b6a7e77398d05d8445875}\label{structTarget_ae4511249f77b6a7e77398d05d8445875} 
+double {\bfseries y}
+\begin{DoxyCompactList}\small\item\em Current Y coordinate of the target. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a594e8400d61c9dfcdfaa1666314d2178}\label{structTarget_a594e8400d61c9dfcdfaa1666314d2178} 
+int {\bfseries width}
+\begin{DoxyCompactList}\small\item\em Width of the target\textquotesingle{}s bounding box. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a890221b81a8b8de73de180059ae3c02e}\label{structTarget_a890221b81a8b8de73de180059ae3c02e} 
+int {\bfseries height}
+\begin{DoxyCompactList}\small\item\em Height of the target\textquotesingle{}s bounding box. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_ac561d4bb5f5c9aaafcfeaf065768dfef}\label{structTarget_ac561d4bb5f5c9aaafcfeaf065768dfef} 
+double {\bfseries spawn\+\_\+time}
+\begin{DoxyCompactList}\small\item\em Frequency at which this type of target spawns. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a0404017ad47c46655b903e5d805988f0}\label{structTarget_a0404017ad47c46655b903e5d805988f0} 
+double {\bfseries dispawn\+\_\+time}
+\begin{DoxyCompactList}\small\item\em Maximum lifespan of the target in seconds. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a87fcdae8496ec84e0601ae38944d4376}\label{structTarget_a87fcdae8496ec84e0601ae38944d4376} 
+double {\bfseries time\+\_\+left}
+\begin{DoxyCompactList}\small\item\em Time remaining until the target naturally despawns. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a679b5131d7ab5cea0f0c81311ce20c5b}\label{structTarget_a679b5131d7ab5cea0f0c81311ce20c5b} 
+double {\bfseries vx}
+\begin{DoxyCompactList}\small\item\em Velocity in the X axis direction. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a0edaf809f600b2ba6350aa2f6ea11524}\label{structTarget_a0edaf809f600b2ba6350aa2f6ea11524} 
+double {\bfseries vy}
+\begin{DoxyCompactList}\small\item\em Velocity in the Y axis direction. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a2565f21215d7b5f5a4546e183ed64cf3}\label{structTarget_a2565f21215d7b5f5a4546e183ed64cf3} 
+double {\bfseries speed}
+\begin{DoxyCompactList}\small\item\em Speed multiplier for the target\textquotesingle{}s movement. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a6052ac24b5285f1cae46df69fb88e462}\label{structTarget_a6052ac24b5285f1cae46df69fb88e462} 
+int {\bfseries active}
+\begin{DoxyCompactList}\small\item\em 1 if the target is currently in play, 0 otherwise \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a23cb746379691bb4b45c75c093edacd9}\label{structTarget_a23cb746379691bb4b45c75c093edacd9} 
+int {\bfseries hit}
+\begin{DoxyCompactList}\small\item\em 1 if the target took lethal damage and is exploding \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a908391acbc9bb112c36669c4e29360c5}\label{structTarget_a908391acbc9bb112c36669c4e29360c5} 
+int {\bfseries anim\+\_\+ticks}
+\begin{DoxyCompactList}\small\item\em Internal tick counter for updating animation frames. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_ab8ae8e3daa1b0c70c15733fc6cf91f1a}\label{structTarget_ab8ae8e3daa1b0c70c15733fc6cf91f1a} 
+animated\+\_\+sprite\+\_\+t {\bfseries anim}
+\begin{DoxyCompactList}\small\item\em The animated sprite associated with the target. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a2921ade6876361c09468763d15668fd7}\label{structTarget_a2921ade6876361c09468763d15668fd7} 
+\mbox{\hyperlink{target_8h_a0d59972970c855496cb4c877501e668f}{Target\+Type}} {\bfseries type}
+\begin{DoxyCompactList}\small\item\em The specific class/type of the target. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a7aca9c2bb27d01878893d8cfdd5b376a}\label{structTarget_a7aca9c2bb27d01878893d8cfdd5b376a} 
+int {\bfseries hp}
+\begin{DoxyCompactList}\small\item\em Current Health Points of the target. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a968525b6c039574f10a9824477db85dc}\label{structTarget_a968525b6c039574f10a9824477db85dc} 
+int {\bfseries flash\+\_\+ticks}
+\begin{DoxyCompactList}\small\item\em Number of ticks the target flashes white when taking damage. \end{DoxyCompactList}\item 
+\Hypertarget{structTarget_a281a9455a7b9595b7d9a7c62bc710f47}\label{structTarget_a281a9455a7b9595b7d9a7c62bc710f47} 
+int {\bfseries score\+\_\+value}
+\begin{DoxyCompactList}\small\item\em Points awarded to the player upon destroying the target. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Struct representing a game target entity. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/mnt/c/\+Users/roger/\+Desktop/\+FEUP/\+LCOM/\+MINIX-\/\+LCOM/shared/grupo\+\_\+2leic10\+\_\+4/proj/code/include/model/\mbox{\hyperlink{target_8h}{target.\+h}}\end{DoxyCompactItemize}
