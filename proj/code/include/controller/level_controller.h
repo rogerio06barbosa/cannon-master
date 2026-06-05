@@ -12,7 +12,7 @@ void (reset_level_time)();
 void (decrement_level_time)();
 
 void (reset_level_score)();
-void (increment_level_score)();
+void (increment_level_score)(int points);
 
 void (spawn_target)();
 void (reset_targets)();

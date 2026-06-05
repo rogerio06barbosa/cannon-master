@@ -97,7 +97,9 @@ void (menu_select_option)(void *gs_void) {
                 set_target_speed(2.0);
                 gs->current_state = LEVEL;
                 reset_level_time();
+                reset_level_score();
                 reset_targets();
+                reset_bullets();
             } else if (ms->selected == 1) { // Level 2
                 get_level_state()->level = 2;
                 set_target_spawn_time(1.0);
@@ -106,6 +108,8 @@ void (menu_select_option)(void *gs_void) {
                 gs->current_state = LEVEL;
                 reset_level_time();
                 reset_targets();
+                reset_bullets();
+                reset_level_score();
             } else if (ms->selected == 2) { // Level 3
                 get_level_state()->level = 3;
                 set_target_spawn_time(0.6);
@@ -114,6 +118,8 @@ void (menu_select_option)(void *gs_void) {
                 gs->current_state = LEVEL;
                 reset_level_time();
                 reset_targets();
+                reset_bullets();
+                reset_level_score();
             } else if (ms->selected == 3) { // Back
                 ms->current_submenu = SUBMENU_PLAY;
                 ms->selected = 0;

@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #include <math.h>
 
-static LevelState ls = { .selected = LEVEL_HOME, .time_left = 180, .score = 0};
+static LevelState ls = { .selected = LEVEL_HOME, .time_left = 120, .score = 0};
 
 LevelState* (get_level_state)() {
     return &ls;

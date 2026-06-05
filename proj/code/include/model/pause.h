@@ -14,6 +14,7 @@ typedef enum {
 } PauseOption;
 
 PauseOption pause_get_selected();
+void pause_set_selected(PauseOption opt);
 
 void draw_pause(PauseOption selected);
 

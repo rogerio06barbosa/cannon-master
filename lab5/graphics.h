@@ -48,7 +48,7 @@ typedef struct {
 typedef struct {
     uint8_t no_pixamps;
     uint8_t cur_pixamp;
-    sprite_t pixmaps[8];
+    sprite_t *pixmaps;
     uint16_t x;
     uint16_t y;
 } animated_sprite_t;

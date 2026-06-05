@@ -31,6 +31,7 @@ typedef struct {
     TargetType type;
     int hp;
     int flash_ticks;
+    int score_value;
 } Target;
 
 Target* (get_targets)();

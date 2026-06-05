@@ -25,9 +25,9 @@ void (reset_level_score)() {
     ls->score = 0;
 }
 
-void (increment_level_score)() {
+void (increment_level_score)(int points) {
     LevelState *ls = get_level_state();
-    ls->score += 100;
+    ls->score += points;
 }
 
 int (check_collision)(double x1, double y1, int w1, int h1, double x2, double y2, int w2, int h2) {
@@ -77,17 +77,20 @@ void (check_all_collisions)() {
 
             if (check_bullet_target_collision(&bullets[i], &targets[j])) {
                 bullets[i].active = false;  
-                targets[j].hit = true;  
-                if (bullets[i].is_local) {
-                    increment_level_score();
-                } else {
-                    ls->score_opp += 100; 
-                }
-
                 targets[j].hp--;
+
                 if (targets[j].hp <= 0) {
                     targets[j].hit = true;  
-                    increment_level_score();
+                    
+                    if (targets[j].type == TARGET_WALKER) {
+                        targets[j].anim.cur_pixamp = 1;
+                    }
+
+                    if (bullets[i].is_local) {
+                        increment_level_score(targets[j].score_value);
+                    } else {
+                        ls->score_opp += targets[j].score_value; 
+                    }
                 } else {
                     targets[j].flash_ticks = 10;
                 }
@@ -113,86 +116,73 @@ void (spawn_target)() {
 
     for (int i = 0; i < MAX_TARGETS; i++) {
         if (!targets[i].active) {
-            targets[i].anim = get_asteroid_sprite(); 
+            
+            int random_type = 0;
+            LevelState *ls = get_level_state();
+
+            if (ls->is_multiplayer) {
+                random_type = rand() % 3;
+            } 
+            else {
+                if (ls->level == 1) {
+                    random_type = 0; 
+                } 
+                else if (ls->level == 2) {
+                    random_type = rand() % 2;
+                } 
+                else {
+                    random_type = rand() % 3;
+                }
+            }
+
+            // Atribuição de sprites e vida (HP)
+            if (random_type == 0) {
+                targets[i].anim = get_asteroid_sprite();
+                targets[i].score_value = 50;
+                targets[i].type = TARGET_NORMAL;
+                targets[i].hp = 1; // 1 tiro
+            } 
+            else if (random_type == 1) {
+                targets[i].anim = get_laser_sprite(); 
+                targets[i].score_value = 100;
+                targets[i].type = TARGET_WALKER;
+                targets[i].hp = 1; 
+            } 
+            else {
+                targets[i].anim = get_moon_sprite();   
+                targets[i].score_value = 200;
+                targets[i].type = TARGET_HEAVY;
+                targets[i].hp = 3; 
+            }
+
             targets[i].anim.cur_pixamp = 0;
             targets[i].anim_ticks = 0;
-
+            targets[i].flash_ticks = 0; 
             targets[i].active = true;
             targets[i].hit = false;
-            targets[i].flash_ticks = 0;
-
-            // Determine type of target based on current level
-            int level = get_level_state()->level;
-            TargetType type = TARGET_NORMAL;
-            if (level == 2) {
-                int rng = rand() % 100;
-                if (rng < 30) {
-                    type = TARGET_WALKER;
-                }
-            } else if (level == 3) {
-                int rng = rand() % 100;
-                if (rng < 25) {
-                    type = TARGET_WALKER;
-                } else if (rng < 50) {
-                    type = TARGET_HEAVY;
-                }
-            }
-            targets[i].type = type;
-
-            double speed = 2.0;
-            double dispawn_time = 8.0;
-
-            if (type == TARGET_WALKER) {
-                targets[i].width = 45;
-                targets[i].height = 45;
-                targets[i].hp = 1;
-                speed = 5.5;
-                dispawn_time = 6.0;
-
-                int side = rand() % 2;
-                if (side == 0) { // Spawn on left side (outside screen)
-                    targets[i].x = -(double)targets[i].width;
-                    targets[i].vx = 1.0;
-                } else { // Spawn on right side (outside screen)
-                    targets[i].x = (double)screen_width;
-                    targets[i].vx = -1.0;
-                }
-                targets[i].y = (double)(rand() % ((max_y - 150) - min_y + 1) + min_y);
-                targets[i].vy = 0.0;
-            } else if (type == TARGET_HEAVY) {
-                targets[i].width = 90;
-                targets[i].height = 90;
-                targets[i].hp = 3;
-                speed = 2.0;
-                dispawn_time = 12.0;
-
-                targets[i].x = (double)(rand() % (max_x - min_x - targets[i].width + 1) + min_x);
-                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
-
-                double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
-                targets[i].vx = cos(angle);
-                targets[i].vy = sin(angle);
-            } else { // TARGET_NORMAL
-                targets[i].width = targets[i].anim.pixmaps[0].img.width;
-                targets[i].height = targets[i].anim.pixmaps[0].img.height;
-                targets[i].hp = 1;
-                speed = 2.0;
-                dispawn_time = 8.0;
-
-                targets[i].x = (double)(rand() % (max_x - min_x - targets[i].width + 1) + min_x);
-                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
-
-                double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
-                targets[i].vx = cos(angle);
-                targets[i].vy = sin(angle);
-            }
-
-            targets[i].speed = speed;
             targets[i].spawn_time = get_target_spawn_time();
-            targets[i].dispawn_time = dispawn_time;
-            targets[i].time_left = dispawn_time;
+            targets[i].dispawn_time = get_target_dispawn_time();
+            targets[i].time_left = targets[i].dispawn_time;
+
+            targets[i].width = targets[i].anim.pixmaps[0].img.width;
+            targets[i].height = targets[i].anim.pixmaps[0].img.height;
+
+            if (targets[i].type == TARGET_WALKER) {
+                targets[i].x = min_x;
+                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+                targets[i].vx = 1.0; 
+                targets[i].vy = 0.0; 
+                targets[i].speed = get_target_speed() * 3.0;
+            } else {
+                targets[i].x = (double)(rand() % (max_x - min_x + 1) + min_x);
+                targets[i].y = (double)(rand() % (max_y - min_y + 1) + min_y);
+                double angle = ((double)rand() / RAND_MAX) * 2.0 * M_PI;
+                targets[i].vx = cos(angle);
+                targets[i].vy = sin(angle);
+                targets[i].speed = get_target_speed();
+            }
             break;
-        }
+        }    
     }
 }
 
@@ -225,7 +215,7 @@ void (update_targets)() {
         if (targets[i].active) {
             targets[i].x += targets[i].vx * targets[i].speed;
             targets[i].y += targets[i].vy * targets[i].speed;
-
+            
             if (targets[i].flash_ticks > 0) {
                 targets[i].flash_ticks--;
             }

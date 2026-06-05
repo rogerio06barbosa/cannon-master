@@ -7,6 +7,10 @@
 #include "assets/buttons/start_button.xpm" 
 #include "assets/buttons/controls_button.xpm" 
 #include "assets/buttons/exit_button.xpm" 
+#include "assets/buttons/menu_button.xpm"
+#include "assets/buttons/continue_button.xpm"
+#include "assets/buttons/continue_button_on.xpm"
+#include "assets/buttons/menu_button_on.xpm"
 #include "assets/buttons/start_button_on.xpm" 
 #include "assets/buttons/controls_button_on.xpm" 
 #include "assets/buttons/exit_button_on.xpm" 
@@ -31,11 +35,35 @@
 #include "assets/targets/asteroid5.xpm"
 #include "assets/targets/asteroid6.xpm"
 #include "assets/targets/asteroid7.xpm"
-#include "assets/buttons/continue_button.xpm"
-#include "assets/buttons/continue_button_on.xpm"
-
-#include "assets/buttons/menu_button.xpm"
-#include "assets/buttons/menu_button_on.xpm"
+#include "assets/targets/moon1.xpm"
+#include "assets/targets/moon2.xpm"
+#include "assets/targets/moon3.xpm"
+#include "assets/targets/moon4.xpm"
+#include "assets/targets/moon5.xpm"
+#include "assets/targets/moon6.xpm"
+#include "assets/targets/moon7.xpm"
+#include "assets/targets/moon8.xpm"
+#include "assets/targets/moon9.xpm"
+#include "assets/targets/moon10.xpm"
+#include "assets/targets/moon11.xpm"
+#include "assets/targets/moon12.xpm"
+#include "assets/targets/moon13.xpm"
+#include "assets/targets/moon14.xpm"
+#include "assets/targets/moon15.xpm"
+#include "assets/targets/moon16.xpm"
+#include "assets/targets/moon17.xpm"
+#include "assets/targets/moon18.xpm"
+#include "assets/targets/moon19.xpm"
+#include "assets/targets/explosion1.xpm"
+#include "assets/targets/explosion2.xpm"
+#include "assets/targets/explosion3.xpm"
+#include "assets/targets/explosion4.xpm"
+#include "assets/targets/explosion5.xpm"
+#include "assets/targets/explosion6.xpm"
+#include "assets/targets/explosion7.xpm"
+#include "assets/targets/laser1.xpm"
+#include "assets/targets/laser2.xpm"
+#include "assets/targets/laser3.xpm"
 
 static sprite_t font;
 static sprite_t font_small;
@@ -55,6 +83,9 @@ static sprite_t cannon2;
 static animated_sprite_t bullet_blue;
 static animated_sprite_t bullet_red;
 static animated_sprite_t asteroid;
+static animated_sprite_t moon;
+static animated_sprite_t explosion;
+static animated_sprite_t laser;
 
 static sprite_t continue_btn;
 static sprite_t continue_btn_on;
@@ -83,6 +114,7 @@ void load_all_assets() {
     bullet_blue.cur_pixamp = 0;
     bullet_blue.x = 0;
     bullet_blue.y = 0;
+    bullet_blue.pixmaps = (sprite_t*) malloc(bullet_blue.no_pixamps * sizeof(sprite_t));
     bullet_blue.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_blue4_xpm, XPM_5_6_5, &bullet_blue.pixmaps[0].img);
     bullet_blue.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_blue3_xpm, XPM_5_6_5, &bullet_blue.pixmaps[1].img);
     bullet_blue.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_blue2_xpm, XPM_5_6_5, &bullet_blue.pixmaps[2].img);
@@ -92,6 +124,7 @@ void load_all_assets() {
     bullet_red.cur_pixamp = 0;
     bullet_red.x = 0;
     bullet_red.y = 0;
+    bullet_red.pixmaps = (sprite_t*) malloc(bullet_red.no_pixamps * sizeof(sprite_t));
     bullet_red.pixmaps[0].pixmap = xpm_load((xpm_map_t) bullet_red4_xpm, XPM_5_6_5, &bullet_red.pixmaps[0].img);
     bullet_red.pixmaps[1].pixmap = xpm_load((xpm_map_t) bullet_red3_xpm, XPM_5_6_5, &bullet_red.pixmaps[1].img);
     bullet_red.pixmaps[2].pixmap = xpm_load((xpm_map_t) bullet_red2_xpm, XPM_5_6_5, &bullet_red.pixmaps[2].img);
@@ -101,6 +134,7 @@ void load_all_assets() {
     asteroid.cur_pixamp = 0;
     asteroid.x = 0;
     asteroid.y = 0;
+    asteroid.pixmaps = (sprite_t*) malloc(asteroid.no_pixamps * sizeof(sprite_t));
     asteroid.pixmaps[0].pixmap = xpm_load((xpm_map_t) asteroid1_xpm, XPM_5_6_5, &asteroid.pixmaps[0].img);
     asteroid.pixmaps[1].pixmap = xpm_load((xpm_map_t) asteroid2_xpm, XPM_5_6_5, &asteroid.pixmaps[1].img);
     asteroid.pixmaps[2].pixmap = xpm_load((xpm_map_t) asteroid3_xpm, XPM_5_6_5, &asteroid.pixmaps[2].img);
@@ -108,6 +142,54 @@ void load_all_assets() {
     asteroid.pixmaps[4].pixmap = xpm_load((xpm_map_t) asteroid5_xpm, XPM_5_6_5, &asteroid.pixmaps[4].img);
     asteroid.pixmaps[5].pixmap = xpm_load((xpm_map_t) asteroid6_xpm, XPM_5_6_5, &asteroid.pixmaps[5].img);
     asteroid.pixmaps[6].pixmap = xpm_load((xpm_map_t) asteroid7_xpm, XPM_5_6_5, &asteroid.pixmaps[6].img);
+
+    
+    moon.no_pixamps = 19; 
+    moon.cur_pixamp = 0;
+    moon.x = 0;
+    moon.y = 0;
+    moon.pixmaps = (sprite_t*) malloc(moon.no_pixamps * sizeof(sprite_t));
+    moon.pixmaps[0].pixmap = xpm_load((xpm_map_t) moon1_xpm, XPM_5_6_5, &moon.pixmaps[0].img);
+    moon.pixmaps[1].pixmap = xpm_load((xpm_map_t) moon2_xpm, XPM_5_6_5, &moon.pixmaps[1].img);
+    moon.pixmaps[2].pixmap = xpm_load((xpm_map_t) moon3_xpm, XPM_5_6_5, &moon.pixmaps[2].img);
+    moon.pixmaps[3].pixmap = xpm_load((xpm_map_t) moon4_xpm, XPM_5_6_5, &moon.pixmaps[3].img);
+    moon.pixmaps[4].pixmap = xpm_load((xpm_map_t) moon5_xpm, XPM_5_6_5, &moon.pixmaps[4].img);
+    moon.pixmaps[5].pixmap = xpm_load((xpm_map_t) moon6_xpm, XPM_5_6_5, &moon.pixmaps[5].img);
+    moon.pixmaps[6].pixmap = xpm_load((xpm_map_t) moon7_xpm, XPM_5_6_5, &moon.pixmaps[6].img);
+    moon.pixmaps[7].pixmap = xpm_load((xpm_map_t) moon8_xpm, XPM_5_6_5, &moon.pixmaps[7].img);
+    moon.pixmaps[8].pixmap = xpm_load((xpm_map_t) moon9_xpm, XPM_5_6_5, &moon.pixmaps[8].img);
+    moon.pixmaps[9].pixmap = xpm_load((xpm_map_t) moon10_xpm, XPM_5_6_5, &moon.pixmaps[9].img);
+    moon.pixmaps[10].pixmap = xpm_load((xpm_map_t) moon11_xpm, XPM_5_6_5, &moon.pixmaps[10].img);
+    moon.pixmaps[11].pixmap = xpm_load((xpm_map_t) moon12_xpm, XPM_5_6_5, &moon.pixmaps[11].img);
+    moon.pixmaps[12].pixmap = xpm_load((xpm_map_t) moon13_xpm, XPM_5_6_5, &moon.pixmaps[12].img);
+    moon.pixmaps[13].pixmap = xpm_load((xpm_map_t) moon14_xpm, XPM_5_6_5, &moon.pixmaps[13].img);
+    moon.pixmaps[14].pixmap = xpm_load((xpm_map_t) moon15_xpm, XPM_5_6_5, &moon.pixmaps[14].img);
+    moon.pixmaps[15].pixmap = xpm_load((xpm_map_t) moon16_xpm, XPM_5_6_5, &moon.pixmaps[15].img);
+    moon.pixmaps[16].pixmap = xpm_load((xpm_map_t) moon17_xpm, XPM_5_6_5, &moon.pixmaps[16].img);
+    moon.pixmaps[17].pixmap = xpm_load((xpm_map_t) moon18_xpm, XPM_5_6_5, &moon.pixmaps[17].img);
+    moon.pixmaps[18].pixmap = xpm_load((xpm_map_t) moon19_xpm, XPM_5_6_5, &moon.pixmaps[18].img);
+    
+    explosion.no_pixamps = 7; 
+    explosion.cur_pixamp = 0;
+    explosion.x = 0;
+    explosion.y = 0;
+    explosion.pixmaps = (sprite_t*) malloc(explosion.no_pixamps * sizeof(sprite_t));
+    explosion.pixmaps[0].pixmap = xpm_load((xpm_map_t) explosion1_xpm, XPM_5_6_5, &explosion.pixmaps[0].img);
+    explosion.pixmaps[1].pixmap = xpm_load((xpm_map_t) explosion2_xpm, XPM_5_6_5, &explosion.pixmaps[1].img);
+    explosion.pixmaps[2].pixmap = xpm_load((xpm_map_t) explosion3_xpm, XPM_5_6_5, &explosion.pixmaps[2].img);
+    explosion.pixmaps[3].pixmap = xpm_load((xpm_map_t) explosion4_xpm, XPM_5_6_5, &explosion.pixmaps[3].img);
+    explosion.pixmaps[4].pixmap = xpm_load((xpm_map_t) explosion5_xpm, XPM_5_6_5, &explosion.pixmaps[4].img);
+    explosion.pixmaps[5].pixmap = xpm_load((xpm_map_t) explosion6_xpm, XPM_5_6_5, &explosion.pixmaps[5].img);
+    explosion.pixmaps[6].pixmap = xpm_load((xpm_map_t) explosion7_xpm, XPM_5_6_5, &explosion.pixmaps[6].img);
+
+    laser.no_pixamps = 3; 
+    laser.cur_pixamp = 0;
+    laser.x = 0;
+    laser.y = 0;
+    laser.pixmaps = (sprite_t*) malloc(laser.no_pixamps * sizeof(sprite_t));
+    laser.pixmaps[0].pixmap = xpm_load((xpm_map_t) laser1_xpm, XPM_5_6_5, &laser.pixmaps[0].img);
+    laser.pixmaps[1].pixmap = xpm_load((xpm_map_t) laser2_xpm, XPM_5_6_5, &laser.pixmaps[1].img);
+    laser.pixmaps[2].pixmap = xpm_load((xpm_map_t) laser3_xpm, XPM_5_6_5, &laser.pixmaps[2].img);
     
     continue_btn.pixmap = xpm_load((xpm_map_t) continue_button_xpm, XPM_5_6_5, &continue_btn.img);
     continue_btn_on.pixmap = xpm_load((xpm_map_t) continue_button_on_xpm, XPM_5_6_5, &continue_btn_on.img);
@@ -133,6 +215,9 @@ sprite_t get_cannon2_sprite() { return cannon2; }
 animated_sprite_t get_bullet_blue_sprite() { return bullet_blue; }
 animated_sprite_t get_bullet_red_sprite() { return bullet_red; }
 animated_sprite_t get_asteroid_sprite() { return asteroid; }
+animated_sprite_t get_moon_sprite() { return moon; }
+animated_sprite_t get_explosion_sprite() { return explosion; }
+animated_sprite_t get_laser_sprite() { return laser; }
 
 sprite_t get_continue_btn_sprite() { return continue_btn;}
 sprite_t get_continue_btn_on_sprite() { return continue_btn_on; }
