@@ -48,7 +48,22 @@ The lab directories contain the drivers reused by the final project; `proj/code/
 
 ## Screenshots
 
-No in-game screenshots are committed yet — the repository only contains the source asset packs under `proj/code/include/assets/` (see Assets below), which are not captures of the running game. To add them, run the game in the Minix LCOM environment (VBE mode `0x11A`, 1280x1024), capture the main menu, a level in progress and the leaderboard, and place them in a `screenshots/` directory linked from here.
+Captures of the running game in the Minix LCOM environment:
+
+![Main menu](screenshots/main-menu.png)
+Main menu — Start, Controls, Exit and Leaderboard.
+
+![Game mode selection](screenshots/game-mode-menu.png)
+Game mode selection — Solo or 1vs1 multiplayer.
+
+![Solo gameplay](screenshots/solo-game.png)
+Solo gameplay — score, level and timer HUD, cannon, crosshair and targets in flight.
+
+![Controls screen](screenshots/controls-menu.png)
+Controls screen.
+
+![Game over and name entry](screenshots/game-over.png)
+Game over — final score and name entry for the leaderboard.
 
 ## Requirements
 
